@@ -3,13 +3,13 @@ version: v0.4
 project:
   name: 'An explicit lower bound for Collatz convergence'
   description: |
-    For every natural N, at least ⌊N / 2^(2^32)⌋ odd integers n in
+    For every natural N, at least ⌊N / 2^862127422⌋ odd integers n in
     (N/3,N) reach 1 within both ⌊10.42818 ln n⌋ ordinary Collatz steps
-    and ⌊3.47606 ln n⌋ Syracuse steps. This gives K = 5 in the notation
-    1/2^(2^(2^K)). A Fourier estimate uniform in a weight on the total
-    number of halvings reduces the required precision to 99652 ternary
-    digits. An entropy argument constructs a predecessor of 1 at that
-    precision.
+    and ⌊3.47606 ln n⌋ Syracuse steps. The proof adds disjoint
+    sets of starts whose paths meet different vertices at a common
+    depth in the inverse tree of 5. Blocks of ten inverse steps reach
+    the required residues modulo 3^99652. A shorter prefix in the
+    estimate for the number of odd steps preserves both deadlines.
   authors:
   - Rahil Banthia
   license: Apache-2.0
@@ -23,6 +23,15 @@ classification:
   - 11B30
   - 11K31
 sources:
+- title: Fourier cancellation and entropy in the Collatz inverse tree
+  authors:
+  - Rahil Banthia
+  type: paper
+  id: https://github.com/anotb/collatz-density/blob/1fb8079c66c481a9bf5c12752032a470bc1f2d21/additive-routing/collatz-routing.pdf
+  relationship: adapts
+  note: |
+    The paper gives denominator 2^(2^32) on the same interval.
+    The new count uses the marked Fourier estimate and entropy argument from that proof.
 - title: Binary cancellation in the Collatz inverse tree
   authors:
   - Rahil Banthia
@@ -140,6 +149,9 @@ sources:
     reproved here with explicit constants (Level/KorobovProof/Holder.lean, Shift.lean). Korobov's
     Theorem 4 is neither assumed nor used.
 related_formalizations:
+- id: https://github.com/anotb/collatz-density-local/tree/0571e7e7dc36bbb10bb3e2e3b3dd17a5909dc60a
+  relationship: builds-on
+  note: The earlier result, CollatzLocal.density5, remains in Level/Five/Main.lean.
 - id: https://github.com/anotb/collatz-density-local/tree/f0f8127b470cc04accb512cb0afad719eb4f3ae0
   relationship: builds-on
   note: Level/Six/Main.lean gives the earlier bound on (N/5,N) with denominator 2^(2^64).
@@ -176,7 +188,7 @@ status:
     An unconditional lower bound on the number of odd starting values
     in (N/3,N) that reach 1 within both time limits. Challenge.lean
     provides the statement template for Comparator. Solution.lean
-    imports the proof from Level.Five.Main.
+    imports the proof from Level.Short.Main.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -194,6 +206,10 @@ automation:
       halvings, the entropy argument for the inverse construction and the
       count. Wrote the Lean proofs, numerical checks and manuscript.
       Additional instances checked the arguments and constants.
+      For the revised count, developed the ten-letter construction,
+      the weighted inverse tree and the stronger first moment estimate.
+      Checked the finite certificates and restated the theorem in Lean
+      with both maps expanded.
   - method: agent
     models:
     - claude-opus-5-5
@@ -229,24 +245,24 @@ automation:
     formalization are credited in the sources and NOTICE.
 fidelity:
   divergences: |
-    The exponent in the double exponential decreases from 64 to 32.
-    The interval narrows from (N/5,N) to (N/3,N). Both step bounds
-    and the normalization by N are unchanged.
+    The exponent of 2 in the denominator decreases from 4294967296
+    to 862127422. The interval (N/3,N), both time bounds and the
+    normalization by N are unchanged.
 review:
   status: agent-reviewed
   reviewers:
   - OpenAI GPT-6.3 Astra (via Codex)
   - Anthropic Claude Opus 5.5 (via Claude Code)
   notes: |
-    Agents reviewed the mathematical argument, the numerical estimates,
-    the Lean statement and its dependencies.
+    GPT and Claude reviewed the earlier argument. GPT checked the
+    revised count, certificate arithmetic and Lean statement.
 alignment:
   namespace: CollatzLocal
   statements:
-  - source: Localized positive density for target 1 with exponent 32
+  - source: Localized positive density for target 1 with denominator 2^862127422
     lean: CollatzLocal.localized_positive_density
     module: Solution
     status: proved
-    note: Proved by CollatzLocal.density5 in Level/Five/Main.lean.
+    note: Proved by CollatzLocal.Gate.Fine.unrounded in Level/Short/Main.lean.
 acknowledgements: Kenny Lau and Axiom Math for the original theorem and formalization,
   Cinna Davis for work on multistep seeds, and the developers of Mathlib, Lean and Comparator.

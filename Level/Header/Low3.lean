@@ -1,0 +1,36 @@
+module
+
+public import Level.Header.Table
+
+/-!
+# Coverage of exponents from 109863 to 118097
+
+Records are read from the low byte. Each group is checked separately.
+-/
+
+@[expose] public section
+namespace FourRoute.Wide
+
+private theorem s896 : Span 3 203 109863 113449 :=
+  Table.certificate 3 203 109863 113449 32 (pack
+    [0x08444586323543881f488d3e48579536404143880a2e35966a6c89420e2259720f5e6b60,
+    0x0134418a263447840b326368044159721a656d5e20445972676ea7240f2035961122418a,
+    0x1125a7243855af1c030a27a4041f6566111325a6202c47841f243398324b6b601d3b7952,
+    0x347656625394982293e57740d273b90011523a8]) (by decide +kernel)
+
+private theorem s928 : Span 3 203 113449 117667 :=
+  Table.certificate 3 203 113449 117667 32 (pack
+    [0x0128339837496b60040f23a8153b3d8e0036458612193d8e212c4784141c21aa060d1dae,
+    0x0c5759722e3d418a055359721121418a0513319a124047843344517a0e2b379406247d4e,
+    0x284f53781f2b3d8e32465d6e00216b6033414388162e3398085767643b4a5d6e13295f6c,
+    0x19555972071117b40a0f23a80f333b90154b715a]) (by decide +kernel)
+
+private theorem s960 : Span 3 203 117667 118098 :=
+  Table.certificate 3 203 117667 118098 4 (pack
+    [0x144f6169084a4b803e435b70040a7556]) (by decide +kernel)
+
+theorem certLow3 : Span 3 203 109863 118098 :=
+  (Span.join s896 (Span.join s928 s960))
+
+end FourRoute.Wide
+end
