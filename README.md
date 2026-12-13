@@ -8,6 +8,12 @@ odd integers $n$ in $(N/3,N)$ reach 1 within both $\lfloor10.42818\ln n\rfloor$ 
 
 [Solution.lean](Solution.lean) proves the theorem as `CollatzLocal.localized_positive_density`. [Challenge.lean](Challenge.lean) gives Comparator the statement and the two maps.
 
+## How far do most orbits descend?
+
+More than **50.8730%** of positive integers visit a number below $2^{433}$, and more than **99.9071%** visit one below $2^{640}$. Both proportions are limiting densities. They are the same on every fixed arithmetic progression.
+
+The [descent note](Level/Descent) gives seven thresholds, the exact set of first landing sites of positive density and a consequence of a single orbit escaping to infinity. [Results.lean](Level/Descent/Results.lean) collects the statements.
+
 ## Counting paths through 5
 
 The [earlier paper](https://github.com/anotb/collatz-density/blob/1fb8079c66c481a9bf5c12752032a470bc1f2d21/additive-routing/collatz-routing.pdf) counted paths through one integer $t$ on the way to 1. Its denominator was $2^{2^{32}}$. We keep the same interval and deadlines.
@@ -30,6 +36,7 @@ With [elan](https://github.com/leanprover/elan) installed, run these commands in
 lake exe cache get
 lake build Challenge Solution
 lake build Level.Short.Audit
+lake build Level.Descent.Results
 ```
 
 [Audit.lean](Level/Short/Audit.lean) restates the conclusion with the two maps written out and prints the axioms. The proof uses `propext`, `Classical.choice` and `Quot.sound`. On Linux with [bubblewrap](https://github.com/containers/bubblewrap), `lake comparator` checks the solution against the challenge using [comparator.json](comparator.json).
