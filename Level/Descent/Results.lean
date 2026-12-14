@@ -1,6 +1,7 @@
 module
 
 public import Level.Descent.Thresholds.Audit
+public import Level.Descent.Thresholds.Visits
 public import Level.Descent.Landings.MeetingLaw
 public import Level.Descent.Landings.Average
 public import Level.Descent.Paths.Results
@@ -83,6 +84,8 @@ theorem meet_above (x M : ℕ) (hx : 0 < x) (h : ∀ j : ℕ, M ≤ collatz^[j] 
     exact hbound
 
 #print collatz
+#check Record.visits_386
+#check Record.visits_565
 #check Record.ordinary_433
 #check Record.ordinary_640
 #check fixed_cutoff
@@ -91,6 +94,15 @@ theorem meet_above (x M : ℕ) (hx : 0 < x) (h : ∀ j : ℕ, M ≤ collatz^[j] 
 #check Ceiling.cost_of_escape
 #check Ceiling.fixed_iff_average
 
+#print axioms Record.visits_386
+#print axioms Record.improved_416
+#print axioms Record.improved_433
+#print axioms Record.improved_448
+#print axioms Record.improved_480
+#print axioms Record.visits_512
+#print axioms Record.visits_565
+#print axioms Record.improved_576
+#print axioms Record.visits_640
 #print axioms Record.below_416
 #print axioms Record.ordinary_433
 #print axioms Record.below_448

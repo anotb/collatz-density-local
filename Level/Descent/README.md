@@ -2,7 +2,7 @@
 
 Rahil Banthia
 
-More than half of all positive integers have a Collatz orbit that visits a number below $2^{433}$. For $2^{640}$ the proportion exceeds **99.9071%**. Both limits are unchanged if we count only odd starts, only starts ending in 7, or starts in any other fixed arithmetic progression.
+More than **99.901%** of positive integers eventually get below $2^{565}$, and more than **51.405%** get below $2^{386}$. The same limiting proportions hold on every fixed arithmetic progression.
 
 Write $C(x)=x/2$ for even $x$ and $C(x)=3x+1$ for odd $x$. Let
 
@@ -10,25 +10,27 @@ $$m(x)=\min_{t\ge 0} C^t(x).$$
 
 For example, 27 first goes below 16 at step 105, when it reaches 10. It rises again to 16 before reaching 1. We count a visit even if the orbit later leaves the interval.
 
-## Seven fixed thresholds
+## Fixed thresholds
 
 Let $p_R$ be the natural density of $m(x)<2^R$ among positive integers. For every fixed $u>0$ and $0\le r<u$,
 
 $$p_R=\lim_{N\to\infty}\frac{1}{N}\#\{0\le i<N:0<m(ui+r)<2^R\}.$$
 
-The [table in Lean](Thresholds/Table.lean) gives the following strict lower bounds. The [statements for 433 and 640](Thresholds/Audit.lean) spell out the ordinary map.
+The [Lean proof](Thresholds/Bounds.lean) gives these strict lower bounds. [Visits.lean](Thresholds/Visits.lean) spells out the ordinary map.
 
 | Threshold | Lower bound for $p_R$ |
 |---:|---:|
-| $2^{416}$ | 8.8625% |
-| $2^{433}$ | 50.8730% |
-| $2^{448}$ | 71.6323% |
-| $2^{480}$ | 91.0991% |
-| $2^{512}$ | 97.1531% |
-| $2^{576}$ | 99.6593% |
-| $2^{640}$ | 99.9071% |
+| $2^{386}$ | 51.405% |
+| $2^{416}$ | 84.0089% |
+| $2^{433}$ | 91.3828% |
+| $2^{448}$ | 95.022% |
+| $2^{480}$ | 98.4304% |
+| $2^{512}$ | 99.4877% |
+| $2^{565}$ | **99.901%** |
+| $2^{576}$ | 99.9242% |
+| $2^{640}$ | 99.9671% |
 
-The proportion reaching 1 is $p_1$, since the only positive integer below 2 is 1. A lower bound on $p_{640}$ leaves open how many of these trajectories continue down to 1.
+The [earlier table](Thresholds/Table.lean) gave 99.9071% at $2^{640}$. We can now pass 99.9% with a ceiling smaller by a factor of $2^{75}$. The proportion reaching 1 is $p_1$, since 1 is the only positive integer below 2.
 
 ## Where the orbit first lands
 
@@ -52,14 +54,16 @@ It follows that **if the proportion visiting below one fixed $M$ is 100%, every 
 
 The difficulty is that the value on arrival at a lower scale need not look like a fresh random integer. We count an exception at the point where the orbit makes its last sustained descent.
 
-Use the shortcut map $T$, which combines an odd step and the following halving. Let $J_t$ count the odd departures in the first $t$ shortcut steps. The corresponding ordinary time is $t+J_t$. For an orbit that stays above a threshold in the table, choose the last time $t$ at which $43J_t-27t$ is minimal. Such a time exists. If every state is at least $2^{416}$, then $2^{416}\le T^t(x)\le x(3+2^{-416})^{J_t}/2^t$. Since $(3+2^{-416})^{27}<2^{43}$, the quantity we minimize tends to infinity.
+Use the shortcut map $T$, which combines an odd step and the following halving. Let $J_t$ count the odd departures in the first $t$ shortcut steps. The corresponding ordinary time is $t+J_t$. For an orbit that stays above a threshold in the table, choose the last time $t$ at which $43J_t-27t$ is minimal. Such a time exists. If every state is at least $2^{386}$, then $2^{386}\le T^t(x)\le x(3+2^{-386})^{J_t}/2^t$. Since $(3+2^{-386})^{27}<2^{43}$, the quantity we minimize tends to infinity.
 
 * From the chosen value $z=T^t(x)$, every nonempty prefix of length $j$ has more than $27j/43$ odd departures. The first $m$ parities of the shortcut map run through every binary word once on a complete interval of $2^m$ consecutive inputs. A [two-branch count](Thresholds/Numbers.lean) bounds the reciprocal weight of the possible $z$ above the threshold.
-* Back at the start, put $g=3^{J_t}/2^t$. At a record, $gx\le z\le gx+47$. For fixed $z,t,J_t$, this confines $x$ to a short interval. We can now bound the weight $\sum 1/x$ of its possible starting points.
+* At the start, put $g=3^{J_t}/2^t$. The correction $z-gx$ lies between 0 and 47. Using the full interval for each $z$ overcounts the starts. A large correction requires earlier states close to the same record. Each such state determines its own last minimum, so it can contribute to just one $z$. [Counting these states together](Thresholds/Affine.lean) reduces the coefficient in the reciprocal sum from 24 to 5.
 
-There could still be too many pairs $(t,J_t)$. We first take records at the three smaller slopes $8/15$, $3/5$ and $8/13$. Between successive records the same affine bound controls the change in height. A maximal inequality for the parity counts at these records [narrows the possible times](Thresholds/Window.lean). The proof charges failures to the original starts, so it never assumes the parities at successive records are independent.
+We also need to count the pairs $(t,J_t)$ that can lead to a given $z$. Records at three smaller slopes, $8/15$, $3/5$ and $8/13$, control the change in height along the way. A deficit of odd steps forces a faster drop. Using this on one side of the [time interval](Thresholds/CalendarDate.lean) narrows the range of $2J_t-t$.
 
-Finally, the [density estimate](Thresholds/Ledger.lean) relates this finite reciprocal sum, taken over odd starts from $2^{218000}$ to $2^{238000}$, to the limiting proportion of exceptions. A [separate argument](Landings/Eventual.lean) proves that the proportions converge on every fixed progression whenever the property is unchanged by a shortcut step above some fixed threshold. This applies both to visiting the interval and to the identity of the first landing site.
+The [density estimate](Thresholds/JointLedger.lean) relates the reciprocal sum over odd starts from $2^{218000}$ to $2^{238000}$ to the limiting proportion of exceptions. It compares six adjacent ranges of ternary digits. Adding the six comparisons first cancels the interior boundary terms. The [remaining errors](Thresholds/JointBand.lean) are orthogonal, so their squared norms add.
+
+A [separate argument](Landings/Eventual.lean) proves that the limiting proportions are the same on every fixed progression. It applies to any property that a shortcut step preserves in both directions above a fixed threshold, including the identity of the first landing site.
 
 ## What changes with the threshold or the deadline?
 
@@ -67,7 +71,7 @@ Finally, the [density estimate](Thresholds/Ledger.lean) relates this finite reci
 
 $$\#\{1\le x<X:m(x)>B\}\le\frac{2^{41}X}{(B+1)^{1/312}}.$$
 
-The bound becomes useful for large $B$. At the seven smaller thresholds above, the record argument gives much better numbers.
+The bound becomes useful for large $B$. At the thresholds in the table, the record argument gives much better numbers.
 
 The [path estimates](Paths/Results.lean) give natural density one for every $f(x)\to\infty$, however slowly it grows. On a set of natural density one, the orbit visits below $f(x)$ within $\lfloor10.42818\ln x\rfloor$ ordinary steps. If $f(x)\le x$ eventually, the first visit occurs within $o(\ln x)$ of
 

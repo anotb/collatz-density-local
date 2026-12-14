@@ -10,9 +10,9 @@ odd integers $n$ in $(N/3,N)$ reach 1 within both $\lfloor10.42818\ln n\rfloor$ 
 
 ## How far do most orbits descend?
 
-More than **50.8730%** of positive integers visit a number below $2^{433}$, and more than **99.9071%** visit one below $2^{640}$. Both proportions are limiting densities. They are the same on every fixed arithmetic progression.
+More than **99.901%** of positive integers eventually get below $2^{565}$, and more than **51.405%** get below $2^{386}$. The same limiting proportions hold on every fixed arithmetic progression.
 
-The [descent note](Level/Descent) gives seven thresholds, the exact set of first landing sites of positive density and a consequence of a single orbit escaping to infinity. [Results.lean](Level/Descent/Results.lean) collects the statements.
+The [descent note](Level/Descent) gives the bounds at nine thresholds, the exact set of first landing sites of positive density and a consequence of a single orbit escaping to infinity. [Results.lean](Level/Descent/Results.lean) collects the statements.
 
 ## From 259,526,215 digits to 124,870
 
