@@ -19,7 +19,7 @@ open Finset CollatzPosDens.Level.FixedTime Five Active
 
 variable {A : Finset BWord} {α : BWord → ℝ} {N t : ℕ}
 
-theorem mid_visit_of_strip (ht : 1 ≤ t) (hL : 399920 ≤ clockLevel N t)
+theorem mid_visit_of_strip (ht : 1 ≤ t) (hL : 322071 ≤ clockLevel N t)
     (hU : clockLevel N t < 149999998) (hA : Seed A)
     (hα : ∀ u ∈ A, 0 ≤ α u ∧ α u ≤ 1) (hm : Mid.Terminal A α t)
     (hs : ∀ j ≤ 256, ∀ u ∈ family A j, 59 / 64 ≤ (boff u : ℝ) ∧

@@ -110,7 +110,7 @@ structure Crossing (N t : ℕ) (u : BWord) : Prop where
   upper : Yv u ≤ clockLevel N t - 4
   cost : 2 * (ones u : ℝ) - u.length ≤ 70495
 
-theorem Crossing.pad (h : Crossing N t u) (hL : 399920 ≤ clockLevel N t) :
+theorem Crossing.pad (h : Crossing N t u) (hL : 322071 ≤ clockLevel N t) :
     ∃ w : BWord, u <+: w ∧ ClockWord N t w ∧
       2 * (ones w : ℝ) - w.length ≤ 70499 ∧
       (bwt u : ℝ) ≤ 2 ^ 70 * (bwt w : ℝ) := by
@@ -175,7 +175,7 @@ theorem saved_nonneg (N t : ℕ) (w : BWord) : 0 ≤ saved N t w := by
 
 /- The extensions stay distinct because their original prefixes are disjoint. -/
 open Classical in
-theorem saved_bound (hN : 0 < N) (ht : 0 < t) (hL : 399920 ≤ clockLevel N t)
+theorem saved_bound (hN : 0 < N) (ht : 0 < t) (hL : 322071 ≤ clockLevel N t)
     (bad : ¬ VisitPack N t) {V : Finset BWord} (hp : BPrefixFree V) :
     (∑ w ∈ V, saved N t w) ≤ 2 ^ 70 * (3 / 2 ^ 266) := by
   let A := V.filter (Crossing N t)

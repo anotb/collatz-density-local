@@ -41,7 +41,7 @@ private theorem at_head (hA : Seed A) (hj : j ≤ 256) (hij : j ≤ i)
   subst a
   exact hp.eq_of_length (le_antisymm hp.length_le ha'.length_le)
 
-theorem stop_seed (hA : Seed A) (hL : 399920 ≤ clockLevel N t) (α : BWord → ℝ)
+theorem stop_seed (hA : Seed A) (hL : 322071 ≤ clockLevel N t) (α : BWord → ℝ)
     (u : BWord) (hu : u ∈ A) : stop A α N t u = α u := by
   have hh : live A N t u := by
     intro i _ w hw hp

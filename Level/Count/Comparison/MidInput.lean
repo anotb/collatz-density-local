@@ -29,7 +29,7 @@ def Terminal (A : Finset BWord) (α : BWord → ℝ) (t : ℕ) : Prop :=
 
 theorem final_date : d 256 = 376402873 := by decide +kernel
 
-theorem date_exists (hL : 399920 ≤ clockLevel N t) (hU : clockLevel N t < 149999998) :
+theorem date_exists (hL : 322071 ≤ clockLevel N t) (hU : clockLevel N t < 149999998) :
     ∃ j K : ℕ, 144 ≤ j ∧ j < 253 ∧ d (j+3) ≤ K ∧ K ≤ d (j+4) ∧
       clockLevel N t + 70381 ≤ clockGamma * K ∧ clockGamma * K ≤ clockLevel N t + 70382 := by
   let L := clockLevel N t

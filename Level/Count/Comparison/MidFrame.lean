@@ -25,7 +25,7 @@ structure Input (A : Finset BWord) (N t : ℕ) : Prop where
   seed : Seed A
   Npos : 0 < N
   tpos : 0 < t
-  lower : 399920 ≤ clockLevel N t
+  lower : 322071 ≤ clockLevel N t
   fail : ¬ VisitPack N t
   strip : ∀ j ≤ 256, ∀ u ∈ family A j, 59 / 64 ≤ (boff u : ℝ) ∧
     (boff u : ℝ) ≤ 59 / 64 + 1 / 2 ^ 67 + 1 / 2 ^ 78
