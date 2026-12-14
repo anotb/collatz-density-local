@@ -155,7 +155,7 @@ private theorem tax_all
       have hc : (I.card : ℝ) ≤ 2 ^ 23 := by exact_mod_cast hI
       linarith only [hc]
 
-theorem hit_bound (hN : 0 < N) (ht : 0 < t) (hL : 399920 ≤ clockLevel N t)
+theorem hit_bound (hN : 0 < N) (ht : 0 < t) (hL : 322071 ≤ clockLevel N t)
     (bad : ¬ VisitPack N t)
     (hE : ∀ m ≤ q, residueAvg m (fun y => refDensity m y ^ 2) ≤ 2 ^ 66)
     (hh : h ≤ q) (hbudget : clockGamma * ((d : ℝ) + h) ≤ clockLevel N t + 70382)
