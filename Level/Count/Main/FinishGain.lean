@@ -1,6 +1,7 @@
 module
 
 public import Level.Count.Transform.RelaxFinish
+public import Level.Count.Tree.Survivors
 public import Level.Count.Forecast.BudgetBound
 public import Level.Count.Forecast.BudgetCubes
 import Mathlib.Analysis.Convex.SpecificFunctions.Basic
@@ -521,22 +522,8 @@ variable {F A : Finset ℕ} {q R C : ℕ}
 
 open Classical in
 theorem discard (hq : 0 < q) (h : ∀ x ∈ A, x < 3 ^ (q + R) ∧ x % 3 = 2) :
-    A.card ≤ #{x ∈ A | Routed F q R C x} + bad F q R C 2 := by
-  let G := {x ∈ A | Routed F q R C x}
-  let D := {u ∈ range (3 ^ (q + R - 1)) | ¬ Routed F q R C (2 + 3 * u)}
-  have hsub : A ⊆ G ∪ D.image (fun u => 2 + 3 * u) := by
-    intro x hx
-    by_cases hr : Routed F q R C x
-    · exact mem_union_left _ (mem_filter.mpr ⟨hx, hr⟩)
-    obtain ⟨hb, hd⟩ := h x hx
-    have he : x = 2 + 3 * (x / 3) := by omega
-    have hp : 3 ^ (q + R) = 3 * 3 ^ (q + R - 1) := by
-      conv_lhs => rw [← Nat.sub_add_cancel (by omega : 1 ≤ q + R), pow_succ']
-    rw [hp] at hb
-    refine mem_union_right _ (mem_image.mpr
-      ⟨x / 3, mem_filter.mpr ⟨mem_range.mpr (by omega), ?_⟩, he.symm⟩)
-    rwa [← he]
-  exact (card_le_card hsub).trans ((card_union_le _ _).trans (Nat.add_le_add_left card_image_le _))
+    A.card ≤ #{x ∈ A | Routed F q R C x} + bad F q R C 2 :=
+  discard_digit hq h
 
 private theorem one_class {a b d e m l D : ℕ} (hd : 0 < d) (he : 0 < e)
     (heq : 65536 = d * e) (h : a ^ 65536 * 2 ^ D ≤ b ^ 65536)
