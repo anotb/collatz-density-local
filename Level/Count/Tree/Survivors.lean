@@ -41,32 +41,62 @@ theorem bad_bound {D L : ℕ} (h : Deficit F q R C D)
   exact bad_bound_aux (e := 32768) (l := L) (n := 11314) (m := 35865)
     (D := D) (by decide) (by decide) hq trit_size hm
 
+/-- Divide by three on one digit. Distinct failed leaves in that digit
+give distinct indices in the set counted by `bad`. -/
+private theorem failed_in_digit {i : ℕ} (hq : 0 < q)
+    (hm : ∀ x ∈ A, x < 3 ^ (q + R) ∧ x % 3 = i ∧ ¬ Routed F q R C x) :
+    A.card ≤ bad F q R C i := by
+  classical
+  unfold bad
+  apply card_le_card_of_injOn (fun x => x / 3)
+  · intro x hx
+    obtain ⟨hb, hd, hr⟩ := hm x hx
+    have hp : 3 ^ (q + R) = 3 * 3 ^ (q + R - 1) := by
+      conv_lhs => rw [← Nat.sub_add_cancel (by omega : 1 ≤ q + R), pow_succ']
+    rw [hp] at hb
+    refine mem_filter.mpr ⟨mem_range.mpr ?_, ?_⟩
+    · change x / 3 < _
+      omega
+    · rwa [show i + 3 * (x / 3) = x by omega]
+  · intro x hx y hy h
+    change x / 3 = y / 3 at h
+    have h₁ := (hm x hx).2.1
+    have h₂ := (hm y hy).2.1
+    omega
+
+open Classical in
+/-- If all candidates share a digit, only that digit's deficit is charged. -/
+theorem discard_digit {i : ℕ} (hq : 0 < q)
+    (hm : ∀ x ∈ A, x < 3 ^ (q + R) ∧ x % 3 = i) :
+    A.card ≤ #{x ∈ A | Routed F q R C x} + bad F q R C i := by
+  have h := card_filter_add_card_filter_not (s := A) (Routed F q R C)
+  refine h.symm.le.trans ?_
+  exact Nat.add_le_add_left (failed_in_digit hq fun x hx => by
+    obtain ⟨ha, hr⟩ := mem_filter.mp hx
+    exact ⟨(hm x ha).1, (hm x ha).2, hr⟩) _
+
 open Classical in
 theorem discard_bound (hq : 0 < q)
     (hm : ∀ x ∈ A, x < 3 ^ (q + R) ∧ ¬ 3 ∣ x) :
     A.card ≤ #{x ∈ A | Routed F q R C x} + bad F q R C 1 + bad F q R C 2 := by
-  let D (i : ℕ) := {u ∈ range (3 ^ (q + R - 1)) | ¬ Routed F q R C (i + 3 * u)}
-  let B (i : ℕ) := (D i).image (fun u => i + 3 * u)
-  have count (i : ℕ) : (B i).card ≤ bad F q R C i := card_image_le
-  let G := {x ∈ A | Routed F q R C x}
-  have hsub : A ⊆ G ∪ B 1 ∪ B 2 := by
+  let B := {x ∈ A | ¬ Routed F q R C x}
+  rw [Nat.add_assoc]
+  refine (card_filter_add_card_filter_not (s := A) (Routed F q R C)).symm.le.trans
+    (Nat.add_le_add_left ?_ _)
+  rw [← card_filter_add_card_filter_not (s := B) (fun x => x % 3 = 1)]
+  apply Nat.add_le_add
+  · apply failed_in_digit hq
     intro x hx
-    by_cases hr : Routed F q R C x
-    · exact mem_union_left _ (mem_union_left _ (mem_filter.mpr ⟨hx,hr⟩))
-    obtain ⟨hb,hu⟩ := hm x hx
-    have hp : 3 ^ (q + R) = 3 * 3 ^ (q + R - 1) := by
-      conv_lhs => rw [← Nat.sub_add_cancel (by omega : 1 ≤ q + R), pow_succ']
-    rw [hp] at hb
-    have hit (i : ℕ) (he : x = i + 3 * (x / 3)) : x ∈ B i := by
-      refine mem_image.mpr ⟨x / 3, mem_filter.mpr ⟨mem_range.mpr (by omega),?_⟩,he.symm⟩
-      rw [← he]
-      exact hr
+    obtain ⟨hx, hd⟩ := mem_filter.mp hx
+    obtain ⟨ha, hr⟩ := mem_filter.mp hx
+    exact ⟨(hm x ha).1, hd, hr⟩
+  · apply failed_in_digit hq
+    intro x hx
+    obtain ⟨hx, hd⟩ := mem_filter.mp hx
+    obtain ⟨ha, hr⟩ := mem_filter.mp hx
+    obtain ⟨hb, hu⟩ := hm x ha
     rw [Nat.dvd_iff_mod_eq_zero] at hu
-    rcases (by omega : x = 1 + 3 * (x / 3) ∨ x = 2 + 3 * (x / 3)) with h | h
-    · exact mem_union_left _ (mem_union_right _ (hit 1 h))
-    · exact mem_union_right _ (hit 2 h)
-  refine (card_le_card hsub).trans ((card_union_le _ _).trans ?_)
-  exact Nat.add_le_add ((card_union_le _ _).trans (Nat.add_le_add_left (count 1) _)) (count 2)
+    exact ⟨hb, by omega, hr⟩
 
 private theorem enough_survive {b u v w z : ℕ} (ha : 4 * b ≤ w)
     (hu : u ≤ b) (hv : v ≤ b) (hz : w ≤ z + u + v) : b ≤ z := by omega
