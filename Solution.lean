@@ -3,7 +3,7 @@ upstream CollatzPosDens.Definitions. -/
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import Level.Short.Main
+public import Level.Count.AllSizes
 
 @[expose] public section
 
@@ -13,10 +13,10 @@ namespace CollatzLocal
 
 /-- Odd starts strictly between N/3 and N reaching 1 within both time bounds. -/
 theorem localized_positive_density (N : ℕ) :
-    ⌊(1 / 2 ^ (862127422 : ℕ) : ℚ) * N⌋₊ ≤
+    ⌊(1 / 2 ^ (414806 : ℕ) : ℚ) * N⌋₊ ≤
     #{n ∈ range N | N < 3 * n ∧ Odd n ∧
       ReachWithin collatz 1 n ⌊(10.42818 : ℝ) * Real.log n⌋₊ ∧
       ReachWithin collatzAccel 1 n ⌊(3.47606 : ℝ) * Real.log n⌋₊} :=
-  CollatzLocal.Gate.Fine.unrounded N
+  CollatzLocal.Narrow.all_sizes N
 
 end CollatzLocal

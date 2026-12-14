@@ -1,0 +1,115 @@
+module
+
+public import Level.Count.Estimate.TwinClaimHistory
+public import Level.Count.Angles.PrefixCT
+public import Level.Count.Anchor.TestDVPartR
+public import Level.Count.Angles.PrefixAD
+public import Level.Count.Angles.PrefixAH
+
+/-! # The unmarked estimate at binary skip 125 -/
+
+@[expose] public section
+namespace CollatzLocal.Narrow.TwinClaim
+open Twin
+
+set_option maxRecDepth 32768
+set_option linter.style.longLine false
+
+private def at125p3l7batch0 : List Branch :=
+  [⟨2, false, 0, [(6, 0), (12, 824), (18, 65464), (6, 4), (6, 12), (6, 2), (11, 186), (18, 65462), (6, 14)], 0x00010c5b0c5900000c5b0c5a000000000b5a0b5b0000000000010d5f0000115d0000105e00000f5b00000e5c00000d5a00000c5b00000c5b0c5a000000000b5b0d580d5c00000c5b00000000000000000b5b0b5a00000b5a0b59000000000b5a0b5a00000b5b0c590c5b000000000000000000000b590b5a00000b5a0b5b000000000b5a0b5a00000b5b0b590000000000000c5b0c5b00000c5a0c5b000000000b5a0b59000000000b5a0b5b00000c5a0c5b00000c5b0d580d57000000000000000000000000000000000c5a0c5b00000c5b0c5a000000000b5b0d5c0d5900000c5b0000000000000e5d0f5c00000e5d00000d5a00000c5b0000000100000c5b0c5a00000b5b0000000000000b5a0b5b00000b5a0b5b000000000b5a0b5900000b5a0b5a00000000000000000b5b0b5a00000c5b0c5900000b5a000000000c5b0c5900000c5a0c5b000000000b5b0b5a0000000000000c5b0c5b00000c5b0c5a000000000b590b5a000000000c580c5b00000b5b00000c5b0c5a00000c5a0c5b0000000000000000000000000001000000000001000100000b5b0c5b0c59000000000b5a0c5a0c5b00000000000000010f5f0000115e0000105d00000f5d00000e5c00000d5b00000d5a0d5c000000000c5b0c5b0000000000010c5b00000c5b0c5a00000000000000000c570d5c0d57000000000b5a00000b5a0b5b000000000b5b0b5a00000b5a0c5b0c59000000000000000000000b5a0b5a00000c590c5b00000b5a000000000c5b0c5900000b5a00000b5b0b5a0000000000000c5b0d5a0d5c000000000c5b0c5b000000000b5a0b59000000000b5b0b5b00000c5b0c5a00000c5b0c5a0000000000000000000000000001000000000000⟩]
+
+set_option maxHeartbeats 22000000 in
+-- Check every terminal price and its congruence exclusion in the kernel.
+private theorem at125p3l7batch0Ok : proved 125 794 3 7 at125p3l7batch0 := by
+  apply History.verify_sound (p := prefix3p7u125) prefix3p7u125Eq
+  · decide +kernel
+  · exact ⟨⟨(Cell.halves (i := 3) (l := 7) at125p6l8a6r0 at125p7l8a6r0), ⟨(Cell.halves (i := 3) (l := 7) at125p6l8a12r824 at125p7l8a12r824), ⟨(Cell.halves (i := 3) (l := 7) at125p6l8a18r65464 at125p7l8a18r65464), ⟨(Cell.halves (i := 3) (l := 7) at125p6l8a6r4 at125p7l8a6r4), ⟨(Cell.halves (i := 3) (l := 7) at125p6l8a6r12 at125p7l8a6r12), ⟨(Cell.halves (i := 3) (l := 7) at125p6l8a6r2 at125p7l8a6r2), ⟨(Cell.halves (i := 3) (l := 7) at125p6l8a11r186 at125p7l8a11r186), ⟨(Cell.halves (i := 3) (l := 7) at125p6l8a18r65462 at125p7l8a18r65462), ⟨(Cell.halves (i := 3) (l := 7) at125p6l8a6r14 at125p7l8a6r14), True.intro⟩⟩⟩⟩⟩⟩⟩⟩⟩, True.intro⟩
+
+theorem at125p3l7a3r0 : Cell 125 794 3 7 3 false 0 :=
+  at125p3l7batch0Ok.1
+
+private def at125p3l7batch1 : List Branch :=
+  [⟨2, false, 1, [(5, 1), (6, 3), (6, 7), (12, 623)], 0x0c5b0d5a0d5c000000000c5b0c5b000000000b5a0b5b000000000c590c5b00000b5b00000b5a0b5a0000000000000b5b0b5a00000b5a0c580c5b0000000000000b5a0b5a00000b590b5a00000000000000000c5b0c5a00000c5a0c5b000000000c5b0c5b000000010c5b0000000000000b5c0e5900000d5b00000c5b00000c5b0c5a000000000b5b0c5b0c5a00000000000000000c590c5b00000b5a00000b5a0b5b000000000b5a0b5b00000c5b0c5900000b5a00000000000000000000000100000d5c0d5900000c5b00000c5b0c5b000000000c5a0c5b00000c5b0c5a0000000000000e5b0d5c00000d5c00000c5a00000b5b00000b5b0c5a0c5b00000000000000000b5b0b5a00000d570d5800000c5b00000b5a000000000b5a0b5900000b5a0b5a00000000000000000b5a0c590c5b000000000c5a0c5b00000b5b000000000c5b0c5900000c5b0c5a000000000b5a0b5b0000000000000c5b0c5a00000b5a00000b5b0c570c5b0000000000000b5b0c5b0c5a000000000c5b0c5900000c5b0c5a0000000000000000000000000001000000000c5a0c5b00000d580d5c00000c5b000000000c5a0c5b00000b5b000000000c590c5b00000c5a0c5b000000000b5a0b5b0000000000000b5a0b5a00000c590c5b00000b5b000000000b5a0b5900000b5a0b5b00000000000000000c590c5b00000b5a00000c5a0c5b00000b5b000000000b5a0c5a0c5b000000000c590c5b00000b5b0000000000000b5a0c590c5b000000000b5a0b5b000000000c570c5b00000c5a0c5b000000000b5a0b5a000000000000000000000c5b0c5900000b5b00000b5a0c5a0c5b0000000000000c5f125d00000d5e00000d5e00000f5c00000e5b00000d5b00000d5c0d5a000000000b5b00000c5b0d5b0d58000000000c5a0c5b00000000000000000b5a0b5b00000b5a0c580c5b0000000000000b590b5b00000b5a0b5a00000000000000000b5a0b5b00000b590b5a000000000a5a0b5a0b590000000000000c5c0c5b00000c5b0c5b000000000b5a0b5a000000000b5a0b5900000c590c5b00000b5a000000000000000000000000000100000000⟩,
+   ⟨2, true, 0, [(5, 0), (5, 4), (5, 2), (5, 6)], 0x0001000100000001000100000000⟩]
+
+set_option maxHeartbeats 22000000 in
+-- Check every terminal price and its congruence exclusion in the kernel.
+private theorem at125p3l7batch1Ok : proved 125 794 3 7 at125p3l7batch1 := by
+  apply History.verify_sound (p := prefix3p7u125) prefix3p7u125Eq
+  · decide +kernel
+  · exact ⟨⟨(Cell.halves (i := 3) (l := 7) at125p6l8a5r1 at125p7l8a5r1), ⟨(Cell.halves (i := 3) (l := 7) at125p6l8a6r3 at125p7l8a6r3), ⟨(Cell.halves (i := 3) (l := 7) at125p6l8a6r7 at125p7l8a6r7), ⟨(Cell.halves (i := 3) (l := 7) at125p6l8a12r623 at125p7l8a12r623), True.intro⟩⟩⟩⟩, ⟨⟨(Cell.halves (i := 3) (l := 7) at125p6l8m5r0 at125p7l8m5r0), ⟨(Cell.halves (i := 3) (l := 7) at125p6l8m5r4 at125p7l8m5r4), ⟨(Cell.halves (i := 3) (l := 7) at125p6l8m5r2 at125p7l8m5r2), ⟨(Cell.halves (i := 3) (l := 7) at125p6l8m5r6 at125p7l8m5r6), True.intro⟩⟩⟩⟩, True.intro⟩⟩
+
+theorem at125p3l7a3r1 : Cell 125 794 3 7 3 false 1 :=
+  at125p3l7batch1Ok.1
+
+theorem at125p3l7m3r0 : Cell 125 794 3 7 3 true 0 :=
+  at125p3l7batch1Ok.2.1
+
+private def at125p3l7batch2 : List Branch :=
+  [⟨2, true, 1, [(6, 9), (13, 1813), (18, 65461), (6, 13), (5, 3), (5, 7)], 0x00010001000000010c5b0c5b00000c5a0c5b000000000c590c5b00000c5a0c5b00000000000000010e5f0000115d0000105d00000f5c00000e5d00000d5b00000c5b00000d590d5c00000c5b000000000c5a0c5b00000c5a0c5b00000000000000000b5b0b5a00000b5a0b59000000000b5a0b5a000000010d5700000c5b00000b5a00000000000000000b5b0c5b0c59000000000b5a0c5b0c5a0000000000000b5b0b5a00000b5a0b590000000000000d5b0d5c00000c5b00000c5b0c5d0e5a00000d5c0000000000000b590b5a000000000b5a0c5b0d580d570000000000000c5b0c5a00000b5b00000000000000000000000000010c5a0c5b00000c590c5b000000000c5a0c5b00000c5a0c5b0000000000000e5c0c5d0f59000000000d5c00000c5b00000d5a0d5c00000c5b000000000c5a0c5b00000c5b0c5b00000000000000000c5b0c5a00000c5b0c5a000000000c5b0c5800000b5b000000000b5a0c5b0d590d5b0000000000000b5a0b5b00000000000000000b5a0c5b0c58000000000b5b0b5a000000000b5a0b5a00000b5b0b590000000000000e5b0d5c00000d5c00000c5c00000c5a0c5b000000000b5b0c5a0c5b0000000000000b5a0c590c5b000000000c5b0c5b00000d5a0d5c00000c5b000000000000000000000000000000000000⟩]
+
+set_option maxHeartbeats 22000000 in
+-- Check every terminal price and its congruence exclusion in the kernel.
+private theorem at125p3l7batch2Ok : proved 125 794 3 7 at125p3l7batch2 := by
+  apply History.verify_sound (p := prefix3p7u125) prefix3p7u125Eq
+  · decide +kernel
+  · exact ⟨⟨(Cell.halves (i := 3) (l := 7) at125p6l8m6r9 at125p7l8m6r9), ⟨(Cell.halves (i := 3) (l := 7) at125p6l8m13r1813 at125p7l8m13r1813), ⟨(Cell.halves (i := 3) (l := 7) at125p6l8m18r65461 at125p7l8m18r65461), ⟨(Cell.halves (i := 3) (l := 7) at125p6l8m6r13 at125p7l8m6r13), ⟨(Cell.halves (i := 3) (l := 7) at125p6l8m5r3 at125p7l8m5r3), ⟨(Cell.halves (i := 3) (l := 7) at125p6l8m5r7 at125p7l8m5r7), True.intro⟩⟩⟩⟩⟩⟩, True.intro⟩
+
+theorem at125p3l7m3r1 : Cell 125 794 3 7 3 true 1 :=
+  at125p3l7batch2Ok.1
+
+theorem at125p3l7 : Sector 125 794 3 7 :=
+  roots at125p3l7a3r0 at125p3l7a3r1 at125p3l7m3r0 at125p3l7m3r1
+
+private def at125p8l8batch0 : List Branch :=
+  [⟨17, true, 65464, [], 0x0b60⟩,
+   ⟨17, true, 65458, [], 0x0e5a⟩,
+   ⟨17, true, 65466, [], 0x0f5a⟩,
+   ⟨17, true, 65462, [], 0x0c5d⟩]
+
+set_option maxHeartbeats 22000000 in
+-- Check every terminal price and its congruence exclusion in the kernel.
+private theorem at125p8l8batch0Ok : proved 125 794 8 8 at125p8l8batch0 := by
+  apply History.verify_sound (p := prefix8p8u125) prefix8p8u125Eq
+  · decide +kernel
+  · exact ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, True.intro⟩⟩⟩⟩
+
+theorem at125p8l8m18r65464 : Cell 125 794 8 8 18 true 65464 :=
+  at125p8l8batch0Ok.1
+
+theorem at125p8l8m18r65458 : Cell 125 794 8 8 18 true 65458 :=
+  at125p8l8batch0Ok.2.1
+
+theorem at125p8l8m18r65466 : Cell 125 794 8 8 18 true 65466 :=
+  at125p8l8batch0Ok.2.2.1
+
+theorem at125p8l8m18r65462 : Cell 125 794 8 8 18 true 65462 :=
+  at125p8l8batch0Ok.2.2.2.1
+
+private def at125p9l8batch0 : List Branch :=
+  [⟨17, true, 65464, [], 0x0b5e⟩,
+   ⟨17, true, 65458, [], 0x0960⟩,
+   ⟨17, true, 65466, [], 0x0a60⟩,
+   ⟨17, true, 65462, [], 0x0a5f⟩]
+
+set_option maxHeartbeats 22000000 in
+-- Check every terminal price and its congruence exclusion in the kernel.
+private theorem at125p9l8batch0Ok : proved 125 794 9 8 at125p9l8batch0 := by
+  apply History.verify_sound (p := prefix9p8u125) prefix9p8u125Eq
+  · decide +kernel
+  · exact ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, True.intro⟩⟩⟩⟩
+
+theorem at125p9l8m18r65464 : Cell 125 794 9 8 18 true 65464 :=
+  at125p9l8batch0Ok.1
+
+theorem at125p9l8m18r65458 : Cell 125 794 9 8 18 true 65458 :=
+  at125p9l8batch0Ok.2.1
+
+theorem at125p9l8m18r65466 : Cell 125 794 9 8 18 true 65466 :=
+  at125p9l8batch0Ok.2.2.1
+
+theorem at125p9l8m18r65462 : Cell 125 794 9 8 18 true 65462 :=
+  at125p9l8batch0Ok.2.2.2.1
+
+end CollatzLocal.Narrow.TwinClaim
+end

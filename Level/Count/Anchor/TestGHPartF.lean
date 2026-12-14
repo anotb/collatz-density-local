@@ -1,0 +1,213 @@
+module
+
+public import Level.Count.Estimate.TwinClaimHistory
+public import Level.Count.Angles.PrefixCW
+public import Level.Count.Anchor.TestGHPartD
+public import Level.Count.Anchor.TestGHPartE
+
+/-! # The unmarked estimate at binary skip 189 -/
+
+@[expose] public section
+namespace CollatzLocal.Narrow.TwinClaim
+open Twin
+
+set_option maxRecDepth 32768
+set_option linter.style.longLine false
+
+private def at189p1l9batch0 : List Branch :=
+  [⟨7, false, 40, [], 0x0d810d8100000c8500000c850c84000000000c830c8400000c840c850000000000000d830d8100000d810d85000000000c840c84000000000c850c8400000c810c850000000000000000⟩,
+   ⟨7, false, 44, [], 0x0c810c8500000c840c85000000000c810c8300000c840d850d8600000000000000000c840d810d85000000000c840c85000000000c850c8300000c810c840000000000000000⟩,
+   ⟨17, false, 65442, [], 0x1081⟩,
+   ⟨8, false, 42, [], 0x0c840d810d84000000000d810d8100000c85000000000c850c8400000c810c84000000000000⟩,
+   ⟨17, false, 65434, [], 0x0e87⟩,
+   ⟨17, false, 65422, [], 0x0e88⟩,
+   ⟨8, false, 78, [], 0x0d810d8500000d840d81000000000c840c85000000000c850d850d84000000000c850e810e8100000d810000000000000000⟩,
+   ⟨7, false, 57, [], 0x0c850d810d85000000000c850c84000000000c850c8400000c810c830000000000000b840c810c85000000000c830c8500000c850c840000000000000000⟩,
+   ⟨7, false, 37, [], 0x0c840c8500000c840c85000000000c830c8500000c840c850000000000000d850d8100000d850d84000000000c850d850d830000000000000c850c8400000d810d8100000c840000000000000000⟩,
+   ⟨7, false, 3, [], 0x0c850c8400000c850c83000000000b840c810c840000000000000c850c8100000c850c84000000000c850c8100000c840c820000000000000000⟩,
+   ⟨17, false, 65443, [], 0x1081⟩,
+   ⟨8, false, 107, [], 0x0d810d8100000c8500000c840c85000000000c810c8500000c850d850d840000000000000000⟩,
+   ⟨17, false, 65423, [], 0x0e88⟩,
+   ⟨6, true, 0, [], 0x0c850d840d85000000000d850d8100000c85000000000c840c8400000c850d810d8100000000000000000d850d8100000d850d84000000000c850d860e8100000d810000000000000c840c8500000c850c8300000000000000000c810c8500000c820c84000000000c850c8400000c830c850000000000000c840c8500000c810c85000000000b840c810c8400000000000000000000⟩]
+
+set_option maxHeartbeats 22000000 in
+-- Check every terminal price and its congruence exclusion in the kernel.
+private theorem at189p1l9batch0Ok : proved 189 823 1 9 at189p1l9batch0 := by
+  apply History.verify_sound (p := prefix1p9u189) prefix1p9u189Eq
+  · decide +kernel
+  · exact ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, True.intro⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩
+
+theorem at189p1l9a8r40 : Cell 189 823 1 9 8 false 40 :=
+  at189p1l9batch0Ok.1
+
+theorem at189p1l9a8r44 : Cell 189 823 1 9 8 false 44 :=
+  at189p1l9batch0Ok.2.1
+
+theorem at189p1l9a18r65442 : Cell 189 823 1 9 18 false 65442 :=
+  at189p1l9batch0Ok.2.2.1
+
+theorem at189p1l9a9r42 : Cell 189 823 1 9 9 false 42 :=
+  at189p1l9batch0Ok.2.2.2.1
+
+theorem at189p1l9a18r65434 : Cell 189 823 1 9 18 false 65434 :=
+  at189p1l9batch0Ok.2.2.2.2.1
+
+theorem at189p1l9a18r65422 : Cell 189 823 1 9 18 false 65422 :=
+  at189p1l9batch0Ok.2.2.2.2.2.1
+
+theorem at189p1l9a9r78 : Cell 189 823 1 9 9 false 78 :=
+  at189p1l9batch0Ok.2.2.2.2.2.2.1
+
+theorem at189p1l9a8r57 : Cell 189 823 1 9 8 false 57 :=
+  at189p1l9batch0Ok.2.2.2.2.2.2.2.1
+
+theorem at189p1l9a8r37 : Cell 189 823 1 9 8 false 37 :=
+  at189p1l9batch0Ok.2.2.2.2.2.2.2.2.1
+
+theorem at189p1l9a8r3 : Cell 189 823 1 9 8 false 3 :=
+  at189p1l9batch0Ok.2.2.2.2.2.2.2.2.2.1
+
+theorem at189p1l9a18r65443 : Cell 189 823 1 9 18 false 65443 :=
+  at189p1l9batch0Ok.2.2.2.2.2.2.2.2.2.2.1
+
+theorem at189p1l9a9r107 : Cell 189 823 1 9 9 false 107 :=
+  at189p1l9batch0Ok.2.2.2.2.2.2.2.2.2.2.2.1
+
+theorem at189p1l9a18r65423 : Cell 189 823 1 9 18 false 65423 :=
+  at189p1l9batch0Ok.2.2.2.2.2.2.2.2.2.2.2.2.1
+
+theorem at189p1l9m7r0 : Cell 189 823 1 9 7 true 0 :=
+  at189p1l9batch0Ok.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+
+private def at189p1l9batch1 : List Branch :=
+  [⟨17, true, 65424, [], 0x1188⟩,
+   ⟨6, true, 24, [(18, 65432)], 0x0c850c8400000c840c85000000000c850c8400000c810c820000000000000b840c810c83000000000c840c8500000c850c8300000000000000000d810d8500000d850d85000000000c850d840d850000000000000c840c8400000d860d8300000d850d81000000000000000000011281000011810000108100000f8100000e8500000d8400000d850d85000000000d810d8500000c85000000000c850c8400000d810d8100000c8500000000000000000000⟩,
+   ⟨12, true, 260, [], 0x0d81⟩,
+   ⟨7, true, 34, [], 0x0c840d810d85000000000c840c85000000000c850d810d81000000000c850c840000000000000d860d8100000d850d85000000000d840d8500000e860e8100000d840000000000000c850c8400000c840c850000000000000000⟩,
+   ⟨17, true, 65434, [], 0x0e88⟩,
+   ⟨7, true, 6, [], 0x0c830c8500000c850c84000000000c830c8400000c840c850000000000000c850d810d81000000000c850c84000000000c840c8500000c850c840000000000000000⟩,
+   ⟨17, true, 65422, [], 0x0e88⟩,
+   ⟨7, true, 33, [], 0x0c830d810d86000000000c840c85000000000c840c8500000c830c840000000000000d860e8100000d8100000d850d84000000000d850d8600000e860e8100000d840000000000000c850d810d81000000000c840c840000000000000000⟩,
+   ⟨6, true, 9, [], 0x0c840c8500000c840d810d850000000000000c830c8500000c850d850d8400000000000000000c850d810d84000000000c840c85000000000c840c8400000c810c8500000000000000000c840c8500000c830c85000000000c840d850d85000000000c840c850000000000000d860d8100000d850d81000000000d810d8500000c84000000000c850c8400000c840d810d81000000000000000000000000⟩]
+
+set_option maxHeartbeats 22000000 in
+-- Check every terminal price and its congruence exclusion in the kernel.
+private theorem at189p1l9batch1Ok : proved 189 823 1 9 at189p1l9batch1 := by
+  apply History.verify_sound (p := prefix1p9u189) prefix1p9u189Eq
+  · decide +kernel
+  · exact ⟨True.intro, ⟨⟨(Cell.halves (i := 1) (l := 9) at189p2l10m18r65432 at189p3l10m18r65432), True.intro⟩, ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, True.intro⟩⟩⟩⟩⟩⟩⟩⟩⟩
+
+theorem at189p1l9m18r65424 : Cell 189 823 1 9 18 true 65424 :=
+  at189p1l9batch1Ok.1
+
+theorem at189p1l9m7r24 : Cell 189 823 1 9 7 true 24 :=
+  at189p1l9batch1Ok.2.1
+
+theorem at189p1l9m13r260 : Cell 189 823 1 9 13 true 260 :=
+  at189p1l9batch1Ok.2.2.1
+
+theorem at189p1l9m8r34 : Cell 189 823 1 9 8 true 34 :=
+  at189p1l9batch1Ok.2.2.2.1
+
+theorem at189p1l9m18r65434 : Cell 189 823 1 9 18 true 65434 :=
+  at189p1l9batch1Ok.2.2.2.2.1
+
+theorem at189p1l9m8r6 : Cell 189 823 1 9 8 true 6 :=
+  at189p1l9batch1Ok.2.2.2.2.2.1
+
+theorem at189p1l9m18r65422 : Cell 189 823 1 9 18 true 65422 :=
+  at189p1l9batch1Ok.2.2.2.2.2.2.1
+
+theorem at189p1l9m8r33 : Cell 189 823 1 9 8 true 33 :=
+  at189p1l9batch1Ok.2.2.2.2.2.2.2.1
+
+theorem at189p1l9m7r9 : Cell 189 823 1 9 7 true 9 :=
+  at189p1l9batch1Ok.2.2.2.2.2.2.2.2.1
+
+private def at189p1l9batch2 : List Branch :=
+  [⟨17, true, 65433, [], 0x0f89⟩,
+   ⟨17, true, 65421, [], 0x0d88⟩,
+   ⟨10, true, 323, [], 0x0c840c820000⟩,
+   ⟨11, true, 611, [], 0x0c82⟩,
+   ⟨6, true, 19, [(18, 65427)], 0x0c850c8400000d850d8100000c85000000000c810c8300000c840c850000000000000c810c8400000c840c85000000000c840c8400000c830c8500000000000000000c850e810e8100000d85000000000c840c85000000000c830c8400000c840d850d81000000000000000000011281000011810000108100000f8100000e8600000d8500000d840d85000000000d810d8500000c85000000000d840d8500000c8300000d810d8600000c8500000000000000000000⟩,
+   ⟨6, true, 7, [], 0x0c840d810d85000000000d840d8100000c85000000000c820c8500000c840c850000000000000d850d8100000d810d86000000000d850d8100000d850d810000000000000c840c8500000c810c8300000000000000000c850c8300000c850c84000000000c850c8400000c850e810e8100000d8100000000000000000c850c8400000c850c84000000000c850c8300000c840c8400000000000000000000⟩,
+   ⟨17, true, 65423, [], 0x0e89⟩]
+
+set_option maxHeartbeats 22000000 in
+-- Check every terminal price and its congruence exclusion in the kernel.
+private theorem at189p1l9batch2Ok : proved 189 823 1 9 at189p1l9batch2 := by
+  apply History.verify_sound (p := prefix1p9u189) prefix1p9u189Eq
+  · decide +kernel
+  · exact ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨⟨(Cell.halves (i := 1) (l := 9) at189p2l10m18r65427 at189p3l10m18r65427), True.intro⟩, ⟨True.intro, ⟨True.intro, True.intro⟩⟩⟩⟩⟩⟩⟩
+
+theorem at189p1l9m18r65433 : Cell 189 823 1 9 18 true 65433 :=
+  at189p1l9batch2Ok.1
+
+theorem at189p1l9m18r65421 : Cell 189 823 1 9 18 true 65421 :=
+  at189p1l9batch2Ok.2.1
+
+theorem at189p1l9m11r323 : Cell 189 823 1 9 11 true 323 :=
+  at189p1l9batch2Ok.2.2.1
+
+theorem at189p1l9m12r611 : Cell 189 823 1 9 12 true 611 :=
+  at189p1l9batch2Ok.2.2.2.1
+
+theorem at189p1l9m7r19 : Cell 189 823 1 9 7 true 19 :=
+  at189p1l9batch2Ok.2.2.2.2.1
+
+theorem at189p1l9m7r7 : Cell 189 823 1 9 7 true 7 :=
+  at189p1l9batch2Ok.2.2.2.2.2.1
+
+theorem at189p1l9m18r65423 : Cell 189 823 1 9 18 true 65423 :=
+  at189p1l9batch2Ok.2.2.2.2.2.2.1
+
+theorem at189p1l9a18r65424 : Cell 189 823 1 9 18 false 65424 :=
+  (Cell.halves (i := 1) (l := 9) at189p2l10a18r65424 at189p3l10a18r65424)
+
+theorem at189p1l9a18r65432 : Cell 189 823 1 9 18 false 65432 :=
+  (Cell.halves (i := 1) (l := 9) at189p2l10a18r65432 at189p3l10a18r65432)
+
+theorem at189p1l9a18r65428 : Cell 189 823 1 9 18 false 65428 :=
+  (Cell.halves (i := 1) (l := 9) at189p2l10a18r65428 at189p3l10a18r65428)
+
+theorem at189p1l9a18r65426 : Cell 189 823 1 9 18 false 65426 :=
+  (Cell.halves (i := 1) (l := 9) at189p2l10a18r65426 at189p3l10a18r65426)
+
+theorem at189p1l9a18r65430 : Cell 189 823 1 9 18 false 65430 :=
+  (Cell.halves (i := 1) (l := 9) at189p2l10a18r65430 at189p3l10a18r65430)
+
+theorem at189p1l9a18r65425 : Cell 189 823 1 9 18 false 65425 :=
+  (Cell.halves (i := 1) (l := 9) at189p2l10a18r65425 at189p3l10a18r65425)
+
+theorem at189p1l9a18r65433 : Cell 189 823 1 9 18 false 65433 :=
+  (Cell.halves (i := 1) (l := 9) at189p2l10a18r65433 at189p3l10a18r65433)
+
+theorem at189p1l9a18r65429 : Cell 189 823 1 9 18 false 65429 :=
+  (Cell.halves (i := 1) (l := 9) at189p2l10a18r65429 at189p3l10a18r65429)
+
+theorem at189p1l9a18r65427 : Cell 189 823 1 9 18 false 65427 :=
+  (Cell.halves (i := 1) (l := 9) at189p2l10a18r65427 at189p3l10a18r65427)
+
+theorem at189p1l9a18r65431 : Cell 189 823 1 9 18 false 65431 :=
+  (Cell.halves (i := 1) (l := 9) at189p2l10a18r65431 at189p3l10a18r65431)
+
+theorem at189p1l9m18r65428 : Cell 189 823 1 9 18 true 65428 :=
+  (Cell.halves (i := 1) (l := 9) at189p2l10m18r65428 at189p3l10m18r65428)
+
+theorem at189p1l9m18r65426 : Cell 189 823 1 9 18 true 65426 :=
+  (Cell.halves (i := 1) (l := 9) at189p2l10m18r65426 at189p3l10m18r65426)
+
+theorem at189p1l9m18r65430 : Cell 189 823 1 9 18 true 65430 :=
+  (Cell.halves (i := 1) (l := 9) at189p2l10m18r65430 at189p3l10m18r65430)
+
+theorem at189p1l9m18r65425 : Cell 189 823 1 9 18 true 65425 :=
+  (Cell.halves (i := 1) (l := 9) at189p2l10m18r65425 at189p3l10m18r65425)
+
+theorem at189p1l9m18r65429 : Cell 189 823 1 9 18 true 65429 :=
+  (Cell.halves (i := 1) (l := 9) at189p2l10m18r65429 at189p3l10m18r65429)
+
+theorem at189p1l9m18r65431 : Cell 189 823 1 9 18 true 65431 :=
+  (Cell.halves (i := 1) (l := 9) at189p2l10m18r65431 at189p3l10m18r65431)
+
+end CollatzLocal.Narrow.TwinClaim
+end

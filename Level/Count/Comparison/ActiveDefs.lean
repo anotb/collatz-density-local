@@ -1,0 +1,202 @@
+module
+
+public import Level.Five.Family
+public import Level.Five.Filters
+public import Level.FixedTime.Terminal
+public import CollatzPosDens.Characters.FxOffsetLaw
+
+/-!
+# Counts and asymmetric clock windows at the fine entrance
+
+Each column stores its successive entries in 32-bit digits, beginning
+with the least significant digit. The schedule is fixed data. Its
+strict growth, both packing margins, and the endpoint dates are
+checked in the kernel.
+-/
+
+@[expose] public section
+namespace CollatzLocal.Narrow.Active
+
+open Finset
+
+def readGrid (a j : ℕ) : ℕ := (a >>> (32 * j)) % 4294967296
+
+def d : ℕ → ℕ := readGrid 0x1A867EAD191E301317990739166F73B91511056B13F325AA12BE651511D2440E10BC396C0FD960360EE4629C0E28FCAA0D4C59CC0C98502F0BD5E35C0B41239D0A92077D0A031E680968CC2308F2B45F0867B40707F63DF6077BBADE071DF4AD06AF989806557F1E05F437A205A9BC920552191F050A888204BD45B6048219AA043C7D0E0403A16503C640BE03973ABB035FEBF40332BC240301F63002DC949E02B09FE5028CB39B0265EE9B02483496022542810208B0E301E9DCCE01D236AB01B66BC8019FB10D01872B0A0174588B015E3BB3014C243701389FFF0129A30D0118090A0109A0B400FA16A600EE25A100E0210A00D4A62500C8451000BEBFF200B3946000AA6D3000A08F0E0098F6D100900EBD0088C1380080E241007AD20C0073B6C3006DE204006799990062C156005D149900586BAE005366BB004F86CE004AFE1400474427004340FB0040271C003C86D800398B420036555A0033D94A0030F22C002E8E44002BFBE50029FDA70027AA160025BF1F0023AF1E0022154200203759001EACE3001D04E1001BBB2A001A3B240018FDBC0017A8BF00169F1300156A0600146A330013578A00128116001187F50010B965000FDBC5000F2E52000E6521000DBE02000D0AD6000C7E40000BDB72000B53F0000AC2C8000A50900009CC8800095E660008E88700088B7E000820290007C66B0007667600071A790006C2FE000679A800062B540005ED130005A59200056976000529550004F62A0004BB8A00048A1C0004557000042B3B0003FB020003D2370003A6CD000383DB00035C0C00033A41000316570002F94A0002D84D0002BC3100029E5D0002861C00026AA90002532D00023A4C000225F500020F050001FB4F0001E6770001D5530001C2110001B17200019FE600019161000181220001730C00016433000157D700014A1000013E0F0001316F000126DB00011B1C000110D3000106080000FCEC0000F2DB0000E9FE0000E0B60000D8D30000D0600000C8E80000C11A0000BA6F0000B34F0000ACFC0000A6630000A0B900009AAF0000954D00008FB200008ADB000085B60000811B00007C5100007829000073C100006FCA00006BAD000068160000644A000060DC00005D4E00005A2F000056E5000053E9000050D200004E1700004B390000489C000045E900004382000040FE00003EB000003C5100003A30000037F8000035ED000033D4000031EF00002FF700002E2400002C4600002A94000028D20000272F00002583000023FC00002268000020EE00001F8600001E3C00001CE700001BA800001A78000019600000183F000017300000162E0000153F000014490000136200001285000011B8000010E60000102000000F6200000EB100000DFE00000D5500000CB300000C1B00000B8200000AF100000A65000009E200000960000008E40000086C000007FC
+def lo : ℕ → ℕ := readGrid 0x0017D70700171B5A001672070015C241001528B4001482450013EC1A001350380012C8090012346F0011AF40001125000010AC360010294E000FB32E000F3891000ECD6E000E5953000DF08C000D83CC000D24C3000CBDC8000C60D7000C0060000BAC11000B50B8000AFE45000AA8B3000A5DE7000A0CDE0009C3B8000977CF000935710008ED8D0008ACA60008694C00082E670007EE9E0007B50600077943000744FE00070C640006D9460006A43D000675D80006439C0006163C0005E7290005BDF9000591620005691A00053F5000051ABD0004F3270004CF620004AA48000489CC000466A5000446DF000425EC000409100003E9D70003CD9D0003B058000396B200037AF5000361DF000347DD000331110003186B0003021E0002EB000002D6BA0002C0D00002ACFB0002986D000286640002738700026273000250C0000241360002306E0002213B0002117C000203A60001F4B70001E72F0001D92A0001CCD70001BF8B0001B37C0001A70000019C040001902B0001856C00017A4B0001707E000165EE00015C570001526A000149AB0001403F000137B000012ED50001270400011E9B000116F500010F0C0001080F0001008B0000F9B40000F2A20000EC610000E5A80000DF880000D9340000D3990000CD940000C8170000C26C0000BD640000B7FF0000B3120000ADFC0000A9770000A4A00000A03300009BA2000097910000933700008F3B00008B20000087760000838C00007FF500007C42000078F30000756C0000722E00006ED700006BD9000068A9000065BB000062B70000600100005D1F00005A77000057BC00005546000052A90000503F00004DC400004B8700004928000046F6000044B5000042AA0000408100003E8000003C7200003A940000389C000036C7000034E6000033300000316300002FB500002DFD00002C6B00002AC400002939000027A500002632000024AD00002341000021CD0000207600001F8500001EA200001DBB00001CE600001C0A00001B3B00001A68000019A5000018DC0000181E0000175D000016AA000015F20000154400001493000013EE00001345000012A5000012020000116A000010CE0000103A00000FA400000F1700000E8700000DFE00000D7300000CF000000C6A00000BEB00000B6A00000AF000000A74000009FD00000985000009130000089F00000830000007C000000756000006EA0000068200000619000005B500000550000004EE0000048C0000042E000003CF000003730000034900000321000002F8000002D1000002AB00000286000002610000023D0000021A000001F8000001D6000001B5000001950000017600000157000001390000011B000000FE000000E5000000CD000000B60000009F00000088000000720000005C0000004700000035000000230000001100000000
+def hi : ℕ → ℕ := readGrid 0x00180D63001751B60016A8630015F89D00155F100014B8A100142276001386940012FE6500126ACB0011E59C00115B5C0010E29200105FAA000FE98A000F6EED000F03CA000E8FAF000E26E8000DBA28000D5B1F000CF424000C9733000C36BC000BE26D000B8714000B34A1000ADF0F000A9443000A433A0009FA140009AE2B00096BCD000923E90008E30200089FA8000864C3000824FA0007EB620007AF9F00077B5A000742C000070FA20006DA990006AC34000679F800064C9800061D850005F4550005C7BE00059F76000575AC0005511900052983000505BE0004E0A40004C02800049D0100047D3B00045C4800043F6C00042033000403F90003E6B40003CD0E0003B1510003983B00037E390003676D00034EC70003387A0003215C00030D160002F72C0002E3570002CEC90002BCC00002A8700002960C000282FD000272410002602F00024FD100023EDC00022FF600021FE10002114E000202350001F4EF0001E69D0001D9A10001CC2F0001C05A0001B3980001A80500019C090001917B0001861C00017BC900017119000167AD00015D880001545000014AC60001425B0001394C0001310F0001288A00012103000118EB0001118D000109EF000103320000FBF50000F55D0000EE8C0000E8830000E2080000DC1F0000D6040000D0990000CACA0000C57C0000C0020000BB240000B5ED0000B1290000AC3E0000A7DD0000A32E00009EE400009A78000096860000924F00008E7100008A75000086E50000831800007F9B00007C03000078CB0000755D0000723500006EF500006C0A000068EF00006613000063220000607C00005DAC00005B1300005868000055FF000053710000511400004EA700004C7400004A21000047F9000045C3000043C1000041A200003FA900003DA300003BCC000039DB0000380C0000363200003481000032B90000310F00002F5C00002DCD00002C2A00002AA200002911000027A000002680000025720000245E0000236000002259000021620000206600001F7D00001E8D00001DAB00001CC500001BEF00001B1300001A4300001970000018AB000017E10000172200001660000015AB000014F1000014400000138D000012E50000123900001196000010F00000105400000FB500000F1D00000E8300000DF200000D5E00000CD100000C4200000BBB00000B3100000AAD00000A27000009A800000927000008AB0000082E000007B70000073E000006CA00000655000005E50000057300000505000004CE000004990000046400000430000003FE000003CE0000039D0000036E0000034000000314000002E7000002BC000002920000026A0000024100000219000001F2000001CD000001AD0000018E0000017000000153000001360000011A000000FE000000E3000000CB000000B40000009D00000087
+
+def window (j : ℕ) := Icc (2 * d j - lo j) (2 * d j + hi j)
+def curQ (j : ℕ) := d (j + 3) - d j
+def nextQ (j : ℕ) := d (j + 4) - d j
+def look (j : ℕ) := min 2 (30 - j)
+
+def gridOK (j : ℕ) : Bool :=
+  decide (d j < d (j + 1) ∧ d (j + 3) < d (j + 4) ∧
+    lo j ≤ 2 * d j ∧ lo j ≤ lo (j + 1) ∧ hi j ≤ hi (j + 1) ∧
+    317 * d (j + 4) + 200 * 77 ≤ 200 * (2 * d j - lo j) ∧
+    317 * d j + 117 * (d (j + 1) - d j) + 200 * 100 ≤ 200 * (2 * d j - lo j) ∧
+    1000 * (d (j + look j) - d j) ≤ 670 * curQ j ∧ lo j + hi j + 1 ≤ 2 ^ 23 ∧
+    1000 * lo j + 585 * (d (j+4) - d j) + 100000 ≤ 415 * d j)
+
+def gridScan : ℕ → Bool
+  | 0 => true
+  | j + 1 => gridOK j && gridScan j
+
+private theorem scan_at {n : ℕ} (hs : gridScan n = true) {j : ℕ} (hj : j < n) : gridOK j = true := by
+  induction n with
+  | zero => omega
+  | succ n ih =>
+    rw [gridScan, Bool.and_eq_true] at hs
+    rcases Nat.eq_or_lt_of_le (Nat.le_of_lt_succ hj) with rfl | h
+    · exact hs.1
+    exact ih hs.2 h
+
+structure Grid (j : ℕ) : Prop where
+  lt : d j < d (j + 1)
+  later : d (j + 3) < d (j + 4)
+  left : lo j ≤ 2 * d j
+  lo_le : lo j ≤ lo (j + 1)
+  hi_le : hi j ≤ hi (j + 1)
+  pack : 317 * d (j + 4) + 200 * 77 ≤ 200 * (2 * d j - lo j)
+  offset : 317 * d j + 117 * (d (j + 1) - d j) + 200 * 100 ≤ 200 * (2 * d j - lo j)
+  look_le : 1000 * (d (j + look j) - d j) ≤ 670 * curQ j
+  width : lo j + hi j + 1 ≤ 2 ^ 23
+  extra : 1000 * lo j + 585 * (d (j+4) - d j) + 100000 ≤ 415 * d j
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 1200000 in
+theorem grid {j : ℕ} (hj : j < 256) : Grid j := by
+  have h := scan_at (n := 256) (by decide +kernel) hj
+  rw [gridOK, decide_eq_true_eq] at h
+  obtain ⟨h1,h2,h3,h4,h5,h6,h7,h8,h9,h10⟩ := h
+  exact ⟨h1,h2,h3,h4,h5,h6,h7,h8,h9,h10⟩
+
+theorem start_dates :
+    d 0 = 2044 ∧ d 1 = 2156 ∧ d 2 = 2276 ∧ d 3 = 2400 ∧
+    lo 0 = 0 ∧ lo 1 = 17 ∧ lo 2 = 35 ∧
+    hi 0 = 135 ∧ hi 1 = 157 ∧ hi 2 = 180 := by decide +kernel
+
+theorem end_dates :
+    d 144 = 818752 ∧ d 147 = 943393 ∧ lo 144 = 60513 ∧ hi 144 = 66354 ∧
+    d 246 = 211308591 ∧ d 247 = 223107532 ∧ d 248 = 237567146 ∧ d 249 = 249848476 ∧
+    lo 246 = 1158976 ∧ hi 246 = 1172892 := by decide +kernel
+
+theorem d_lt {j : ℕ} (hj : j < 259) : d j < d (j + 1) := by
+  by_cases h : j < 256
+  · exact (grid h).lt
+  obtain ⟨i, rfl⟩ : ∃ i, j = i + 3 := ⟨j - 3, by omega⟩
+  exact (grid (j := i) (by omega)).later
+
+theorem d_le {i j : ℕ} (hij : i ≤ j) (hj : j ≤ 259) : d i ≤ d j := by
+  induction j, hij using Nat.le_induction with
+  | base => exact le_rfl
+  | succ j h ih => exact (ih (by omega)).trans (d_lt hj).le
+
+theorem mem_window {S j : ℕ} :
+    S ∈ window j ↔ 2 * d j ≤ S + lo j ∧ S ≤ 2 * d j + hi j := by
+  rw [window, mem_Icc, Nat.sub_le_iff_le_add]
+
+theorem card_window {j : ℕ} (hj : j < 256) : (window j).card = lo j + hi j + 1 := by
+  have h := (grid hj).left
+  rw [window, Nat.card_Icc]
+  omega
+
+theorem grid_extra {j : ℕ} (hj : j < 256) : (window j).card ≤ 2 ^ 23 ∧
+    415 * d j ≥ 1000 * lo j + 585 * (d (j+4) - d j) + 100000 := by
+  rw [card_window hj]
+  exact ⟨(grid hj).width, (grid hj).extra⟩
+
+theorem look_le (j : ℕ) : look j ≤ 2 := min_le_left _ _
+theorem look_zero {j : ℕ} (h : 30 ≤ j) : look j = 0 := by simp [look, Nat.sub_eq_zero_of_le h]
+
+/-!
+# Active words and their forecasts
+
+Every family stops at an odd departure. Its next block depends on
+the previous duration only. The scale is applied to each parent
+once. Weights can be inherited from the entrance, or decreased by
+booking a branch at a crossing. The separate sum `drops` charges
+precisely this decrease with the new clock restrictions in force.
+-/
+
+set_option exponentiation.threshold 2500
+
+open Finset CollatzPosDens CollatzPosDens.Level.FixedTime Five
+
+noncomputable def scale : ℝ := 3 * 2 ^ 65
+
+def Seed (A : Finset BWord) : Prop :=
+  ∀ u ∈ A, ones u = 2044 ∧ u.getLast? = some true ∧ 4088 ≤ u.length ∧ u.length ≤ 4223 ∧
+    59 / 64 ≤ (boff u : ℝ) ∧ (boff u : ℝ) ≤ 59 / 64 + 1 / 2 ^ 67 + 1 / 2 ^ 79
+
+def block (j S : ℕ) : Finset BWord :=
+  (wordsUpTo (2 * d (j+1) + hi (j+1))).filter fun v =>
+    ones v = d (j+1) - d j ∧ v.getLast? = some true ∧ S + v.length ∈ window (j+1)
+
+def family (A : Finset BWord) : ℕ → Finset BWord
+  | 0 => A
+  | j+1 => (family A j).biUnion fun u => (block j u.length).image fun v => u ++ v
+
+def tails (j : ℕ) : ℕ → ℕ → Finset BWord
+  | 0, _ => {[]}
+  | n+1, S => (tails j n S).biUnion fun u =>
+      (block (j+n) (S+u.length)).image fun v => u ++ v
+
+def Weighted (A : Finset BWord) (α : BWord → ℝ) : Prop :=
+  ∀ j ≤ 256, ∀ u ∈ family A j, 0 ≤ α u ∧ α u ≤ 1
+
+def Inherited (A : Finset BWord) (α : BWord → ℝ) : Prop :=
+  ∀ j < 256, ∀ u ∈ family A j, ∀ v ∈ block j u.length, α (u ++ v) = α u
+
+def Decreasing (A : Finset BWord) (α : BWord → ℝ) : Prop :=
+  ∀ j < 256, ∀ u ∈ family A j, ∀ v ∈ block j u.length, α (u ++ v) ≤ α u
+
+noncomputable def extendWeight (A : Finset BWord) (α : BWord → ℝ) (u : BWord) : ℝ :=
+  ∑ w ∈ A with w <+: u, α w
+
+noncomputable def fine (A : Finset BWord) (α : BWord → ℝ) (x : ResidueGroup 2400) : ℝ :=
+  ∑ u ∈ A, scale * α u * bT 2400 356 u (refDensity 356) x
+
+noncomputable def B (A : Finset BWord) (α : BWord → ℝ) (t j : ℕ) : ℝ :=
+  ∑ u ∈ family A j, scale * α u * rawTerm t u
+
+noncomputable def hist (A : Finset BWord) (α : BWord → ℝ) (t j q S : ℕ)
+    (x : ResidueGroup q) : ℝ :=
+  3 ^ q * ∑ u ∈ family A j with u.length = S ∧ ((bsrc u t).num : ResidueGroup q) = x,
+    scale * α u * rawTerm t u
+
+/-- The remaining trit density at depth q, with the next n windows imposed. -/
+noncomputable def law (j n q S : ℕ) (x : ResidueGroup q) : ℝ :=
+  ∑ v ∈ tails j n S, bT q (q - ones v) v (refDensity (q - ones v)) x
+
+noncomputable def value (t j n q : ℕ) (u : BWord) : ℝ :=
+  rawTerm t u * law j n q u.length ((bsrc u t).num : ResidueGroup q)
+
+noncomputable def M (A : Finset BWord) (α : BWord → ℝ) (t j : ℕ) : ℝ :=
+  ∑ u ∈ family A j, scale * α u * value t j (look j) (curQ j) u
+
+noncomputable def drops (A : Finset BWord) (α : BWord → ℝ) (t j : ℕ) : ℝ :=
+  ∑ u ∈ family A j, ∑ v ∈ block j u.length,
+    (α u - α (u ++ v)) * scale * value t (j+1) (look (j+1)) (curQ (j+1)) (u ++ v)
+
+noncomputable def booked (A : Finset BWord) (α : BWord → ℝ) (t j : ℕ) : ℝ :=
+  ∑ k ∈ range j, drops A α t k
+
+noncomputable def total (A : Finset BWord) (α : BWord → ℝ) (t j : ℕ) : ℝ :=
+  M A α t j + booked A α t j
+
+noncomputable def suffixLaw (q S : ℕ) (F : ℕ → ℝ) (x : ResidueGroup q) : ℝ :=
+  3 ^ q * ∑' w : {w : Word | w.length = q},
+    (if dyadicRed q ⟨off w.1, off_mem_dyadicRationals w.1⟩ = x then
+        ((2 : ℝ) ^ w.1.valSum)⁻¹ else 0) * F (S + w.1.valSum)
+
+/-- Marked forecasts used after the two additional windows have ended. -/
+noncomputable def mark (A : Finset BWord) (α : BWord → ℝ) (t j : ℕ) (F : ℕ → ℝ) : ℝ :=
+  ∑ u ∈ family A j, scale * α u * rawTerm t u *
+    suffixLaw (curQ j) u.length F ((bsrc u t).num : ResidueGroup (curQ j))
+
+noncomputable def clock (A : Finset BWord) (α : BWord → ℝ) (t j : ℕ) (F : ℕ → ℝ) : ℝ :=
+  mark A α t j F + booked A α t j
+
+end CollatzLocal.Narrow.Active
+end

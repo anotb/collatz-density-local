@@ -1,0 +1,357 @@
+module
+
+public import Level.Count.Estimate.TwinClaimHistory
+public import Level.Count.Angles.PrefixDA
+
+/-! # The unmarked estimate at binary skip 213 -/
+
+@[expose] public section
+namespace CollatzLocal.Narrow.TwinClaim
+open Twin
+
+set_option maxRecDepth 32768
+set_option linter.style.longLine false
+
+private def at213p2l7batch0 : List Branch :=
+  [⟨12, false, 1792, [], 0x0d90⟩,
+   ⟨12, false, 448, [], 0x0092⟩,
+   ⟨7, false, 32, [], 0x0c9100920000009200000092009200920e8f000000920000000000000000009200920c9100920000000000000000⟩,
+   ⟨8, false, 112, [], 0x00920d8f0092000000000092000000920d8f0d9100000000009200000000⟩,
+   ⟨8, false, 88, [], 0x00920d8f0092000000000092000000920000⟩,
+   ⟨8, false, 120, [], 0x009200920c9100000000009200920d8f0d8f0000000000000000⟩,
+   ⟨9, false, 196, [], 0x0092009200920e8f0e8f0000000000000000⟩,
+   ⟨9, false, 180, [], 0x0d8f0d8f00000092000000920000⟩,
+   ⟨9, false, 204, [], 0x009200920d910000009200000000⟩,
+   ⟨8, false, 92, [], 0x00920d8f0e8f0e8f0000000000000092000000920d8f0d8f00000000009200000000⟩,
+   ⟨9, false, 66, [], 0x009200920d8f0000009200000000⟩,
+   ⟨9, false, 178, [], 0x0c8f0e8f0e8f00000d8f0000000000920000⟩,
+   ⟨9, false, 138, [], 0x009200920e8f0e9100000000000000920000⟩,
+   ⟨9, false, 106, [], 0x0d8f0d8f00000092000000920000⟩,
+   ⟨8, false, 102, [], 0x0c9100920000009200000d8f0d8f000000920000009200000000⟩,
+   ⟨8, false, 22, [], 0x1090108f00000f8f00000e8f00000d8f00000092000000920000009200920d8f0d8f0000000000000000⟩,
+   ⟨9, false, 246, [], 0x0d8f0d8f00000092000000920000⟩,
+   ⟨9, false, 78, [], 0x009200920e8f0e8f00000092000000000000⟩,
+   ⟨9, false, 190, [], 0x00920e8f0e8f00000d8f0000009200000000⟩,
+   ⟨9, false, 225, [], 0x0c910092000000920000⟩,
+   ⟨9, false, 145, [], 0x009200920f910f8f00000e8f00000d8f000000000000⟩,
+   ⟨8, false, 9, [], 0x00920e8f0e8f0000009200000000009200000e8f0e8f00000092000000920000009200000000⟩,
+   ⟨8, false, 89, [], 0x00920d8f0d8f00000000009200000092009200920d8f0000000000000000⟩]
+
+set_option maxHeartbeats 22000000 in
+-- Check every terminal price and its congruence exclusion in the kernel.
+private theorem at213p2l7batch0Ok : proved 213 823 2 7 at213p2l7batch0 := by
+  apply History.verify_sound (p := prefix2p7u213) prefix2p7u213Eq
+  · decide +kernel
+  · exact ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, True.intro⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩
+
+theorem at213p2l7a13r1792 : Cell 213 823 2 7 13 false 1792 :=
+  at213p2l7batch0Ok.1
+
+theorem at213p2l7a13r448 : Cell 213 823 2 7 13 false 448 :=
+  at213p2l7batch0Ok.2.1
+
+theorem at213p2l7a8r32 : Cell 213 823 2 7 8 false 32 :=
+  at213p2l7batch0Ok.2.2.1
+
+theorem at213p2l7a9r112 : Cell 213 823 2 7 9 false 112 :=
+  at213p2l7batch0Ok.2.2.2.1
+
+theorem at213p2l7a9r88 : Cell 213 823 2 7 9 false 88 :=
+  at213p2l7batch0Ok.2.2.2.2.1
+
+theorem at213p2l7a9r120 : Cell 213 823 2 7 9 false 120 :=
+  at213p2l7batch0Ok.2.2.2.2.2.1
+
+theorem at213p2l7a10r196 : Cell 213 823 2 7 10 false 196 :=
+  at213p2l7batch0Ok.2.2.2.2.2.2.1
+
+theorem at213p2l7a10r180 : Cell 213 823 2 7 10 false 180 :=
+  at213p2l7batch0Ok.2.2.2.2.2.2.2.1
+
+theorem at213p2l7a10r204 : Cell 213 823 2 7 10 false 204 :=
+  at213p2l7batch0Ok.2.2.2.2.2.2.2.2.1
+
+theorem at213p2l7a9r92 : Cell 213 823 2 7 9 false 92 :=
+  at213p2l7batch0Ok.2.2.2.2.2.2.2.2.2.1
+
+theorem at213p2l7a10r66 : Cell 213 823 2 7 10 false 66 :=
+  at213p2l7batch0Ok.2.2.2.2.2.2.2.2.2.2.1
+
+theorem at213p2l7a10r178 : Cell 213 823 2 7 10 false 178 :=
+  at213p2l7batch0Ok.2.2.2.2.2.2.2.2.2.2.2.1
+
+theorem at213p2l7a10r138 : Cell 213 823 2 7 10 false 138 :=
+  at213p2l7batch0Ok.2.2.2.2.2.2.2.2.2.2.2.2.1
+
+theorem at213p2l7a10r106 : Cell 213 823 2 7 10 false 106 :=
+  at213p2l7batch0Ok.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+
+theorem at213p2l7a9r102 : Cell 213 823 2 7 9 false 102 :=
+  at213p2l7batch0Ok.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+
+theorem at213p2l7a9r22 : Cell 213 823 2 7 9 false 22 :=
+  at213p2l7batch0Ok.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+
+theorem at213p2l7a10r246 : Cell 213 823 2 7 10 false 246 :=
+  at213p2l7batch0Ok.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+
+theorem at213p2l7a10r78 : Cell 213 823 2 7 10 false 78 :=
+  at213p2l7batch0Ok.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+
+theorem at213p2l7a10r190 : Cell 213 823 2 7 10 false 190 :=
+  at213p2l7batch0Ok.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+
+theorem at213p2l7a10r225 : Cell 213 823 2 7 10 false 225 :=
+  at213p2l7batch0Ok.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+
+theorem at213p2l7a10r145 : Cell 213 823 2 7 10 false 145 :=
+  at213p2l7batch0Ok.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+
+theorem at213p2l7a9r9 : Cell 213 823 2 7 9 false 9 :=
+  at213p2l7batch0Ok.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+
+theorem at213p2l7a9r89 : Cell 213 823 2 7 9 false 89 :=
+  at213p2l7batch0Ok.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+
+private def at213p2l7batch1 : List Branch :=
+  [⟨4, false, 5, [], 0x0d8f0d9100000092000000920000009200920e8f0e8f000000000092000000000000009200920d8f00000000009200000d8f0e8f0e8f00000000009200000092000000000000009200920d8f00000092000000000092000000920d8f0000009200000092000000920d8f0d8f00000092000000000000000000000d8f0d8f0000009200000092000000920d8f0d8f00000000009200000000009200920d8f0d8f0000000000000092000000000092009200920e8f000000000000009200000092009200920d910000000000000000009200920d8f0d8f0000000000920000000000000000000000920c91009200000000009200920d8f0d8f00000000000000000c91009200000092000000920d8f0d8f000000000092000000000000009200920d9100920000000000000d8f0d8f0000009200000092000000000092009200920d8f0d8f0000000000000000000000000d8f0d8f0000009200000092000000920c910000009200000000009200920d910d8f0000000000000d8f0e8f0e8f0000000000920000009200000000000000920092009200920d9100000000000000000092118f0000108f00000f8f000000920000009200000092000000920000009200920e8f0e8f0000000000000092000000000000000000000000⟩,
+   ⟨8, false, 99, [], 0x00920d8f0d91000000000092000000920000⟩,
+   ⟨8, false, 51, [], 0x0092009200920e8f0e8f00000d8f0000000000000000⟩,
+   ⟨9, false, 27, [], 0x0e8f0e8f00000d8f00000092000000920000⟩,
+   ⟨8, false, 123, [], 0x0d8f0d8f0000009200000092000000920d8f0e8f0e8f000000000092000000000000⟩,
+   ⟨9, false, 167, [], 0x0c910092000000920000⟩,
+   ⟨8, false, 119, [], 0x009200920c910000000000920d8f0d8f00000092000000000000⟩,
+   ⟨9, false, 223, [], 0x009200920e8f0e8f00000092000000000000⟩,
+   ⟨9, false, 63, [], 0x00920d8f0d8f0000009200000000⟩,
+   ⟨8, true, 96, [], 0x0d8f0d8f000000920000009200000c9100920000009200000000⟩]
+
+set_option maxHeartbeats 22000000 in
+-- Check every terminal price and its congruence exclusion in the kernel.
+private theorem at213p2l7batch1Ok : proved 213 823 2 7 at213p2l7batch1 := by
+  apply History.verify_sound (p := prefix2p7u213) prefix2p7u213Eq
+  · decide +kernel
+  · exact ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, True.intro⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩
+
+theorem at213p2l7a5r5 : Cell 213 823 2 7 5 false 5 :=
+  at213p2l7batch1Ok.1
+
+theorem at213p2l7a9r99 : Cell 213 823 2 7 9 false 99 :=
+  at213p2l7batch1Ok.2.1
+
+theorem at213p2l7a9r51 : Cell 213 823 2 7 9 false 51 :=
+  at213p2l7batch1Ok.2.2.1
+
+theorem at213p2l7a10r27 : Cell 213 823 2 7 10 false 27 :=
+  at213p2l7batch1Ok.2.2.2.1
+
+theorem at213p2l7a9r123 : Cell 213 823 2 7 9 false 123 :=
+  at213p2l7batch1Ok.2.2.2.2.1
+
+theorem at213p2l7a10r167 : Cell 213 823 2 7 10 false 167 :=
+  at213p2l7batch1Ok.2.2.2.2.2.1
+
+theorem at213p2l7a9r119 : Cell 213 823 2 7 9 false 119 :=
+  at213p2l7batch1Ok.2.2.2.2.2.2.1
+
+theorem at213p2l7a10r223 : Cell 213 823 2 7 10 false 223 :=
+  at213p2l7batch1Ok.2.2.2.2.2.2.2.1
+
+theorem at213p2l7a10r63 : Cell 213 823 2 7 10 false 63 :=
+  at213p2l7batch1Ok.2.2.2.2.2.2.2.2.1
+
+theorem at213p2l7m9r96 : Cell 213 823 2 7 9 true 96 :=
+  at213p2l7batch1Ok.2.2.2.2.2.2.2.2.2.1
+
+private def at213p2l7batch2 : List Branch :=
+  [⟨8, true, 80, [], 0x009200920f8f0092108f000000000e8f0000000000000092000000920d8f009200000092000000000000⟩,
+   ⟨8, true, 72, [], 0x00920d9100920000000000920000009200920d9100000092000000000000⟩,
+   ⟨12, true, 680, [], 0x0d8f⟩,
+   ⟨8, true, 104, [], 0x0092009200920d8f00000000000000920d8f0d8f00000000009200000000⟩,
+   ⟨8, true, 56, [], 0x00920d8f0d8f000000920000000000920c910092000000000000⟩,
+   ⟨8, true, 36, [], 0x00920d910d8f00000092000000000d8f0e8f0e8f0000000000920000009200000000⟩,
+   ⟨8, true, 52, [], 0x0c9100920000009200000d8f0e8f0e8f0000000000920000009200000000⟩,
+   ⟨12, true, 620, [], 0x0d8f⟩,
+   ⟨8, true, 28, [], 0x00920d90000000920000009200000d910d8f000000920000009200000000⟩,
+   ⟨8, true, 60, [], 0x00920092009200920e8f0e8f00000000000000000000⟩,
+   ⟨8, true, 34, [], 0x0092009200920d8f000000000000009200920d8f0d8f0000000000000000⟩,
+   ⟨8, true, 50, [], 0x0c8f00920d8f000000000092000000920d8f0d8f00000000009200000000⟩,
+   ⟨8, true, 90, [], 0x0d8f0d8f000000920000009200000092009200920d910000000000000000⟩,
+   ⟨8, true, 122, [], 0x009200920d8f000000000092000000920d8f0e8f0e8f000000000092000000000000⟩,
+   ⟨13, true, 1670, [], 0x0e8f⟩,
+   ⟨12, true, 1862, [], 0x0d8f⟩,
+   ⟨7, true, 38, [], 0x00920c91009200000092000000000d8f0d8f000000920000009200000d8f0e8f0e8f00000000009200000092000000000000⟩,
+   ⟨7, true, 22, [], 0x00920d8f0d8f00000092000000920000000000920d91000000920000009200000d8f0d8f0000009200000092000000000000⟩,
+   ⟨11, true, 694, [], 0x0092⟩,
+   ⟨13, true, 1870, [], 0x0e8f⟩,
+   ⟨7, true, 46, [], 0x0d8f0d8f00000092000000920000009200000c8f00920000009200000092009200920d8f00000000000000000000⟩]
+
+set_option maxHeartbeats 22000000 in
+-- Check every terminal price and its congruence exclusion in the kernel.
+private theorem at213p2l7batch2Ok : proved 213 823 2 7 at213p2l7batch2 := by
+  apply History.verify_sound (p := prefix2p7u213) prefix2p7u213Eq
+  · decide +kernel
+  · exact ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, True.intro⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩
+
+theorem at213p2l7m9r80 : Cell 213 823 2 7 9 true 80 :=
+  at213p2l7batch2Ok.1
+
+theorem at213p2l7m9r72 : Cell 213 823 2 7 9 true 72 :=
+  at213p2l7batch2Ok.2.1
+
+theorem at213p2l7m13r680 : Cell 213 823 2 7 13 true 680 :=
+  at213p2l7batch2Ok.2.2.1
+
+theorem at213p2l7m9r104 : Cell 213 823 2 7 9 true 104 :=
+  at213p2l7batch2Ok.2.2.2.1
+
+theorem at213p2l7m9r56 : Cell 213 823 2 7 9 true 56 :=
+  at213p2l7batch2Ok.2.2.2.2.1
+
+theorem at213p2l7m9r36 : Cell 213 823 2 7 9 true 36 :=
+  at213p2l7batch2Ok.2.2.2.2.2.1
+
+theorem at213p2l7m9r52 : Cell 213 823 2 7 9 true 52 :=
+  at213p2l7batch2Ok.2.2.2.2.2.2.1
+
+theorem at213p2l7m13r620 : Cell 213 823 2 7 13 true 620 :=
+  at213p2l7batch2Ok.2.2.2.2.2.2.2.1
+
+theorem at213p2l7m9r28 : Cell 213 823 2 7 9 true 28 :=
+  at213p2l7batch2Ok.2.2.2.2.2.2.2.2.1
+
+theorem at213p2l7m9r60 : Cell 213 823 2 7 9 true 60 :=
+  at213p2l7batch2Ok.2.2.2.2.2.2.2.2.2.1
+
+theorem at213p2l7m9r34 : Cell 213 823 2 7 9 true 34 :=
+  at213p2l7batch2Ok.2.2.2.2.2.2.2.2.2.2.1
+
+theorem at213p2l7m9r50 : Cell 213 823 2 7 9 true 50 :=
+  at213p2l7batch2Ok.2.2.2.2.2.2.2.2.2.2.2.1
+
+theorem at213p2l7m9r90 : Cell 213 823 2 7 9 true 90 :=
+  at213p2l7batch2Ok.2.2.2.2.2.2.2.2.2.2.2.2.1
+
+theorem at213p2l7m9r122 : Cell 213 823 2 7 9 true 122 :=
+  at213p2l7batch2Ok.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+
+theorem at213p2l7m14r1670 : Cell 213 823 2 7 14 true 1670 :=
+  at213p2l7batch2Ok.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+
+theorem at213p2l7m13r1862 : Cell 213 823 2 7 13 true 1862 :=
+  at213p2l7batch2Ok.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+
+theorem at213p2l7m8r38 : Cell 213 823 2 7 8 true 38 :=
+  at213p2l7batch2Ok.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+
+theorem at213p2l7m8r22 : Cell 213 823 2 7 8 true 22 :=
+  at213p2l7batch2Ok.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+
+theorem at213p2l7m12r694 : Cell 213 823 2 7 12 true 694 :=
+  at213p2l7batch2Ok.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+
+theorem at213p2l7m14r1870 : Cell 213 823 2 7 14 true 1870 :=
+  at213p2l7batch2Ok.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+
+theorem at213p2l7m8r46 : Cell 213 823 2 7 8 true 46 :=
+  at213p2l7batch2Ok.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+
+private def at213p2l7batch3 : List Branch :=
+  [⟨7, true, 62, [], 0x009200920d910000000000920000009200920d9000000000009200000000009200920d8f000000000092000000920d8f0d8f000000920000000000000000⟩,
+   ⟨9, true, 81, [], 0x00920d8f0d910000009200000000⟩,
+   ⟨8, true, 49, [], 0x009200920d8f0d8f00000000000000920000⟩,
+   ⟨9, true, 41, [], 0x0d8f0d9100000092000000920000⟩,
+   ⟨9, true, 217, [], 0x009200920d8f0000009200000000⟩,
+   ⟨8, true, 5, [], 0x00920e8f0e900000000000920000009200000092009200920e8f000000000092000000000000⟩,
+   ⟨8, true, 21, [], 0x00920e8f0e8f0000009200000092000000000092009200920d8f0000000000000000⟩,
+   ⟨8, true, 53, [], 0x0c91009200000092000000920c910092000000000000⟩,
+   ⟨8, true, 13, [], 0x00920e8f0e8f00000000009200000092000000920000⟩,
+   ⟨8, true, 61, [], 0x009200920e8f00000d8f0000000000920000009200920e8f0e91000000920000000000000000⟩,
+   ⟨4, true, 3, [], 0x009200920c910000000000920d8f0092000000920000000000000d8f0d8f0000009200000092000000920000000000920d8f0e8f0e8f000000000000009200000092009200920e8f000000920000000000000000009200920d8f0000009200000092000000000000000000920d8f0d8f000000920000009200000000009200920d8f0d8f00000000000000920d8f0d8f000000920000000000000000009200920e8f0e8f0000000000920000000000920d8f0d8f00000000009200000000009200920e8f009200000000000000920000009200920d91009200000000000000000000000000000d8f0d8f0000009200000092000000920d8f0d8f0000000000920000000000920d8f0d8f00000092000000000092009200920d8f000000000000000000000092009200920e8f0e9000000000000000000d8f0d8f000000920000009200000000009200920d8f0d8f000000920000000000000000000000920092009200920e8f0e8f0000000000000000000000920d8f0e8f0e8f000000000000009200000d8f009200000092000000920000000000000e8f0e8f0000009200000092000000920000009200920d910000009200000000000000920e8f0e8f000000920000009200000000009200920d91000000000092000000000000000000000000⟩]
+
+set_option maxHeartbeats 22000000 in
+-- Check every terminal price and its congruence exclusion in the kernel.
+private theorem at213p2l7batch3Ok : proved 213 823 2 7 at213p2l7batch3 := by
+  apply History.verify_sound (p := prefix2p7u213) prefix2p7u213Eq
+  · decide +kernel
+  · exact ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, True.intro⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩
+
+theorem at213p2l7m8r62 : Cell 213 823 2 7 8 true 62 :=
+  at213p2l7batch3Ok.1
+
+theorem at213p2l7m10r81 : Cell 213 823 2 7 10 true 81 :=
+  at213p2l7batch3Ok.2.1
+
+theorem at213p2l7m9r49 : Cell 213 823 2 7 9 true 49 :=
+  at213p2l7batch3Ok.2.2.1
+
+theorem at213p2l7m10r41 : Cell 213 823 2 7 10 true 41 :=
+  at213p2l7batch3Ok.2.2.2.1
+
+theorem at213p2l7m10r217 : Cell 213 823 2 7 10 true 217 :=
+  at213p2l7batch3Ok.2.2.2.2.1
+
+theorem at213p2l7m9r5 : Cell 213 823 2 7 9 true 5 :=
+  at213p2l7batch3Ok.2.2.2.2.2.1
+
+theorem at213p2l7m9r21 : Cell 213 823 2 7 9 true 21 :=
+  at213p2l7batch3Ok.2.2.2.2.2.2.1
+
+theorem at213p2l7m9r53 : Cell 213 823 2 7 9 true 53 :=
+  at213p2l7batch3Ok.2.2.2.2.2.2.2.1
+
+theorem at213p2l7m9r13 : Cell 213 823 2 7 9 true 13 :=
+  at213p2l7batch3Ok.2.2.2.2.2.2.2.2.1
+
+theorem at213p2l7m9r61 : Cell 213 823 2 7 9 true 61 :=
+  at213p2l7batch3Ok.2.2.2.2.2.2.2.2.2.1
+
+theorem at213p2l7m5r3 : Cell 213 823 2 7 5 true 3 :=
+  at213p2l7batch3Ok.2.2.2.2.2.2.2.2.2.2.1
+
+private def at213p2l7batch4 : List Branch :=
+  [⟨7, true, 7, [], 0x0092009200920e8f0e8f000000000000000000920d91009200000092000000000000009200920e91000000000092000000920000009200000000⟩,
+   ⟨12, true, 1191, [], 0x0092⟩,
+   ⟨13, true, 1255, [], 0x0e8f⟩,
+   ⟨11, true, 215, [], 0x0d8f00920000⟩,
+   ⟨7, true, 55, [], 0x009200920d8f0d8f00000000000000920d8f000000920000009200000000009200920c9100920000000000000000⟩,
+   ⟨12, true, 271, [], 0x0d8f⟩,
+   ⟨12, true, 335, [], 0x0d90⟩,
+   ⟨7, true, 47, [], 0x0d8f0d8f0000009200000092000000920d8f0d900000000000920000000000920c91009200000000009200000000⟩,
+   ⟨7, true, 63, [], 0x00920e8f0e8f00000092000000000092000000920d900000009200000092000000000092009200920d910000000000000d8f0e8f0e8f00000000009200000092000000000000⟩]
+
+set_option maxHeartbeats 22000000 in
+-- Check every terminal price and its congruence exclusion in the kernel.
+private theorem at213p2l7batch4Ok : proved 213 823 2 7 at213p2l7batch4 := by
+  apply History.verify_sound (p := prefix2p7u213) prefix2p7u213Eq
+  · decide +kernel
+  · exact ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, True.intro⟩⟩⟩⟩⟩⟩⟩⟩⟩
+
+theorem at213p2l7m8r7 : Cell 213 823 2 7 8 true 7 :=
+  at213p2l7batch4Ok.1
+
+theorem at213p2l7m13r1191 : Cell 213 823 2 7 13 true 1191 :=
+  at213p2l7batch4Ok.2.1
+
+theorem at213p2l7m14r1255 : Cell 213 823 2 7 14 true 1255 :=
+  at213p2l7batch4Ok.2.2.1
+
+theorem at213p2l7m12r215 : Cell 213 823 2 7 12 true 215 :=
+  at213p2l7batch4Ok.2.2.2.1
+
+theorem at213p2l7m8r55 : Cell 213 823 2 7 8 true 55 :=
+  at213p2l7batch4Ok.2.2.2.2.1
+
+theorem at213p2l7m13r271 : Cell 213 823 2 7 13 true 271 :=
+  at213p2l7batch4Ok.2.2.2.2.2.1
+
+theorem at213p2l7m13r335 : Cell 213 823 2 7 13 true 335 :=
+  at213p2l7batch4Ok.2.2.2.2.2.2.1
+
+theorem at213p2l7m8r47 : Cell 213 823 2 7 8 true 47 :=
+  at213p2l7batch4Ok.2.2.2.2.2.2.2.1
+
+theorem at213p2l7m8r63 : Cell 213 823 2 7 8 true 63 :=
+  at213p2l7batch4Ok.2.2.2.2.2.2.2.2.1
+
+end CollatzLocal.Narrow.TwinClaim
+end

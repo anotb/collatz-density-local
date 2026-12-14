@@ -1,0 +1,151 @@
+module
+
+public import Level.Count.Estimate.TwinClaimGroup
+public import Level.Count.Anchor.TestBRPartD
+
+/-! # The unmarked estimate at binary skip 69 -/
+
+@[expose] public section
+namespace CollatzLocal.Narrow.TwinClaim
+open Twin
+
+set_option maxRecDepth 32768
+set_option linter.style.longLine false
+
+private def at69p3l7batch0 : List Branch :=
+  [⟨2, false, 0, [], 0x343500353500003437340035000036340000003434360000363500003437340034003400003534000000003434350000343500003438350037003400360036000037340034003400000034363400003434000034350034340000000000⟩,
+   ⟨2, false, 1, [], 0x3434340000343500003536340000343400000034363500003534340034000000343636003400003534000000003434343400000035350000343936003400340034003400340034000035340000003434343400000034350000343434000036340000000000⟩,
+   ⟨2, true, 0, [(12, 982)], 0x343434003400340000353434000000360137003700360036000035350000003536343700000035343434000000003538360038003700360035000036340035000000003536360000353634340000000034383700370036003400350000363500340000003538340034003400340036000034340035000034363434000000363400360000000000⟩,
+   ⟨2, true, 1, [(18, 65493)], 0x343534000035343400000035373400340036003600003536000000353536000034340035360000003638370037003500360000363434000035000000003435360000353634340000000035013b003b003a00390039003800360037003600350000353600360000003635360000353434340000000035363500003634003434000000000000⟩]
+
+set_option maxHeartbeats 22000000 in
+private theorem at69p3l7batch0Ok : proved 69 644 3 7 at69p3l7batch0 := by
+  apply verify_sound (p := (warm 3 7 69)) rfl
+  · decide +kernel
+  · exact ⟨True.intro, ⟨True.intro, ⟨⟨(Cell.halves (i := 3) (l := 7) at69p6l8m12r982 at69p7l8m12r982), True.intro⟩, ⟨⟨(Cell.halves (i := 3) (l := 7) at69p6l8m18r65493 at69p7l8m18r65493), True.intro⟩, True.intro⟩⟩⟩⟩
+
+theorem at69p3l7a3r0 : Cell 69 644 3 7 3 false 0 :=
+  at69p3l7batch0Ok.1
+
+theorem at69p3l7a3r1 : Cell 69 644 3 7 3 false 1 :=
+  at69p3l7batch0Ok.2.1
+
+theorem at69p3l7m3r0 : Cell 69 644 3 7 3 true 0 :=
+  at69p3l7batch0Ok.2.2.1
+
+theorem at69p3l7m3r1 : Cell 69 644 3 7 3 true 1 :=
+  at69p3l7batch0Ok.2.2.2.1
+
+theorem at69p3l7 : Sector 69 644 3 7 :=
+  roots at69p3l7a3r0 at69p3l7a3r1 at69p3l7m3r0 at69p3l7m3r1
+
+private def at69p4l7batch0 : List Branch :=
+  [⟨2, false, 0, [], 0x3535003337330033003300330000340000343500353400000035333500003336003400003335003500353400000000⟩,
+   ⟨2, false, 1, [], 0x34350033350035000035350033373400330000350000003535003336330000340000353400343500000000⟩,
+   ⟨2, true, 0, [], 0x3533350000353634000035330000003534360000350033373300370036000035340000000033363500003335000033383833333300000000370033003600003533000000363635000035003534330000000000⟩,
+   ⟨2, true, 1, [], 0x3335003335000034363500003500003536003534000033363400003535000000003335003500333733003600003433000000353500333500003335003500000000⟩]
+
+set_option maxHeartbeats 22000000 in
+private theorem at69p4l7batch0Ok : proved 69 644 4 7 at69p4l7batch0 := by
+  apply verify_sound (p := (warm 4 7 69)) rfl
+  · decide +kernel
+  · exact ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, True.intro⟩⟩⟩⟩
+
+theorem at69p4l7a3r0 : Cell 69 644 4 7 3 false 0 :=
+  at69p4l7batch0Ok.1
+
+theorem at69p4l7a3r1 : Cell 69 644 4 7 3 false 1 :=
+  at69p4l7batch0Ok.2.1
+
+theorem at69p4l7m3r0 : Cell 69 644 4 7 3 true 0 :=
+  at69p4l7batch0Ok.2.2.1
+
+theorem at69p4l7m3r1 : Cell 69 644 4 7 3 true 1 :=
+  at69p4l7batch0Ok.2.2.2.1
+
+theorem at69p4l7 : Sector 69 644 4 7 :=
+  roots at69p4l7a3r0 at69p4l7a3r1 at69p4l7m3r0 at69p4l7m3r1
+
+private def at69p5l7batch0 : List Branch :=
+  [⟨2, false, 0, [], 0x3434003335003300003333003533000000333300340033350033000035330034000000⟩,
+   ⟨2, false, 1, [], 0x3435330000353400333500330000003334003533000033330034000000⟩,
+   ⟨2, true, 0, [], 0x343500333533000033330000003435003336330000350000003335003500333633000034000033343300003300333500000000⟩,
+   ⟨2, true, 1, [], 0x3435003336330033000033000033350035003535000000343500333633000035000033340035003433330000000000⟩]
+
+set_option maxHeartbeats 22000000 in
+private theorem at69p5l7batch0Ok : proved 69 644 5 7 at69p5l7batch0 := by
+  apply verify_sound (p := (warm 5 7 69)) rfl
+  · decide +kernel
+  · exact ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, True.intro⟩⟩⟩⟩
+
+theorem at69p5l7a3r0 : Cell 69 644 5 7 3 false 0 :=
+  at69p5l7batch0Ok.1
+
+theorem at69p5l7a3r1 : Cell 69 644 5 7 3 false 1 :=
+  at69p5l7batch0Ok.2.1
+
+theorem at69p5l7m3r0 : Cell 69 644 5 7 3 true 0 :=
+  at69p5l7batch0Ok.2.2.1
+
+theorem at69p5l7m3r1 : Cell 69 644 5 7 3 true 1 :=
+  at69p5l7batch0Ok.2.2.2.1
+
+theorem at69p5l7 : Sector 69 644 5 7 :=
+  roots at69p5l7a3r0 at69p5l7a3r1 at69p5l7m3r0 at69p5l7m3r1
+
+private def at69p6l7batch0 : List Branch :=
+  [⟨2, false, 0, [], 0x353400333300340000343533000033330033000000⟩,
+   ⟨2, false, 1, [], 0x33340033330034000033330034003433000000⟩,
+   ⟨2, true, 0, [], 0x34333500330000353300353300000034330033350033000035330034000000⟩,
+   ⟨2, true, 1, [], 0x343533000035330034330000003333003533000034330034000000⟩]
+
+set_option maxHeartbeats 22000000 in
+private theorem at69p6l7batch0Ok : proved 69 644 6 7 at69p6l7batch0 := by
+  apply verify_sound (p := (warm 6 7 69)) rfl
+  · decide +kernel
+  · exact ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, True.intro⟩⟩⟩⟩
+
+theorem at69p6l7a3r0 : Cell 69 644 6 7 3 false 0 :=
+  at69p6l7batch0Ok.1
+
+theorem at69p6l7a3r1 : Cell 69 644 6 7 3 false 1 :=
+  at69p6l7batch0Ok.2.1
+
+theorem at69p6l7m3r0 : Cell 69 644 6 7 3 true 0 :=
+  at69p6l7batch0Ok.2.2.1
+
+theorem at69p6l7m3r1 : Cell 69 644 6 7 3 true 1 :=
+  at69p6l7batch0Ok.2.2.2.1
+
+theorem at69p6l7 : Sector 69 644 6 7 :=
+  roots at69p6l7a3r0 at69p6l7a3r1 at69p6l7m3r0 at69p6l7m3r1
+
+private def at69p7l7batch0 : List Branch :=
+  [⟨2, false, 0, [], 0x333333000033330000333400340000⟩,
+   ⟨2, false, 1, [], 0x33330033330000333300340000⟩,
+   ⟨2, true, 0, [], 0x3333373300330033000033000033330034000034343300003433000000⟩,
+   ⟨2, true, 1, [], 0x33340034333733003300003300000034343300003433000000⟩]
+
+set_option maxHeartbeats 22000000 in
+private theorem at69p7l7batch0Ok : proved 69 644 7 7 at69p7l7batch0 := by
+  apply verify_sound (p := (warm 7 7 69)) rfl
+  · decide +kernel
+  · exact ⟨True.intro, ⟨True.intro, ⟨True.intro, ⟨True.intro, True.intro⟩⟩⟩⟩
+
+theorem at69p7l7a3r0 : Cell 69 644 7 7 3 false 0 :=
+  at69p7l7batch0Ok.1
+
+theorem at69p7l7a3r1 : Cell 69 644 7 7 3 false 1 :=
+  at69p7l7batch0Ok.2.1
+
+theorem at69p7l7m3r0 : Cell 69 644 7 7 3 true 0 :=
+  at69p7l7batch0Ok.2.2.1
+
+theorem at69p7l7m3r1 : Cell 69 644 7 7 3 true 1 :=
+  at69p7l7batch0Ok.2.2.2.1
+
+theorem at69p7l7 : Sector 69 644 7 7 :=
+  roots at69p7l7a3r0 at69p7l7a3r1 at69p7l7m3r0 at69p7l7m3r1
+
+end CollatzLocal.Narrow.TwinClaim
+end

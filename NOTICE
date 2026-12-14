@@ -19,6 +19,8 @@ for word from the upstream Challenge/Basic.lean and adapts its t = 1 statements.
 The interval, time bounds and density are strengthened.
 
 Added by Rahil Banthia, with AI assistance as disclosed in formalization.yaml:
+- Level/Count/: selection at two ternary precisions, a stopping rule for
+  the inverse tree of 5 and the count with denominator 2^414806.
 - Level/Family/, Level/Credit/: disjoint predecessor families and bounds on
   the size of one layer in the inverse tree of 5.
 - Level/Header/, Level/Growth/, Level/Schedules/: ten inverse letters,

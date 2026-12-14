@@ -3,13 +3,11 @@ version: v0.4
 project:
   name: 'An explicit lower bound for Collatz convergence'
   description: |
-    For every natural N, at least ⌊N / 2^862127422⌋ odd integers n in
+    For every natural N, at least ⌊N / 2^414806⌋ odd integers n in
     (N/3,N) reach 1 within both ⌊10.42818 ln n⌋ ordinary Collatz steps
-    and ⌊3.47606 ln n⌋ Syracuse steps. The proof adds disjoint
-    sets of starts whose paths meet different vertices at a common
-    depth in the inverse tree of 5. Blocks of ten inverse steps reach
-    the required residues modulo 3^99652. A shorter prefix in the
-    estimate for the number of odd steps preserves both deadlines.
+    and ⌊3.47606 ln n⌋ Syracuse steps. The proof selects residue
+    classes at two ternary precisions and counts disjoint sets of
+    starts passing through different branches of the inverse tree of 5.
   authors:
   - Rahil Banthia
   license: Apache-2.0
@@ -23,6 +21,14 @@ classification:
   - 11B30
   - 11K31
 sources:
+- title: An explicit lower bound for Collatz convergence
+  authors:
+  - Rahil Banthia
+  type: other
+  id: https://github.com/anotb/collatz-density-local/tree/aeca071a5b02e89c5947f41018f67d0acfd660b0
+  relationship: adapts
+  license: Apache-2.0
+  note: The earlier Lean proof counted paths through one level of the inverse tree of 5.
 - title: Fourier cancellation and entropy in the Collatz inverse tree
   authors:
   - Rahil Banthia
@@ -40,8 +46,8 @@ sources:
   relationship: adapts
   note: |
     The K = 6 proof used cancellation at a single binary digit.
-    The present estimate allows arbitrary bounded weights on the total.
-    The inverse construction uses four odd steps per block.
+    The subsequent proof allowed arbitrary bounded weights on the total
+    and used four odd steps per block in the inverse construction.
 - title: Binary cancellation in the Collatz inverse tree
   authors:
   - Rahil Banthia
@@ -210,6 +216,9 @@ automation:
       the weighted inverse tree and the stronger first moment estimate.
       Checked the finite certificates and restated the theorem in Lean
       with both maps expanded.
+      For the 414806 bound, developed the two-stage choice of residue
+      classes, the shorter inverse paths, the stopping rule in the tree
+      of 5 and the Lean proofs in Level/Count.
   - method: agent
     models:
     - claude-opus-5-5
@@ -245,8 +254,8 @@ automation:
     formalization are credited in the sources and NOTICE.
 fidelity:
   divergences: |
-    The exponent of 2 in the denominator decreases from 4294967296
-    to 862127422. The interval (N/3,N), both time bounds and the
+    The exponent of 2 in the denominator decreases from 862127422
+    to 414806. The interval (N/3,N), both time bounds and the
     normalization by N are unchanged.
 review:
   status: agent-reviewed
@@ -254,15 +263,16 @@ review:
   - OpenAI GPT-6.3 Astra (via Codex)
   - Anthropic Claude Opus 5.5 (via Claude Code)
   notes: |
-    GPT and Claude reviewed the earlier argument. GPT checked the
-    revised count, certificate arithmetic and Lean statement.
+    GPT and Claude reviewed the earlier argument. Claude checked the
+    new counting argument and the arithmetic that combines the estimates.
+    GPT checked the estimates, the Lean proof and the expanded statement.
 alignment:
   namespace: CollatzLocal
   statements:
-  - source: Localized positive density for target 1 with denominator 2^862127422
+  - source: Localized positive density for target 1 with denominator 2^414806
     lean: CollatzLocal.localized_positive_density
     module: Solution
     status: proved
-    note: Proved by CollatzLocal.Gate.Fine.unrounded in Level/Short/Main.lean.
+    note: Proved by CollatzLocal.Narrow.all_sizes in Level/Count/AllSizes.lean.
 acknowledgements: Kenny Lau and Axiom Math for the original theorem and formalization,
   Cinna Davis for work on multistep seeds, and the developers of Mathlib, Lean and Comparator.

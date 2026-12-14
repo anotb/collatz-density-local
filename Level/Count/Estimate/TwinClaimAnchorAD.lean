@@ -1,0 +1,42 @@
+module
+
+public import Level.Count.Estimate.TwinClaimShare
+
+/-! # The unmarked estimate at binary skip 61 -/
+
+@[expose] public section
+namespace CollatzLocal.Narrow.TwinClaim
+open Twin
+
+set_option maxRecDepth 32768
+set_option linter.style.longLine false
+
+set_option maxHeartbeats 16000000 in
+theorem at61p3l8 : Sector 61 644 3 8 := by
+  apply four_sound (p := warm 3 8 61) (f := 40)
+    (a := 0x2f2f003000312f00002f31002f003030000000302f0030002f31002f00302f2f002f0000000000)
+    (b := 0x3030002f3100300000302f003000002f2f002f2f00002f31002f00303000000000)
+    (c := 0x2f310031002f322f00002f2f002f002f0000002f312f00002f2f000030300000002f302f000030002f3000002f332f2f00002f002f002f0000300031312f0000000000)
+    (d := 0x2f310030002f312f00003100002f322f002f00002f002f2f00300000002f30003100302f2f0000002f322f00003000303000000000) rfl
+  decide +kernel
+
+set_option maxHeartbeats 16000000 in
+theorem at61p4l8 : Sector 61 644 4 8 := by
+  apply four_sound (p := warm 4 8 61) (f := 40)
+    (a := 0x302f2f0000302f003000002f2f002f00302f002f2f00000000)
+    (b := 0x2f2f00302f00002f2f002f002f0000302f002f30002f002f2f00000000)
+    (c := 0x2f2f002f00302f00002f31002f00300000302f0030002f312f00002f2f0000303000000000)
+    (d := 0x302f2f00002f322f002f00003000002f31002f00300000302f002f2f00002f31002f002f312f0000000000) rfl
+  decide +kernel
+
+set_option maxHeartbeats 16000000 in
+theorem at61p5l8 : Sector 61 644 5 8 := by
+  apply four_sound (p := warm 5 8 61) (f := 40)
+    (a := 0x2f2f00302f00002f2f002f31002f0030000000)
+    (b := 0x2f3000302f00002f2f00302f000000)
+    (c := 0x3030002f322f002f002f00002f002f2f0000002f2f002f002f00312f002f2f00000000)
+    (d := 0x30302f0000302f002f00002f2f003000302f002f2f00000000) rfl
+  decide +kernel
+
+end CollatzLocal.Narrow.TwinClaim
+end
