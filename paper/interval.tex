@@ -1,0 +1,1287 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.02in,top=.91in,bottom=.94in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{xcolor,booktabs,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{accent}{RGB}{163,66,34}
+\definecolor{ink}{RGB}{27,68,91}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdfauthor={Rahil Banthia},pdftitle={Counting fast Collatz trajectories in an open interval}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\bits}{\log_2}
+\newcommand{\trit}[1]{\Z/3^{#1}\Z}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\tool}[1]{\texttt{\small #1}}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.16em}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 3pt}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\newcommand{\Expo}{54\,604}
+\newcommand{\Gain}{360\,202}
+\newcommand{\Header}{4\,763}
+\newcommand{\Pad}{16\,986}
+\newcommand{\Length}{34\,743}
+\newcommand{\Low}{80\,427}
+\newcommand{\High}{80\,818}
+\newcommand{\StageRows}{2091 & 2808 & 0.503727 & 0.388960593 & 1.350728 & 2167 \\
+2808 & 3762 & 0.503727 & 0.337304782 & 1.557629 & 2802 \\
+3762 & 5030 & 0.503727 & 0.262842795 & 1.998978 & 3664 \\
+5030 & 6719 & 0.483295 & 0.193605888 & 2.713993 & 4811 \\
+6719 & 8972 & 0.483295 & 0.144941105 & 3.625490 & 6353 \\}
+\newcommand{\WindowRows}{0 & 2665 & 1253--1342 & 103087 & 4 & 2717 & 1279--1368 & 101454 \\
+1 & 2679 & 1260--1349 & 102883 & 5 & 2736 & 1288--1377 & 100566 \\
+2 & 2693 & 1267--1356 & 102023 & 6 & 2744 & 1292--1381 & 100080 \\
+3 & 2704 & 1272--1361 & 101079 & 7 & 2763 & 1302--1391 & 101716 \\}
+\newcommand{\Tiers}{10 & 4569 & 30 & 71899 & 835 & 158797 \\
+11 & 10981 & 48 & 93375 & 1222 & 162631 \\
+12 & 16894 & 77 & 110945 & 1900 & 166379 \\
+14 & 27247 & 136 & 127557 & 2619 & 168841 \\
+17 & 39747 & 266 & 142234 & 3835 & 171511 \\
+22 & 55165 & 518 & 152941 & 5600 & 174123 \\}
+\newcommand{\dated}{December 2026}
+\newcommand{\verification}{The main declaration \tool{CollatzInterval.density} and the
+all-cutoff corollaries were checked in Lean 4.35.0-rc2. A traversal
+of the compiled proof terms found only \tool{propext},
+\tool{Classical.choice} and \tool{Quot.sound} as axioms.}
+\newcommand{\EntryFull}{SwiftFull}
+\newcommand{\Root}{RidgeBridge}
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Counting fast Collatz trajectories\\[4pt] in an open interval\par}
+\vspace{10pt}
+{\large Rahil Banthia\par}
+\vspace{4pt}
+\dated
+\end{center}
+\begin{abstract}
+For every integer $N\ge4$, at least $N/2^{\Expo}$ odd integers
+$x$ in $(N/3,N)$ reach~1 within $10.42818\ln x$ ordinary Collatz
+steps and $3.47606\ln x$ odd departures. We build paths backwards
+from odd integers with a short remaining trip to~1. The difficulty
+is that these integers could concentrate in the few residue classes
+where the construction fails. We bound the weight of a single class
+by requiring that all subsequent odd values stay below a fixed
+height. The same condition identifies a unique visit on each orbit
+and controls overcounting. The proof, including the numerical
+estimates, is formalized in Lean~4.
+\end{abstract}
+
+\section{The count}
+Write $C(x)=x/2$ for even $x$ and $C(x)=3x+1$ for odd $x$. If
+$C^j(x)=1$ for some $j\ge0$, put
+\[
+  \tau(x)=\min\{j\ge0:C^j(x)=1\},\qquad
+  \nu(x)=\#\{0\le i<\tau(x): C^i(x)\ \text{is odd}\}.
+\]
+Let $D(N)$ count positive odd integers $N/3<x<N$ for which these quantities
+exist and
+\[
+   \nu(x)\le\lfloor3.47606\ln x\rfloor,\qquad
+   \tau(x)\le\lfloor10.42818\ln x\rfloor.                    \tag{1}
+\]
+Thus the final 1 contributes no odd departure. Throughout, $\ln$ denotes
+the natural logarithm and $\bits$ the logarithm to base two.
+
+\begin{theorem}\label{main}
+For every integer $N\ge4$,
+\[
+                 N\le 2^{\Expo}D(N).
+\]
+For every $N\in\N$, including zero,
+$\lfloor N/2^{\Expo}\rfloor\le D(N)$.
+\end{theorem}
+
+The cutoff 4 is sharp because $(1,3)$ contains no odd integer.
+The proportion is measured relative to $N$. In particular,
+$\liminf_{N\to\infty}D(N)/N\ge 2^{-\Expo}$.
+
+Mazur \cite{Mazur} obtained positive density for convergence in
+logarithmic time. Lau \cite{Lau} and the Axiom Math formalization
+\cite{Axiom} give an explicit denominator $2^{2^{2^{163}}}$
+for odd starts below $N$ with limits $10.46\ln x$ and $3.4881\ln x$ for ordinary steps and odd departures, respectively. The previous
+bound \cite{Previous} under exactly (1) on $(N/3,N)$ was
+$\lfloor N/2^{414806}\rfloor$. The coefficient here is larger by
+a factor of $2^{\Gain}$.
+
+For comparison, write $K$ for the smallest nonnegative integer
+such that the denominator is at most $2^{2^{2^K}}$. Since
+$2^{2^3}=256<\Expo<65\,536=2^{2^4}$, the bound lowers $K$ from 5
+in \cite{Previous} to 4. In particular,
+$\lfloor N/2^{65536}\rfloor\le D(N)$ for every $N\in\N$.
+The new denominator
+has $16\,438$ decimal digits, down from $124\,870$. The question
+of convergence for every start remains open.
+
+
+\paragraph{How the proof works.}
+For large $N$ the proof starts with many integers that reach 1 quickly.
+We extend their paths backwards into the required interval.
+Two problems arise. The integers we have may lie in residue classes
+we cannot use, and different extensions may lead to the same start.
+Joining the paths at the last high odd value controls both problems.
+
+\newpage
+\section{From a weighted family to distinct starts}\label{assembly}
+Let $U(x)=(3x+1)/2^{v_2(3x+1)}$ on the odd positive integers.
+One application of $U$ consumes exactly one odd departure. A path
+of $s$ accelerated steps expands to an ordinary path with $s$
+odd departures. Stopping it at the first visit to 1 can only lower
+either count. Conversely, deleting the halving runs before that visit
+leaves $\nu(x)$ accelerated steps. Equivalently, one can require a
+path to 1 under $U$ within the first limit in (1) and a path
+under $C$ within the second, as in \cite{Previous}.
+
+For instance, $19$ contributes to $D(40)$. It reaches
+1 in 20 ordinary steps with six odd departures. Figure~\ref{orbit19}
+shows why we use the last high odd value. Stopping at the first
+drop below the line would miss the return at 17.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.88cm,y=.106cm,font=\small,
+  point/.style={circle,fill=ink,inner sep=1.75pt},
+  orbit/.style={ink,line width=1pt,line cap=round,line join=round}]
+  \fill[ink!5] (-.37,16) rectangle (6.32,33);
+  \draw[thin,dashed,ink!65] (-.37,16)--(6.32,16);
+  \node[anchor=south east,font=\footnotesize\sffamily,text=ink] at (6.32,16)
+    {threshold 16};
+  \draw[orbit] (0,19)--(1,29)--(2,11)--(3,17)--(4,13)--(5,5)--(6,1);
+  \foreach \i/\n/\pos in {0/19/above,1/29/above,2/11/below,4/13/below,5/5/below,6/1/below}{
+    \node[point] at (\i,\n) {};
+    \node[\pos=1.3pt] at (\i,\n) {$\n$};
+  }
+  \draw[accent,line width=1pt] (3,17) circle[radius=4.3pt];
+  \node[point,fill=accent] at (3,17) {};
+  \draw[accent,thin] (3,19)--(3,23.4);
+  \node[above,align=center,text=accent,font=\small\sffamily] at (3,23.4)
+    {$17$\\[-1pt]\footnotesize last visit above the line};
+  \draw[ink!50,thin,-{Stealth[length=4pt]}] (-.14,-6.2)--(6.18,-6.2);
+  \node[below,text=ink,font=\footnotesize\sffamily] at (3,-6.2) {successive odd values};
+\end{tikzpicture}
+\caption{The odd values on the orbit of 19. The orbit drops below
+16 at 11 and comes back up to 17. Looking for the \emph{last}
+high value identifies a single visit. The proof uses $2^{14233}$
+in place of 16.}\label{orbit19}
+\end{figure}
+
+The line also gives information about how the integers are
+distributed. To see why, suppose an odd value $y$ is the last
+one at or above a height $X$. If $3y+1$ is divisible by 2 only
+once, its next odd value is $(3y+1)/2>X$, a contradiction.
+Continuing the same test for several steps cuts down each
+arithmetic progression of possible $y$'s. Two estimates now fit together. One counts
+residue classes where an inverse construction fails. The other
+bounds the total weight of last visits in any one class.
+
+The numbers in (1) are close to the familiar heuristic for $U$.
+Giving a run of $e$ halvings probability $2^{-e}$ makes its mean
+length two. Ignoring the $+1$, the expected decrease of the
+logarithm per odd departure is then $\ln(4/3)$. Its reciprocal
+is $3.476059\ldots$, and three times that is $10.428178\ldots$.
+We use this calculation only to explain the time limits.
+
+\subsection{Inverse words}
+It is convenient to work with the shortcut $T$, equal to $C$ on even
+inputs and to $C/2$ on odd inputs. Read a binary word $w$ from
+left to right, with 0 sending $y$ to $2y$ and 1 sending it to
+$(2y-1)/3$. We call the latter operation a mark. A word is valid
+at a positive integer $y$ if all the resulting values are integers.
+They then stay positive. The endpoint $z$ of a valid word
+satisfies
+\[
+ T^{\ell(w)}z=y,\qquad y=b(w)z+a(w),\qquad
+ b(w)=3^{m(w)}2^{-\ell(w)},\quad 0\le a(w)\le2^{m(w)}-1,       \tag{2}
+\]
+where $\ell$ counts letters, $m$ counts marks and the dyadic
+rational $a(w)$ is the \emph{offset}. Indeed, a new mark
+adds half the preceding $b$ to $a$, and $b\le(3/2)^m$.
+In particular $1/z\ge b(w)/y$ and $b(uv)=b(u)b(v)$.
+
+We use an integer parameter $H=\Header$ and put
+\[
+ \begin{aligned}
+ p&=12\,223+H=\Pad,&\qquad L&=17\,757+p=\Length,\\
+ A&=63\,441+p=\Low,& B&=A+391=\High .
+ \end{aligned}
+\]
+A \emph{passing} residue is one satisfying the test in
+Section~\ref{pass}. For the moment it suffices to know the following
+three estimates. A unit here means an integer prime to 3.
+For $m\ge1$ let $f_m(E)=3|E|/(2\cdot3^m)$ be the fraction
+of the units modulo $3^m$ belonging to a set $E$ of unit residues.
+
+\begin{proposition}[Sources and prefixes]\label{sources}
+Let $E$ be any set of unit residues modulo $3^{2091}$ satisfying
+$f_{2091}(E)\le0.732/2^{24}$.
+There is a finite set $S$ of odd units $2^{14233}\le y<2^{14274}$
+with $\sum_{y\in S}1/y\ge 2^{-771}$. Each $y$ reaches 1 in at most
+$135\,040$ accelerated steps and $U^j(y)<2^{14233}$ for every $j>0$.
+For each $y$ there is a finite set $W_y$ of valid words with
+\[
+ \sum_{u\in W_y} b(u)\ge 2^{-19797},\qquad
+ m(u)\le6881,\qquad 2^{-292}\le3^{20410}b(u)\le 2^{55}.      \tag{3}
+\]
+Each endpoint is a positive unit outside
+$E$ modulo $3^{2091}$.
+\end{proposition}
+
+\begin{proposition}[Suffixes]\label{suffix}
+There exists a set $E$ of unit residues modulo $3^{2091}$
+with $f_{2091}(E)\le0.732/2^{24}$ such that every positive unit
+outside $E$ has a valid
+word of length $L$ with 531 marks whose endpoint is passing modulo
+$3^{1560}$.
+\end{proposition}
+
+\begin{proposition}[Visits]\label{visits}
+For $2^A\le t<2^B$ passing modulo $3^{1560}$ and $N\ge2^{300000}$,
+there is a finite set of words $V$ valid at $t$ with
+\[
+  \sum_{v\in V}b(v)\ge 3/2^{120},\qquad
+  t<b(v)N\le\tfrac52 t,\qquad
+  a(v)\le1,\qquad 2m(v)-\ell(v)\le19\,998.                   \tag{4}
+\]
+The last letter of each word is 1.
+\end{proposition}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=3.45cm,y=1cm,>=Stealth,
+  dot/.style={circle,fill=ink,inner sep=2pt},
+  leg/.style={->,ink,line width=.8pt,shorten >=4pt,shorten <=4pt}]
+  \foreach \i/\v in {0/y,1/z,2/t,3/x}{
+    \node[dot] at (\i,0) {};
+    \node[above=3pt] at (\i,0) {$\v$};
+  }
+  \draw[leg] (0,0)--node[above=1pt]{$u$}(1,0);
+  \draw[leg] (1,0)--node[above=1pt]{$w$}(2,0);
+  \draw[leg] (2,0)--node[above=1pt]{$v$}(3,0);
+  \node[align=center,below=4pt,font=\small] at (0,0) {last high\\odd value};
+  \node[align=center,below=4pt,font=\small] at (1,0) {outside $E$\\modulo $3^{2091}$};
+  \node[align=center,below=4pt,font=\small] at (2,0) {passing\\modulo $3^{1560}$};
+  \node[align=center,below=4pt,font=\small] at (3,0) {odd start\\$N/3<x<N$};
+  \draw[accent,<-] (0,-1.21)--(3,-1.21)
+    node[midway,fill=white,font=\footnotesize\sffamily,inner xsep=5pt] {forward Collatz orbit};
+\end{tikzpicture}
+\caption{Read from left to right to construct a start. Each arrow
+stands for a word of inverse shortcuts. The forward orbit of $x$
+passes through $t$, $z$ and $y$, then reaches 1.}\label{route}
+\end{figure}
+
+\subsection{Joining the words}
+Fix $N\ge2^{300000}$. Figure~\ref{route} shows how the three
+propositions fit together. Choose $E$ by Proposition~\ref{suffix}
+and apply Proposition~\ref{sources} to this set. For each pair $(y,u)$ with $y\in S$ and
+$u\in W_y$, choose one suffix $w$ from Proposition~\ref{suffix}.
+Write $t=t(y,u)$ for the endpoint of the concatenation $uw$. Since
+$3^{531}\ge2^{841}$, its suffix has weight at least
+$2^{-(16916+p)}$. Applying (2) twice gives
+\[
+ \sum_{y\in S}\ \sum_{u\in W_y}\frac1{t(y,u)}
+ \ \ge\ 2^{-(771+19797+16916+p)}.                            \tag{5}
+\]
+This sum still counts multiplicities.
+
+There are at most $6881+531=7412$ marks in $uw$. By (3) and
+$2^{31507}\le3^{19879}\le2^{31509}$,
+\[
+  2^{-(49558+p)}\le b(uw)\le2^{-(49209+p)} .
+\]
+Now $2^{14232}\le y-a(uw)<2^{14274}$ by (2), giving
+$2^A\le t<2^B$. The odd part of $t$ reaches 1 within
+$r\le135\,040+7412=142\,452$ accelerated steps.
+
+\subsection{Both time limits}
+For each $v$ in (4) let $x$ be its endpoint, $m=m(v)$ and $l=\ell(v)$.
+The final mark makes $x$ odd. Since $t\ge1024$ and
+$t-1\le b(v)x\le t$, (4) implies $N/3<x<N$.
+Also $3t\le N$, so $x\ge t$. Put $\gamma=2-\bits 3$ and
+$\eta=\bits(t/(t-1))\le0.0015$. We have
+\[
+  l\le\bits x-\bits t+(2-\gamma)m+\eta .
+\]
+The sufficient time comparison is
+\[
+ 19\,999+\gamma r\ \le\
+ 19\,999+0.41503751\cdot142\,452
+ =79\,121.92337452\ \le\ A+\tfrac12.                         \tag{6}
+\]
+Together with $2m-l\le19\,998$ it yields
+$\gamma(m+r)\le\bits x-\tfrac12+\eta$.
+
+To convert odd departures to ordinary steps, we must also pay
+for the $+1$ in $3z+1$. Let $r'\le r$ be the number of odd
+departures on the path from $t$ to its first visit to 1, and let
+$h$ count its halvings. Multiplying the successive ratios gives
+\[
+ h=\bits t+r'\bits3+\sum_z\bits(1+1/(3z)),
+\]
+where the sum runs over the odd values before that visit.
+These are distinct, since a repetition would trap the orbit
+before it reached 1. Sorted increasingly they are at least
+$3,5,7,\ldots$. The sum is at most
+\[
+ \frac{1}{6\ln 2}\sum_{j=0}^{r'-1}\frac1{j+3/2}
+ \ \le\ \frac{\bits(r'+1)}{6}.
+\]
+For the last step, bound the midpoint value of $1/u$ on
+$[j+1,j+2]$ by its integral there. Thus $h+r'$ is at most
+\[
+  \bits t+(1+\bits3)r+\tfrac16\bits(r+1)
+\]
+ordinary steps. As $r\le142\,452<2^{18}-1$, the last term
+is at most three. Adding $l+m$ bounds the time from $x$ by
+$\bits x+(3-\gamma)(m+r)+\eta+3$. Multiplication by $\gamma$
+then gives an upper bound
+$3\bits x-(3-\gamma)/2+3\eta+3\gamma<3\bits x$.
+Since $\gamma\cdot3.47606\ln2>1$ and
+$10.42818=3\cdot3.47606$, both inequalities in (1) follow.
+
+Two distinct words of $V$ cannot give the same $x$. Equal lengths
+would give the same word by the forward parity sequence. Unequal
+lengths would force a return to $t$, impossible since $t>2$ reaches
+the cycle $\{1,2\}$ under the shortcut. Consequently the set
+$X_{y,u}$ of starts obtained from this pair has size
+\[
+ |X_{y,u}|=|V|\ \ge\ \frac{6N}{5\cdot2^{120}t(y,u)} .          \tag{7}
+\]
+
+\subsection{The last high odd value}
+An individual start $x$ may occur in several sets $X_{y,u}$.
+In each representation, $y$ is the last odd value at least $2^{14233}$
+on the forward orbit. Thus the shortcut time of that visit is fixed by $x$.
+For a fixed length $h=\ell(uw)$, moving back $h$ steps from this
+time determines the time of $t$, its value and the parity word $uw$.
+Since $\ell(w)=L$ is fixed, it determines $u$ as well.
+
+By (2) and the height bounds, the integer $h$ lies between
+$A-14274$ and $B+2\cdot7412+1-14233$. Their difference is
+$15\,257<2^{14}$. Each $x$ therefore occurs at most $2^{14}$ times.
+Combining (5) and (7) gives
+\[
+ N\le 2^{771+19797+(16916+p)+120+14} D(N)
+   =2^{37618+p}D(N)=2^{\Expo}D(N).                            \tag{8}
+\]
+This one multiplicity estimate accounts for both the value of $t$
+and the position at which the orbit visits it.
+
+
+\subsection{Smaller cutoffs}
+For $2^{18}\le N\le2^{300000}$ a finite growth estimate suffices.
+Start at $y=5$ with credit $i=1$. The move $y\mapsto4y+1$
+raises $i$ by two, up to 13. If $i>0$ and $3\nmid y$, one may
+also move to $(2^e y-1)/3$ with $e\in\{1,2\}$ chosen to make this
+an integer. Spend one unit of credit for $e=1$ and none for $e=2$.
+The resulting states $(i',z)$ satisfy
+\[
+ \frac{W(i,y)}{(3y+1)^{9/10}}
+ \ \le\ \sum_{(i',z)}\frac{W(i',z)}{(3z+1)^{9/10}},
+\]
+where $W$ is the nonnegative table described in Section~\ref{check}.
+The identity $3(4y+1)+1=4(3y+1)$ makes the first ratio exact.
+On the other move, $3z+1=2^ey<(2^e/3)(3y+1)$.
+
+Stop a branch when $8192(3y+1)\ge3N$. The quantity
+$2^{13-i}y$ increases strictly until the cut. Here is why the leaves give disjoint nonempty families
+of admissible starts. At $(i,y)$ use the starts whose odd orbit
+visits one of $y,4y+1,16y+5,\ldots$. These values have the same
+successor under $U$. No successful orbit can visit two distinct
+members, since that would give a repetition before reaching~1.
+The two branches separate a visit to $y$ from a visit to a
+later member.
+
+To check nonemptiness, keep the path from $y$ to 1 with $r$
+odd departures and $E$ halvings. The two moves preserve
+\[
+ 2r+1+i\le E,\qquad 2^E+2\cdot3^r2^i\le2\cdot3^r y .
+\]
+For $i\ge1$, $3\nmid y$ and $2^9y\le N$ these are the hypotheses
+of the short extension estimate in \cite{Previous}, which gives
+a start through $y$. If $3\mid y$, one rise gives a unit. If the
+credit has just dropped to zero, a rise restores it and a second
+rise is available if necessary. Before the cut, $8192(3y+1)<3N$
+leaves room for these moves at the next state. Thus each new
+family is nonempty. Each leaf therefore contributes a distinct
+start to $D(N)$. Since $W(1,5)>0$ and every entry is at most $206W(1,5)$, summing
+the growth inequalities to this cut gives
+\[
+ (3N)^9\le8192^9\cdot206^{10}\cdot16^9 D(N)^{10}
+          \le 2^{216}3^9 D(N)^{10}.
+\]
+Multiplying by $N$ and using $300000+216\le10\cdot30022$ gives
+$N\le 2^{30022}D(N)$. For the smaller cutoffs every band with
+$N\ge4$ contains a suitable point. Take 3 for $4\le N<9$ and
+5 for $9\le N<14$. For $N\ge14$ take a point $x$ from the band
+at $\lfloor(N+2)/4\rfloor$ and use $4x+1$. The first accelerated
+image stays the same and the ordinary cost grows by just two.
+Thus two odd departures suffice throughout this induction.
+For $4\le N<2^{18}$ we now have $N<2^{\Expo}\le 2^{\Expo}D(N)$.
+Below 4 the rounded lower bound is zero.
+This proves Theorem~\ref{main} from the three propositions and
+the finite-power estimate. Sections~\ref{keep}, \ref{pass}
+and \ref{entry} prove Propositions~\ref{sources}, \ref{visits}
+and \ref{suffix}, respectively.
+
+\section{Keeping enough integers}\label{keep}
+We prove Proposition~\ref{sources} for an arbitrary set $E$ of the
+permitted size. A bound on the number of exceptional residues alone gives no control
+of their share of the integers produced by an inverse tree. Two
+estimates address this point.
+
+\subsection{Five reductions of the exceptional fraction}
+At precision $m$, every positive unit in a good class has a
+family of words leading outside $E$ with the stated lower bound on
+the sum of their weights. At precision $n$ discard a residue if
+\emph{even one} positive lift fails the next bound. Denote the old
+and new discarded sets by $B_0$ and $B_1$.
+
+For a discarded residue $a\in B_1$, use a lift witnessing failure
+and a weighted family of pairs of continuations from it.
+For the retained weight $v(a)$ of these pairs we have
+\[
+ v(a)\ge \rho,\qquad
+ (1-J/49\,999\,999)\frac{3\sum_{a\in B_1}v(a)}{2\cdot3^n}
+       \le 0.525333\,f_m(B_0)^2.                              \tag{9}
+\]
+Here $J=\lceil1.585n\rceil+4$. Each pair consists of two
+inverse paths from the same lift. The first inequality bounds
+the weight left after removing pairs that fail a time or
+endpoint test. The table below gives the initial lower bound
+$Y$ and the resulting lower bound for the retained weight $\rho$.
+The second inequality counts pairs with both endpoints in
+$B_0$, retaining the information that they came from a common lift. The square comes from
+counting ordered pairs in $B_0\times B_0$, without assuming the
+two arms are independent. More precisely, the counting argument
+gives (9) first with $\max(f_m(B_0),2^{24}/3^m)$ in place of
+$f_m(B_0)$. If the second term is larger and $B_1\ne\varnothing$,
+then $\rho\ge 0.001$ and $1-J/49\,999\,999\ge1/2$ would imply
+$1/(4000\cdot3^n)\le 2^{48}/3^{2m}$. This contradicts
+$n+40\le2m$ and $4000\cdot2^{48}<3^{40}$.
+
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$m$ & $n$ & $Y$ & lower bound for $\rho$ & $q$ & weight exponent\\
+\midrule
+\StageRows
+\bottomrule
+\end{tabular}
+\end{center}
+For each row $q(1-J/49\,999\,999)\rho\ge 0.525333$. It follows
+from (9) that $f_n(B_1)\le q f_m(B_0)^2$. The numerical proof
+works on the two arms jointly. It uses the first two observed
+steps in evaluating the starting weights, then an upper time test,
+a survival estimate and a common conditional prediction at lag five.
+The same comparison applies to every discarded set used at that stage.
+
+For a given arm use only first qualifying visible prefixes. These
+are prefix-free, so appending the earlier families of continuations
+preserves distinctness. Each row increases the weight exponent by
+the last column, the mark bound by $n-m$, and the exponent of 3
+in the scale by $m$. In the bounds $2^{-U}\le3^M b(u)\le2^V$,
+the five increments to the lower exponent $U$ are $59,59,59,57,53$, and each
+increment to $V$ is 11. The five weight exponents add to
+$19\,797$, the mark bound becomes $8972-2091=6881$, and
+$M=20\,410$. This gives (3) with $287$ in place of $292$. Iterating the five rational inequalities
+gives the final set $B_*$ with
+\[
+                         f_{8972}(B_*)\le\frac{131}{100\cdot2^{762}} .
+\]
+All surviving positive lifts have the required prefixes.
+
+\subsection{The supply of integers}
+Put $X=2^{14233}$. Take $\mathcal S$ to consist of odd units $y$
+in $[X,2^{41}X)$ such that, for some $j\le131\,382$,
+\[
+       U^j(y)<3^{23},\qquad U^i(y)<X \quad(1\le i\le j).
+\]
+The small-integer certificate gives at most 3658 further odd
+departures from an odd integer below $3^{23}$. It checks parity
+blocks of length at most 600. Above $2^{13}$ the accepted blocks
+with $a$ odd steps in $b$ shortcut steps satisfy $43a\le27b$.
+As long as they stay above $2^{13}$, the decrease in
+$132.1\bits y$ pays for their odd steps. A separate crossing
+estimate and a finite base calculation give at most
+$560+132.1(\bits z-13)<3659$ departures for $2^{13}\le z<3^{23}$.
+The integer count is therefore at most 3658.
+Since $U(z)\le2z$ for $z>0$, a trajectory of this length starting
+below $3^{23}$ stays below $X$. Thus each $y\in\mathcal S$ is
+indeed a last high odd value.
+
+Use the weight
+\[
+              g(y)=\frac{2^{753}}{y}(y/X)^{1/20}.
+\]
+The source calculation gives
+\begin{equation}
+              \sum_{y\in\mathcal S}g(y)\ge0.000342.           \tag{10}\label{source-mass}
+\end{equation}
+Here are details of how the calculation handles the digits above
+the available precision. For a positive unit $x$ write
+$x_e=(2^e x-1)/3$. Only integral $x_e$ enter any sum. For a periodic
+function $0\le V\le1$ of period $3^{20}$, zero at multiples of 3,
+put
+\[
+   \mathcal L(x)=\sum_{1\le e\le42}(3/2^e)^{0.945} V(x_e).
+\]
+The finite certificate gives a $V$ whose mean
+$\mu=3^{-20}\sum_{x=0}^{3^{20}-1}V(x)$ is at least $0.000900$.
+For every unit $x$ it gives
+\[
+ \frac13\sum_{j=0}^2
+  \left(\frac{2^{0.007524}V(x)}
+    {\mathcal L(x+j\,3^{20})}\right)^{16}\le1.              \tag{11}
+\]
+The table needed for (11) is smaller than the full period of $V$.
+Its index is the residue of a child. To see the saving, put
+$s=0.945$, $P=3^{19}$ and let $T$ be the integer table on the units
+modulo $P$. Define
+\[
+ B(z)=
+ \begin{cases}
+   T(z\bmod P),&3\nmid z,\\
+   4^{-s}T((4z+1)\bmod P),&3\mid z.
+ \end{cases}
+\]
+For a unit $x$ choose $e\in\{1,2\}$ with $2^ex\equiv1\pmod3$.
+Then $z=(2^ex-1)/3$ is the first child and
+\[
+      V(x)=2^{-(e-1)s}B(z)/1\,525\,743\,616 .
+\]
+The later children are obtained by iterating $z\mapsto4z+1$.
+The common factor depending on $e$ cancels from the ratio in (11).
+If $3\mid z$, the first denominator term vanishes and the same
+factor $4^{-s}$ can be removed from numerator and denominator.
+In either case it suffices to check the ratio at the first unit
+child, using a lower bound on the denominator from twenty terms.
+The three lifts $x+j\,3^{20}$ move this child by multiples of
+$2^eP$ or $4\cdot2^eP$. Both strides permute the three lifts
+modulo $3P$. Thus one row for each of the $2\cdot3^{18}=
+774\,840\,978$ units modulo $P$ suffices. Each row checks all
+three lifts together.
+
+Put $a=\theta 3^{22}$ and average $\theta\in[1,3]$ over a
+finite grid. For odd $y<2^{144}$ the initial signed amount is
+\[
+ V(y)y^{-19/20}
+ \bigl[1.128(\one_{y\ge a}-\one_{U(y)\ge a})
+              -0.007\one_{a/3\le y<a}\bigr].
+\]
+It vanishes elsewhere. The extra charge covers the entire lower
+strip, so a reverse crossing costs the full factor $1.135$.
+At date $m$
+truncate the incoming weight parameter $u$ to the smaller of $u$
+and $w_m=2^{0.002287m-\beta(m)}$. The next parameter is this
+minimum times $2^{0.002287}V(x)/\mathcal L(x)$.
+The bound
+\[
+                   u-\min(u,w)\le u^{17}/(44 w^{16})
+                         \qquad(u\ge0,\ w>0)
+\]
+converts the cost of truncation to the moment in (11) after
+the child weights are summed. The date is recovered from the
+forward path. Summing the moment over a full period can therefore
+be used to bound losses at many sites without imposing a uniform
+law on the sites reached.
+
+Set $d=1/10$, $c=0.055$, $D_0=14233d-739$ and $M=113\,245$.
+The schedule $\beta$ is a maximum of fourteen affine functions
+with $\beta(0)=0$ and $\beta(M)=382.21805374105$. Between
+the two boundaries the transfer changes to a second estimate at
+\[
+               \beta(m)+(d-c)\bits y\ge D_0 .               \tag{12}
+\]
+At this boundary $y\ge2^{6712}$. The entry reward is
+$2^{-D_0}y^{-9/10}$. Take the first child $z=(2^e y-1)/3$
+with $e\in\{1,2\}$ as above. Start with credit
+$i=0$ and use the quantity
+\[
+ \frac{2^{-D_0}W(i,z)}{45\,774}
+        \left(\frac{3z+1}{4}\right)^{-9/10}.
+\]
+The array satisfies $W(0,z)\ge45\,774$ and $W(i,z)\le134\,217\,727$.
+Since $(3z+1)/4\le y$ at entry, this pays the reward. The choice of
+$3z+1$ makes the scaling under $z\mapsto4z+1$ exact. The
+array compares the two possible moves $z\mapsto4z+1$ and
+$z\mapsto(2^e z-1)/3$ for the smallest permissible $e=1$ or 2,
+with a counter controlling the short moves. It is applied until
+the first unit at height at least $X$. The first move preserves
+the accelerated parent, so it increases no accelerated step count.
+After the initial child, let $j$ count new branches and let $i$ be
+the current counter. The invariant
+\[
+       (4^j2^{6710}+2\cdot3^j)2^i\le3^j z
+\]
+forces $j\le18\,135$ since $z<16X$. Indeed a move from below
+$X$ ends below $4X$, and if the result is divisible by 3, a single
+rise gives a unit below $16X$. Hence at most
+$113\,245+2+18\,135=131\,382$ odd departures are needed to
+reach the low region. The two moves cannot give the same arrival.
+In the first case the power of two dividing $3z+1$ has exponent
+at least three, while in the second it is one or two. This
+recovers the predecessor. A first child has a boundary site
+as its predecessor, so it cannot be an internal arrival.
+Tracing back gives a unique credit at a site, and the leaves
+are disjoint from direct crossings of $X$.
+
+For a site still below (12), the lines defining $\beta$ give
+the following alternative in the comparison at horizon $h\ge1$
+when $y\ge3^{21+h}\theta$. Either the initial line
+$\beta(j)=0.002287j$ holds through $m+h$, or
+\[
+ 16\beta(m+h)-17\beta(m)-16\cdot0.007524h
+            \le-1.585ch-20 .
+\]
+The latter bound removes dependence on $m$ when charging the
+moment loss. At $M$ a site still unpaid satisfies
+$c\bits y+13\le\beta(M)$. Within a fixed residue modulo $3^{21}$
+the map $y\mapsto\lfloor y/3^{21}\rfloor$ is injective. Summing
+by these quotients bounds the final discard by $20\mu/2^{13}$,
+where $\mu$ is the mean of $V$. The formal balance accounts
+also for the early exits and the signed low boundary.
+Its conclusion is \eqref{source-mass}.
+
+\subsection{Where the two estimates meet}
+For every $a\bmod Q$, $Q=3^{8972}$, the last high visit implies
+\[
+  \sum_{\substack{y\in\mathcal S\\y\equiv a\pmod Q}}
+       \frac{(y/X)^{1/20}}{y}\ \le\ \frac{0.190476}{Q}.        \tag{13}
+\]
+The calculation splits an arithmetic progression by parity.
+In a piece with fixed parity history the current value is affine in
+$y$. A later odd value must be less than $X$, giving an upper
+cut on the piece. With spacing $s$ in the original variable,
+the sum up to $Y$ is at most the first term plus
+$20((Y/X)^{1/20}-1)/s$ by monotonicity and integration. The
+finite subdivision has 108 steps, including the mergers of pairs
+of pieces. Rounding upwards at the leaves gives $0.190474292/Q$
+at the root, which implies (13).
+
+Applying (13) to $B_*$, the removed weight is at most
+\[
+   2^{753}\cdot0.190476\cdot\frac23\cdot
+             \frac{131}{100\cdot2^{762}}\le0.000325 .
+\]
+Consequently $S=\{y\in\mathcal S:y\bmod Q\notin B_*\}$
+has weight at least $0.000017$. Since $g(y)\le1.04\cdot2^{755}/y$,
+its reciprocal mass exceeds $2^{-771}$. This proves
+Proposition~\ref{sources}. Figure~\ref{remainder} shows the margin in this comparison.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.033cm,y=1cm,font=\small\sffamily]
+  \fill[ink!16] (0,0) rectangle (325,.4);
+  \fill[accent] (325,0) rectangle (342,.4);
+  \draw[ink,line width=.6pt] (0,.58)--(0,.7)--(342,.7)--(342,.58);
+  \node[above=2pt,text=ink] at (171,.70) {Available weight at least 342};
+  \node[below=3pt,text=ink] at (126,0) {Exceptional classes take at most 325};
+  \draw[accent] (333.5,-.03)--(333.5,-.23)--(320,-.23);
+  \node[left,anchor=east,text=accent] at (320,-.23) {at least 17 left};
+\end{tikzpicture}
+\caption{The comparison in millionths of the weight in (10).
+Even if the exceptional classes take their full allowance, the
+integers left over have enough weight for Proposition~\ref{sources}.}\label{remainder}
+\end{figure}
+
+\section{The test at the other end of a word}\label{pass}
+We define the passing criterion and prove Proposition~\ref{visits}. On
+$G_s=\trit{s}$ let $\mu_0$ be the point mass at zero and
+\[
+ \mu_{s+1}(y)=\sum_{e\ge1}2^{-e}
+     \sum_{\substack{z\in G_s\\2^e y=3z+1\ \mathrm{in}\ G_{s+1}}}
+                     \mu_s(z),\qquad g_s=3^s\mu_s .
+\]
+This is the Syracuse distribution studied by Tao \cite{Tao},
+in the normalization of \cite{Axiom}. For a word $v$
+with $m=m(v)\le q$ put
+\[
+  R_q(v,x)=b(v)
+    \sum_{\substack{z\in G_{q-m}\\b(v)z+a(v)=x\ \mathrm{in}\ G_q}}
+                      g_{q-m}(z).
+\]
+Powers of two are invertible in $G_q$. Multiplying the congruence
+by $2^{\ell(v)}$ leaves coefficient $3^m$ on $z$, so at most one
+class modulo $3^{q-m}$ can contribute. In this way $R_q$ uses
+the precision left after the marks in $v$.
+
+At the eight dates the allowed lengths, mark counts and scores are
+as follows. The score is expressed in units of $10^{-4}$.
+\begin{center}
+\begin{tabular}{rrrr@{\qquad}rrrr}
+\toprule
+$i$ & $\ell$ & $m$ & $q_i$ & $i$ & $\ell$ & $m$ & $q_i$ \\
+\midrule
+\WindowRows
+\bottomrule
+\end{tabular}
+\end{center}
+A set $V$ is eligible at date $i$ if its words satisfy that row
+and, for some $\xi\in[0,3/4]$, all offsets are in
+\[
+ [\xi,\ \xi+2^{-67}+2^{-79}-500\cdot 2^{-100}].
+\]
+A residue $x\in G_{1560}$ is \emph{passing} if at some date $i$
+an eligible set satisfies
+\[
+          3\cdot2^{65}\sum_{v\in V} R_{1560}(v,x)
+                     \ge q_i/10^4.                         \tag{14}
+\]
+In particular, if the average of the eight left sides is at least
+$10.1611$, some date passes. This follows by summing the eight
+thresholds.
+
+\subsection{The frequency common to all depths}
+Let $F_s(z)=\sum_{a\in G_s}\mu_s(a)\exp(2\pi\mathrm i za/3^s)$.
+A fixed unit $z$ determines just one index $i\bmod729$ by
+$z=\pm2^i\bmod 2187$. The same index applies to every term at
+depths $11$ to $80$. We obtain a table of bounds
+$|F_s(z)|\le v_{is}2^{-26}$.
+
+To see how the table is certified, split the reference transfer
+into binary steps. After $h$ steps and $j$ marks, the residual
+frequency at depth $s-j$ is the projection of $2^{-h}z$,
+with the trivial character when $j\ge s$. At every depth where the table is used, the
+index shifts by $-h$. Substitute an approximate vector of
+coefficients and bound the total residual by summing the errors
+in its one-step equations. Terms with $j=0$ have the original
+depth. To justify their use, maximize the ratio of the modulus
+to its proposed positive bound at that depth. If the maximum
+exceeds 1, a direct estimate excludes a maximizing point, or the
+strict transfer inequality there bounds the ratio by less than
+its maximum. Induction deals with the smaller depths.
+
+The direct checks cover the doubling orbits to depth 14.
+For a higher depth, write the centered residue as $\pm a2^u$
+with $a$ odd, positive and prime to 3. Small $a\le4096$ are
+treated separately. For larger $a$ the phase $a2^u/3^s$
+is covered by intervals on which a chord estimate controls
+the transform from its endpoint values. The nine grids have
+266 subintervals. The error terms in the chord and the dyadic
+approximations to the endpoints are included in the bounds.
+
+For the visit calculation, let $p_{js}$ be one of four
+nonincreasing positive sequences whose squares have denominator
+$2^{128}$. The table gives
+\[
+    \sum_{s=11}^{80}\frac{|F_s(z)|^2}{p_{js}^2}
+                 \le 3.999037<4
+                 \qquad(0\le j<4).                          \tag{15}
+\]
+For each tabulated bound on a summand, take the integer part in
+millionths and add one. In order $j=0,1,2,3$, the four certified
+upper bounds on the sums in millionths are
+$3\,999\,034$, $3\,999\,037$, $3\,999\,037$ and $3\,999\,035$.
+When the transfer is split into intervals, the two endpoints
+of each interval determine which of the four sequences is used. Maximizing at a different
+index for each depth would lose the common-frequency estimate.
+
+\subsection{From the score to an interval of heights}
+First thin the passing family until its score lies between its
+threshold in (14) and that threshold plus one. Indeed $R_{1560}(v,\cdot)$ is nonnegative with mean
+$2^{-\ell(v)}$, so one word contributes at most
+$3\cdot 2^{65}3^{1560}2^{-2665}<1$. This bounds the initial weight for the later comparison. Extend the retained words, testing each
+prefix $u$ ending in a mark after the first 2044 marks. Record the
+first one for which
+\[
+ Y(u):=\ell(u)-m(u)\bits3\ge\lambda,\qquad
+ \lambda=\bits(N/t)-6.
+\]
+A long run of zeros before the final mark can overshoot the
+threshold by an arbitrary amount. Remove pairs of these zeros as
+long as the inequality persists. There are enough zeros since the
+previous marked prefix had $Y<\lambda$, and a mark decreases $Y$.
+Thus $u=p_*0^{2h}1$ with
+\[
+       \lambda\le Y(p_*1)<\lambda+2,\qquad
+       16t<b(p_*1)N\le64t .
+\]
+Removing the pairs preserves integrality at the mark because
+$4\equiv1\pmod3$. We keep the weights of the original words and
+use the reduced words to complete the construction.
+
+At each stage we add the weight of crossings already recorded to
+the weight still under consideration. For example, row 3 in (14) starts with
+$10.1079$. The schedule certified using (15) leaves at least
+\[
+   10.1079-9.09753906-0.22438421-0.161=0.62497673 .
+\]
+All eight rows supply the required $0.613$ at generation 25,
+where there are 6776 marks and the total length is between
+$12\,869$ and $14\,606$.
+The comparison restarts at generation 67, retaining the three
+relative estimates at generations 64 through 66. At generation 144 let $M_*$ be the sum of the
+current weighted forecasts and the contributions recorded when
+each earlier block left the calculation, all on the scale
+$3\cdot2^{65}$ of (14). The comparison gives $M_*\ge0.0318$.
+
+
+For $2^{196641}t\le N<2^{150000000}t$, keep the same lower test
+on length throughout the backward comparison. For a target of $K$
+marks the lower edge before completion is $2K-20\,000$.
+Take $K=\lceil(\bits(N/t)+19\,994)/\gamma\rceil\ge465\,529$.
+The schedule for this range has its own numbering.
+Its stage 101 has $124\,535$ marks. The comparison adds
+$16\,254$ marks to reach $K_0=140\,789$ and retains durations $S$
+in $[2K_0-18\,889,2K_0+48\,000]$. Together with recorded crossings
+this retains weight at least $0.955M_*-0.00001$.
+A further wait of at least $2(K-K_0)-1111$ suffices for the
+lower edge.
+
+Write $q=(K-K_0)^{-1/2}$ and $k=K-K_0-1\ge324\,739$. For the
+reference waiting time, the central term
+$p_0=\binom{2k}{k}2^{-2k-1}$ is at least $q/4$. For
+$p_i=\binom{2k-i}{k}2^{-2k+i-1}$ the successive ratios satisfy
+$p_{i+1}/p_i\ge1-i/648000$ for $0\le i<1111$. The extra 1111 terms
+beyond the half supplied by symmetry therefore contribute at least
+\[
+ \frac{1111}4\left(1-\frac{1110\cdot1109}{3888000}\right)q>189q .
+\]
+
+Up to the switch, no later than stage 155, the error in this
+comparison is at most $(0.301+180q)M_*$. Each of the at most
+54 steps is split into eight conductor bands. For a bound
+$A'+B'q$ on the energy we use
+$\sqrt{0.376(A'+B'q)}\le u+vq$ with $u,v\ge0$. This follows by checking
+\[
+ 376A'+1000r^2\le 2000ur,\qquad 376B'\le 2000vr
+\]
+at a chosen positive $r$, then using $(u+vq-r)^2\ge0$.
+Clipping at the upper edge costs $0.002M_*+0.00002$, and
+the later comparison costs $0.018M_*$. Since
+$0.955\cdot189\ge180$ and $1/2+189q\le1$ by $K-K_0>378^2$, the resulting mass is at least
+\[
+ (0.955/2-0.301-0.002-0.018)M_*-0.00003
+           \ \ge\ 0.0049467>0.00465 .
+\]
+\subsection{From weighted crossings to distinct words}
+For each recorded crossing $i=(p_*,h)$, put
+$a_i=3\cdot2^{65} b(p_*1)\,4^{-h}$. Write $x_i$ for the endpoint
+of the original word and $d_i$ for the remaining precision. Let
+$D=80\,000\,000$ be the common upper bound on these precisions and $\Pi_d f$
+the average over lifts from $G_d$ to $G_D$. With
+$B_0=1\,029\,134.184$ the comparison gives the following two bounds
+on the same collection, after discarding a tail of at most $10^{-12}$,
+\[
+ \sum_i a_i g_{d_i}(x_i)\ge0.00465-10^{-12},\qquad
+ \sum_i a_i(\Pi_{d_i}f)(x_i)\le B_0\E f\quad(f\ge0).
+\]
+Here $\E$ is the uniform average on $G_D$. The first inequality
+measures the crossings against the reference law. The second
+controls the error of replacing that law by an approximation.
+
+The certified function $Z$ on $G_D$ satisfies
+$\E|g_D-Z|\le29109/10^{15}$ and $\E Z^2\le8065$.
+Since $\Pi_d g_D=g_d$, applying the second bound to $|g_D-Z|$
+leaves at least $0.004619$ in the first sum with $g_{d_i}$
+replaced by $\Pi_{d_i}Z$. Cauchy--Schwarz and
+$(\Pi_d Z)^2\le\Pi_d(Z^2)$ give
+\[
+ 0.004619^2\le8065 B_0\sum_i a_i,\qquad
+ \sum_i a_i\le 2^{67}\sum_{p_*} b(p_*1).
+\]
+The last inequality sums $\sum_{h\ge0}4^{-h}=4/3$ once for
+each distinct $p_*$. We can now forget the extra pairs of zeros.
+
+For each reduced word $p_*1$ we have $m(p_*)+1\le K$.
+Substitution in $Y(p_*1)\ge\lambda$ and integrality give
+$2m(p_*)-\ell(p_*)\le19\,999$. A finite calculation replaces the
+final mark by suffixes of length at most 13. They end in a mark,
+reduce this excess by at least one, and satisfy the scale and
+offset conditions in (4). Their combined weight after appending
+to $p_*$ is at least $(573/4096)b(p_*1)$. The prefixes $p_*$
+are prefix-free by the first crossing test and the width-two
+choice of overshoot. Indeed, the first mark after a shorter
+prefix would either cross too soon or give another reduced
+length of the same parity in an interval of width two.
+The families therefore contribute at least
+\[
+ \frac{573}{4096}\cdot
+ \frac{0.004619^2}{8065 B_0\,2^{67}}>\frac{3}{2^{120}} .
+\]
+This proves (4) in the indicated range.
+
+For $N\ge2^{150000000}t$ a separate estimate suffices. Restricting
+the lengths at generation 246 gives a contribution at least
+$0.014 M_*$, of which at least $0.0035 M_*$ starts the last
+comparison. The error over all later extensions is summable. The
+remaining normalized weight is at least
+\[
+     0.0035 M_*-\frac{21(620 M_*+900)}{211\,308\,591}
+                  >0.000004.
+\]
+The corresponding completion gives (4) with the stronger
+$2m(v)-\ell(v)\le1958$. Here $N\ge2^{300000}$ and $t<2^B$ ensure that the two ranges
+cover every required cutoff. These bounds on the transfer compare
+deterministic sums at a given residue. The binomial averages used
+in the estimates refer to the reference transfer. This proves
+Proposition~\ref{visits}.
+
+\section{Reaching a passing residue}\label{entry}
+We now give the calculation leading to Proposition~\ref{suffix}.
+Fix the low 37 base-three digits by
+\[
+               x\equiv231286882018804460\pmod{3^{37}} .
+\]
+For each of the eight scores first retain heads of length 616
+with 188 to 311 marks, the required low residue and offset in
+$(\xi,\xi+2^{-67}]$ for $\xi=2961/4096+35/2^{69}$.
+Extend these heads subject to the corresponding final mark count
+and require $2^{90}b(w)\le1$ for the head and every intermediate
+word through its final extension. These families are eligible in (14). Write
+$F$ for their average score, and $\overline F_i$ for its average
+over the extensions of a given 340-digit address $i$ in this class.
+The mean and fluctuation estimates have the form
+\[
+ \E_i\overline F_i\ge14.110676999,\qquad
+ F(i,v)\ge\overline F_i+X_i(v)-R_i(v).
+\]
+Here $v$ indexes extensions, $\E_v X_i(v)=0$ at every $i$,
+$R_i(v)\ge0$ and $\E_{i,v}R_i(v)\le2\cdot10^{-9}$. Both averages
+are uniform finite averages over residue classes.
+
+\subsection{A common stopping count}
+The first twenty bands cover precisions 341 to 540. Put
+$m=340+10r$, $0\le r<20$. At the prescribed binary length $H_r$
+for this band, let $i$ be the number of marks already seen. For
+$m<a\le m+10$ put $d=m+1-i$. The remaining conductor $s=a-i$ lies between $d$
+and $d+9$. For $11\le d\le71$ stop at the next $J=d+71$ marks.
+Then $i+J=m+72$ is the same for all the positions, and
+$J-s\ge62$.
+
+This common count makes it possible to average the eight tests
+before bounding their variation. The transform obeys a binary
+recursion with two terms, one multiplied by a complex number
+of modulus 1. At the stopping count the phase disappears.
+Suppose the $J$th further mark occurs at step $t+1$. For test $k$
+let $\ell_k$ be its length and $[l_k,u_k]$ its mark interval.
+In the reference transfer the remaining count $B_k$ has binomial
+law with $\ell_k-H_r-(t+1)$ trials and success probability $1/2$.
+The boundary value for $0\le t<400$ is
+\[
+    G(t)=\frac18\sum_{k=0}^7
+        \Prob\{l_k\le m+72+B_k\le u_k\}.
+\]
+Subtract $c\in[0,1]$ times the
+unmarked transform and clip the difference at radius $\delta>0$.
+Write $H_0$ for the continuation value at the root. The angular
+cover, applied to a unit frequency with $d\le s\le80$ and
+$J\ge s+62$, bounds it by
+\[
+      |H_0|\le c|F_s(z)|+\delta K_d/10^{10}
+                +\operatorname{err}(J).
+\]
+Here $K_d$ is the tabulated integer bound for the
+clipped part. If $|G(t)-c|\le\delta+e_t$ and $e_t\ge0$,
+the residual $\operatorname{err}(J)$ is at most
+\[
+    \sum_{t=0}^{399}\frac{\binom t{J-1}}{2^{t+1}} e_t
+            +2\sum_{j=0}^{J-1}\frac{\binom{400}j}{2^{400}} .
+\]
+The first coefficient counts paths reaching the prescribed count
+for the first time at step $t+1$. The last sum pays for all paths
+still below it at step 400. The inequality follows from Pascal's
+identity and the triangle inequality in the recursion.
+
+To combine the resulting estimates, use a separate quadratic
+multiplier $t_{rd}$ for each of the 61 positions of a band.
+Choose weights $w_{rs}$ nondecreasing in $s$ that dominate
+the normalized multipliers. With the fixed positive diagonal
+$P_d$ of the comparison table, they satisfy $t_{rd}\le w_{rd}P_d^2$.
+Thus $t_{rd}|F_s(z)/P_d|^2\le w_{rs}|F_s(z)|^2$.
+The remaining positions also use the bound of four for this
+diagonal, separately from the four sequences used in (15).
+For each fixed shift the map $d\mapsto s$ is injective. The sum
+is bounded by
+\[
+       \max_{0\le i<729}\ \sum_{s=11}^{80} w_{rs} v_{is}^2\,2^{-52}.
+\]
+Completing the square in each position and including the remaining
+precisions from 541 to 1560 gives a total budget of
+$17694121212812301217643288994170/10^{33}<(0.133020)^2$.
+The formal bound on the centered perturbation is
+\[
+                  \E_{i,v}X_i(v)^2\le(0.133020)^2 .                       \tag{16}
+\]
+
+\subsection{Eighteen tolerances}
+For a width $w$ call a 340-digit class good if at most $w/8192$
+of its $3^{1220}$ extensions fail (14). A class violating that
+condition has a set of failing extensions of relative size
+$f>w/8192$. On that set $F\le 10.1611$. If $e_i=\E_v X_i^2$
+and $r_i=\E_v R_i$, then
+\[
+   \overline F_i\le 10.1611+\sqrt{(8192/w-1)e_i}+(8192/w)r_i .
+\]
+Indeed, centering the indicator of the failing set before applying
+Cauchy--Schwarz gives the factor $\sqrt{(1-f)/f}$.
+For each $w$ the proof uses a linear majorant of the square root
+and a separate upper bound on the sum of $\overline F_i$ over
+arbitrary subsets of classes. Combining these with the lower
+mean and (16) gives the following lower bounds $s$ per million
+on the proportion of good classes within the fixed low address.
+
+\begin{center}
+\begin{tabular}{rr@{\qquad}rr@{\qquad}rr}
+\toprule
+$w$ & $s$ & $w$ & $s$ & $w$ & $s$\\
+\midrule
+\Tiers
+\bottomrule
+\end{tabular}
+\end{center}
+
+To remove the prescribed 37 digits, use words of length $H$
+with 50 marks. Write $n(w)=2^{\ell(w)}a(w)$ for the integer
+numerator in (2). The entrance certificate realizes every unit
+modulo $3^{87}$ by these numerators. For a good residue
+$z\bmod3^{340}$ consider
+\[
+                2^H x\equiv n(w)+3^{50} z\pmod{3^{390}}.
+\]
+For each of the two possible units $x\bmod3$, choose one word
+per compatible numerator modulo $3^{87}$. There are $3^{86}$
+choices. Reducing the equation modulo $3^{87}$ recovers the
+numerator class because $z\bmod3^{37}$ is fixed. It then recovers
+$z$ modulo $3^{340}$. This injectivity preserves every proportion
+in the table in each of the two classes. The upper digits of $z$
+are carried by an affine bijection on extensions, so the same
+tolerances apply.
+
+The remaining propagation works with blocks of 13 marks. For an
+index $k$ and a column $b$, the words have $13k$ marks in
+$60k+8b$ positions. The states bound the fraction of residues
+which cannot reach a prescribed set by such a word. At the coarse
+precision a state is computed for each width separately. A finer
+state can then use all widths at once.
+
+Write $w_0<\dots<w_{17}$ for the widths and append $w_{18}=8192$.
+For one input class let $X'$ of its $n'$ extensions fail the
+fine test, and let $I_j$ indicate failure to reach the $j$th
+coarse set. Success at $j$ implies $8192X'\le w_j n'$.
+Taking the first success, or the trivial bound when there is none,
+gives
+\[
+ 8192 X'\le n'\left(w_0+\sum_{j=0}^{17}
+              (w_{j+1}-w_j) I_j\right).                     \tag{17}
+\]
+The right side can be summed using the eighteen separate coarse
+bounds. Their intersections do not have to be estimated.
+
+
+\subsection{The gain for a block}
+Here is the calculation used between two successive rows.
+If the previous depth was $n$, the new one is $n+13$. Fixing
+the nonzero low digit and the next 13 base-three digits
+leaves $n-1$ digits. The remaining coordinate is in $\Z/P_0\Z$ with $P_0=3^{n-1}$.
+Choose a slice of maximum failure density and call its failure set
+$X$. A possible rank-13 transition must carry $X$ into the preceding
+failure set, since any success there would give a success here.
+In normalized coordinates this means that for each role $j$ the
+sumset $X+T_j$ has size at most $P_0 2^{-v_j/q}$, where
+$q=65536$ and $v_j$ is the earlier integer bound at the duration
+available to that role. Write $r\ge2$ for the number of roles with
+multiplicities.
+
+For $X\ne\varnothing$, the mixed Pl\"unnecke estimate
+\cite{Petridis,Routing} gives
+a nonempty $Y\subseteq X$ with
+\[
+ \frac{|Y+T_1+\cdots+T_r|}{|Y|}
+       \le \prod_{j=1}^r \frac{|X+T_j|}{|X|}.
+\]
+This is the reason for estimating the sum of the displacements.
+A comparison of each $T_j$ in isolation would miss part of the gain.
+The formal proof applies the minimal growth argument to a union
+of separately labelled sets, then takes Cartesian powers to remove
+the factor depending only on $r$.
+
+Let $\Phi$ denote the standard normal distribution function.
+The expansion of the displacement graph is measured against
+$u\mapsto\Phi(\Phi^{-1}(u)+c/512)$. The integer mesh encloses
+$-q\log_2\Phi(6-i/512)$ between $l_i$ and $u_i$. Put
+$g=\max(0,l_i-u_{\max(0,i-c)}-2)$ for a chosen index $i$.
+The two units cover the passage from the binary graph to the
+ternary coordinate. For the neighborhood $Y'$ of $Y$ one obtains
+\[
+   |Y'|^q \ge 2^g\min\{|Y|^q,P_0^q2^{-l_i}\}.
+\]
+In the first case small sets grow by the stated factor. In the
+second the neighborhood is already large. Put $f=|X|/P_0$.
+The product inequality gives either $f^{qr}2^{g+\sum v_j}\le1$
+or $f^{q(r-1)}2^{g+\sum v_j-l_i}\le1$. It follows in both cases
+that $f^q2^d\le1$ when
+\[
+             l_i\le d,\qquad
+             rd+u_{\max(0,i-c)}+2\le l_i+\sum_j v_j .
+\]
+The empty slice satisfies the same conclusion. When all roles
+have equal duration, the calculation may instead pass to successful
+sets, negate the increments and use
+$\Phi(-z)=1-\Phi(z)$, reflected at mesh index 3072.
+
+The shifts are certified by splitting the positions into successive
+intervals. The state records the number of marks already assigned
+to each role. A single unused mark gives a choice between the two
+possible low bits. Two roles whose used counts have opposite parity
+give the two opposite odd increments modulo four, in addition to
+zero and the even increment. Comparing the four resulting values
+by a variance inequality gives the two-bit step. The finite
+recursion preserves the required shift at every exit from an
+interval. The allowable capacities decrease near the end of a
+word to leave room for solving the residue constraint.
+
+The block estimates use exact congruences for the available
+translations. One way to check the pair sums efficiently is to
+encode the available offsets $e_j$ by $\sum_j (2^{32})^{e_j}$.
+For a list of fewer than $2^{16}$ entries, squaring this integer
+gives the pair counts without a carry between digits. A nonzero
+digit supplies a witnessing pair. The verification also checks
+that each offset comes from a word of the required length and
+rank.
+
+The following change of variables shortens the blocks. At depth $n$
+put $P_0=3^{n-1}$, $Q=3^{14}$, $d_0=36$ and
+$M_0=2^{\lfloor(317n+6199)/200\rfloor-d_0}$. Use a cyclic group of
+order $2^{d_0}M_0$. For each available displacement $h$ take the
+formal displacements
+\[
+      QP_0 l+2^{d_0}h,\qquad 0\le l<2^{d_0}.
+\]
+The low bits are complete since $QP_0$ is odd. After they are
+specified, the remaining graph is a translate of the original
+graph. Thus the expansion comparison keeps its width.
+After permuting vertices by multiplication by $-Q$, a transition
+from $i$ to $j$ supplies an integer $v$ satisfying
+\[
+    2^{d_0}v=P_0l+j-i,\qquad -M_0<v<M_0+P_0,\qquad
+    h+Qv\equiv0\pmod{M_0}.
+\]
+All $h$ have a common residue modulo $Q$ and $0\le h\le6uQM_0$
+for a fixed integer $u$. Thus $h+Qv=a_0+QM_0k$ with a common
+$0\le a_0<QM_0$. Since $P_0\le22M_0$, we have $-1\le k\le6u+22$.
+The two reserved words of length at most 60 realize a sum
+$C_0+QM_0t$ for each $0\le t\le6u+26$. Taking $t=6u+22-k$
+makes the corrected sum plus $Qv$ constant.
+Now $v\equiv2^{-d_0}(j-i)\pmod{P_0}$. The normalized displacement
+is a fixed affine image of this coordinate with unit slope. The
+extra low bits cost no physical positions. The proof checks
+311 resulting schedules and bills each block at $60+8b'$ for
+its assigned lag $b'$. It checks 264,970 coarse rows and
+19,010 fine rows, including 2507 uses of (17).
+The final state has $k=37$, $b=3470$. In each nonzero low
+digit the fraction $f$ that fails satisfies
+\[
+     f^{65536}2^{1602896}\le1,\qquad
+     f\le 2^{-1602400/65536}\le\frac{732}{1000\cdot2^{24}}.
+\]
+The union of the two exceptional parts is $E$.
+The full word has $13\cdot37+50=531$ marks in
+$60\cdot37+8\cdot3470+H=L$ positions. At an integer input $y$
+the final congruence says
+\[
+       n(w)+3^{531}z\equiv2^L y\pmod {3^{2091}},
+\]
+for some passing $z\bmod3^{1560}$. It makes the inverse word
+integral, including all intermediate steps. An uncancelled power
+of 3 in the denominator could never disappear in later inverse
+steps. The endpoint is positive when $y>0$. This proves
+Proposition~\ref{suffix}.
+
+\section{Verification}\label{check}
+The \href{https://github.com/anotb/collatz-density-local/tree/release/54604}{Lean project}
+is organized around the unrounded inequality.
+The statement file uses only the ordinary map, the first-hit
+condition, natural logarithms and finite counting. The proof then
+converts to the two equivalent stopping tests. A single array
+on $3^{17}$ residues with counter $0,\ldots,13$ serves both the
+power estimate for $N\ge2^{18}$ and the estimate beyond (12).
+The coefficients of the moves with ratios $4,4/3,2/3$ are
+$77\,087\,841$, $207\,202\,511$, $386\,653\,558$ divided by
+$2^{28}$. They round down the corresponding powers with exponent
+$-9/10$. The counter gains two on the first move, up to its cap.
+The other two require positive credit. They use zero and one
+units respectively. In both applications the proof uses inequalities
+on the entries, so their method of generation is immaterial.
+The following modules locate the main claims. In the table,
+each entry in the right column has the common prefix \tool{D37}.
+
+\begin{center}
+\small
+\begin{tabular}{ll}
+\toprule
+Claim & Lean modules\\
+\midrule
+First hit and the empty band & \tool{Both}, \tool{Meaning}\\
+One class at a last visit (13) & \tool{Aperture}\\
+Power and short final orbit & \tool{RidgeBase}, \tool{ShortAge}\\
+Integer weight and removal & \tool{GrantSealed}, \tool{RidgeRoute}, \tool{RidgeCull}\\
+Paired comparison (9) & \tool{Stage}, \tool{CuspCompare}\\
+Common frequency (15) & \tool{ReweightPanel}, \tool{SlopePanel}\\
+Visits (4) & \tool{ReweightVisit40}, \tool{ClockLower}, \tool{RestartLate}\\
+Fluctuation bound (16) & \tool{SlopeBudget}, \tool{RidgeComplete}\\
+Congruences and tolerances & \tool{\EntryFull}, \tool{TrimProfiles}, \tool{SummitEntrance}\\
+Unrounded count and floor & \tool{RidgeScore}, \tool{\Root}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Outside this prefix, \tool{FourthPay}, \tool{FourthCrossings}
+and \tool{ClockFinish} convert the scores to the visit bound (4).
+The numerical search proposes integer witnesses. The formal
+arguments check the inequalities by kernel reduction and prove
+that those inequalities imply the statements used above.
+\verification
+
+\paragraph{Acknowledgments.}
+The proof builds on Lech Mazur's construction, Kenny Lau's
+quantitative refinement and the Axiom Math Lean development.
+ The growth argument uses the
+Mathlib formalization of the Pl\"unnecke--Petridis inequality
+by Ya\"el Dillies and George Shakan.
+
+I used OpenAI's GPT-6.3 Astra in Codex to develop the argument
+and formalize it in Lean, and Google's Gemini 4 Neon to review
+the exposition.
+
+\begin{thebibliography}{9}
+\bibitem{Mazur}
+L.~Mazur,
+\href{https://www.proofatlas.ai/formalizations/positive-density-log-time-collatz/}{Explicit positive-density Collatz convergence in logarithmic time},
+ProofAtlas, 2026.
+\bibitem{Lau}
+K.~Lau,
+\href{https://hexagonmath.org/2610.00249v2}{Explicit positive lower density for the Collatz Conjecture},
+2026.
+\bibitem{Axiom}
+K.~Lau and Axiom Math,
+\href{https://github.com/AxiomMath/CollatzPositiveDensity/tree/c2e1f71e5ac8f54292d633cda70d23853c4e2c42}{CollatzPositiveDensity},
+Lean formalization, revision \tool{c2e1f71}, 2026.
+\bibitem{Previous}
+R.~Banthia,
+\href{https://github.com/anotb/collatz-density-local/tree/11411b546e6fe269463730e0ff381ae435297b89}{An explicit lower bound for Collatz convergence},
+Lean formalization, revision \tool{11411b5}, 2026.
+\bibitem{Tao}
+T.~Tao,
+\href{https://arxiv.org/abs/1909.03562}{Almost all orbits of the Collatz map attain almost bounded values},
+Forum Math. Pi \textbf{10} (2022), e12.
+\bibitem{Petridis}
+G.~Petridis,
+\href{https://arxiv.org/abs/1101.3507}{New proofs of Pl\"unnecke-type estimates for product sets in groups},
+Combinatorica \textbf{32} (2012), 721--733.
+\bibitem{Routing}
+R.~Banthia,
+\href{https://github.com/anotb/collatz-density/blob/1fb8079c66c481a9bf5c12752032a470bc1f2d21/additive-routing/collatz-routing.pdf}{Fourier cancellation and entropy in the Collatz inverse tree},
+2026.
+\end{thebibliography}
+\end{document}

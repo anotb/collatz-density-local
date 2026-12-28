@@ -1,0 +1,135 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: Counting fast Collatz trajectories in an open interval
+  description: For each integer N ≥ 4, at least N / 2^54604 odd integers x in (N/3, N) reach 1 within
+    both ⌊10.42818 ln x⌋ ordinary Collatz steps and ⌊3.47606 ln x⌋ odd departures. Both counts stop
+    at the first visit to 1. The bound ⌊N / 2^54604⌋ holds for every natural N.
+  authors:
+  - Rahil Banthia
+  license: Apache-2.0
+  responsible_maintainers:
+  - Rahil Banthia
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11B83
+  - 11B30
+  - 11K31
+sources:
+- title: An explicit lower bound for Collatz convergence
+  authors:
+  - Rahil Banthia
+  id: https://github.com/anotb/collatz-density-local/tree/11411b546e6fe269463730e0ff381ae435297b89
+  type: other
+  license: Apache-2.0
+  relationship: adapts
+  note: The earlier proof gives exponent 414806 on the same interval with the same clocks.
+- title: Explicit positive-density Collatz convergence in logarithmic time
+  authors:
+  - Lech Mazur
+  id: https://www.proofatlas.ai/formalizations/positive-density-log-time-collatz/
+  type: paper
+  relationship: background
+  note: Original construction for convergence in logarithmic time.
+- title: New proofs of Plünnecke-type estimates for product sets in groups
+  authors:
+  - Giorgis Petridis
+  id: https://arxiv.org/abs/1101.3507
+  type: paper
+  relationship: background
+  note: Minimal growth argument used in the mixed sumset inequality.
+- title: Fourier cancellation and entropy in the Collatz inverse tree
+  authors:
+  - Rahil Banthia
+  type: paper
+  id: https://github.com/anotb/collatz-density/blob/1fb8079c66c481a9bf5c12752032a470bc1f2d21/additive-routing/collatz-routing.pdf
+  relationship: adapts
+  note: The marked Fourier and growth estimates in the preceding proof.
+- title: Almost all orbits of the Collatz map attain almost bounded values
+  authors:
+  - Terence Tao
+  type: paper
+  id: https://arxiv.org/abs/1909.03562
+  relationship: background
+  note: The Fourier estimate concerns the characteristic function of the Syracuse random variable.
+- title: The Plünnecke-Ruzsa inequality
+  authors:
+  - Mathlib contributors
+  type: other
+  id: https://github.com/leanprover-community/mathlib4/blob/065356127b1dc0016f66b7283ce0ce2c4055aa55/Mathlib/Combinatorics/Additive/PluenneckeRuzsa.lean
+  relationship: background
+  license: Apache-2.0
+  note: The proof of Level.Route.MPetridis uses the Mathlib formalization by Yaël Dillies and George
+    Shakan.
+- title: Explicit positive lower density for the Collatz Conjecture
+  authors:
+  - Kenny Lau
+  id: https://hexagonmath.org/2610.00249v2
+  type: paper
+  relationship: adapts
+  note: Positive density and quantitative estimates for the inverse construction.
+- title: 'CollatzPositiveDensity: Lean formalization of Lau''s theorem'
+  authors:
+  - Kenny Lau
+  id: https://github.com/AxiomMath/CollatzPositiveDensity/tree/c2e1f71e5ac8f54292d633cda70d23853c4e2c42
+  type: other
+  relationship: adapts
+  license: Apache-2.0
+  note: The Foundation package contains 1,039 unmodified upstream Lean files from the AxiomProver
+    formalization.
+related_formalizations:
+- id: https://github.com/anotb/collatz-density-local/tree/11411b546e6fe269463730e0ff381ae435297b89
+  relationship: builds-on
+  note: Earlier localized counting argument.
+- id: https://github.com/AxiomMath/CollatzPositiveDensity/tree/c2e1f71e5ac8f54292d633cda70d23853c4e2c42
+  relationship: builds-on
+  note: The upstream development of the theorem of Kenny Lau.
+status:
+  scope: IntervalSolution and all its proof dependencies. The two open statements in IntervalChallenge
+    belong solely to the separate comparison template.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - gpt-6.3-astra
+    framework: Codex
+    tool_setup: Developed the mathematics, implemented the Lean formalization, checked the proofs
+      and helped write the paper.
+  - method: agent
+    models:
+    - gemini-4-neon
+    framework: Antigravity
+    tool_setup: Reviewed the manuscript for mathematical accuracy, accessibility and notation.
+  notes: Rahil Banthia directed the research and maintains the project.
+fidelity:
+  divergences: The coefficient increases from 2^(-414806) to 2^(-54604). The explicit first visit
+    is equivalent to the two reachability tests used in the earlier formulation.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI GPT-6.3 Astra
+  - Google Gemini 4 Neon
+  notes: Codex audited the proof dependencies, clock inequalities and constants. Gemini reviewed
+    the manuscript, including the three-lift indexing and the crossing argument.
+alignment:
+  namespace: CollatzInterval
+  statements:
+  - source: Theorem 1 and its K = 4 consequence in Section 1
+    lean: CollatzInterval.fast_count
+    module: IntervalSolution
+    status: proved
+    note: Unrounded from N = 4 and rounded for every N.
+  - source: Sharp lower cutoff after Theorem 1
+    lean: CollatzInterval.sharp_cutoff
+    module: IntervalSolution
+    status: proved
+    note: The open interval at N = 3 contains no odd integer.
+acknowledgements: Lech Mazur, Kenny Lau, Axiom Math and the developers of Lean, Mathlib and Comparator.

@@ -1,0 +1,14 @@
+{
+  "challenge_module": "IntervalChallenge",
+  "solution_module": "IntervalSolution",
+  "theorem_names": [
+    "CollatzInterval.fast_count",
+    "CollatzInterval.sharp_cutoff"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

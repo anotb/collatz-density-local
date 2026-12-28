@@ -1,0 +1,165 @@
+module
+public import D37CurvatureLiteMachine
+
+/-! Generated from the fixed list of 133 Lite profiles by Lite/Numbers. -/
+@[expose] public section
+namespace CollatzLocal.Narrow.DensityRoute.Port.Bellman.Strategy
+set_option maxHeartbeats 16000000
+set_option maxRecDepth 8192
+set_option exponentiation.threshold 500000
+
+def row1 : List Part := [⟨⟨3,10,1471⟩,1659⟩, ⟨⟨4,10,751⟩,2507⟩, ⟨⟨5,10,144⟩,2672⟩, ⟨⟨5,8,520⟩,3260⟩, ⟨⟨6,5,64⟩,3324⟩]
+def row2 : List Part := [⟨⟨3,10,1471⟩,1649⟩, ⟨⟨4,10,751⟩,2492⟩, ⟨⟨5,10,144⟩,2655⟩, ⟨⟨5,8,520⟩,3240⟩, ⟨⟨6,5,64⟩,3304⟩]
+def row3 : List Part := [⟨⟨3,10,1471⟩,1638⟩, ⟨⟨4,10,751⟩,2476⟩, ⟨⟨5,10,144⟩,2638⟩, ⟨⟨5,8,520⟩,3219⟩, ⟨⟨6,5,64⟩,3283⟩]
+def row4 : List Part := [⟨⟨3,10,1471⟩,1628⟩, ⟨⟨4,10,751⟩,2460⟩, ⟨⟨5,10,144⟩,2621⟩, ⟨⟨5,8,520⟩,3198⟩, ⟨⟨6,5,64⟩,3262⟩]
+def row5 : List Part := [⟨⟨3,10,1471⟩,1618⟩, ⟨⟨4,10,751⟩,2445⟩, ⟨⟨5,10,144⟩,2605⟩, ⟨⟨5,8,520⟩,3178⟩, ⟨⟨6,5,64⟩,3242⟩]
+def row6 : List Part := [⟨⟨3,10,1471⟩,1608⟩, ⟨⟨4,10,751⟩,2429⟩, ⟨⟨5,10,144⟩,2588⟩, ⟨⟨5,8,520⟩,3157⟩, ⟨⟨6,5,64⟩,3221⟩]
+def row7 : List Part := [⟨⟨3,10,1471⟩,1597⟩, ⟨⟨4,10,751⟩,2413⟩, ⟨⟨5,10,144⟩,2571⟩, ⟨⟨5,8,520⟩,3136⟩, ⟨⟨6,5,64⟩,3200⟩]
+def row8 : List Part := [⟨⟨3,10,1471⟩,1587⟩, ⟨⟨4,10,751⟩,2398⟩, ⟨⟨5,10,144⟩,2554⟩, ⟨⟨5,8,520⟩,3116⟩, ⟨⟨6,5,64⟩,3180⟩]
+def row9 : List Part := [⟨⟨3,10,1298⟩,1391⟩, ⟨⟨4,10,924⟩,2382⟩, ⟨⟨5,10,144⟩,2537⟩, ⟨⟨5,8,520⟩,3095⟩, ⟨⟨6,5,64⟩,3159⟩]
+def row10 : List Part := [⟨⟨3,10,1298⟩,1383⟩, ⟨⟨4,10,924⟩,2367⟩, ⟨⟨5,10,144⟩,2521⟩, ⟨⟨5,8,520⟩,3075⟩, ⟨⟨6,5,64⟩,3139⟩]
+def row11 : List Part := [⟨⟨3,10,1298⟩,1373⟩, ⟨⟨4,10,924⟩,2351⟩, ⟨⟨5,10,144⟩,2504⟩, ⟨⟨5,8,520⟩,3054⟩, ⟨⟨6,5,64⟩,3118⟩]
+def row12 : List Part := [⟨⟨5,10,2366⟩,2486⟩, ⟨⟨5,8,520⟩,3033⟩, ⟨⟨6,5,64⟩,3097⟩]
+def row13 : List Part := [⟨⟨5,10,2366⟩,2470⟩, ⟨⟨5,8,520⟩,3013⟩, ⟨⟨6,5,64⟩,3077⟩]
+def row14 : List Part := [⟨⟨5,10,2366⟩,2453⟩, ⟨⟨5,8,520⟩,2992⟩, ⟨⟨6,5,64⟩,3056⟩]
+def row15 : List Part := [⟨⟨5,10,2366⟩,2436⟩, ⟨⟨5,8,520⟩,2972⟩, ⟨⟨6,5,64⟩,3036⟩]
+def row16 : List Part := [⟨⟨5,10,2366⟩,2419⟩, ⟨⟨5,8,520⟩,2951⟩, ⟨⟨6,5,64⟩,3015⟩]
+def row17 : List Part := [⟨⟨5,10,2366⟩,2402⟩, ⟨⟨5,8,520⟩,2930⟩, ⟨⟨6,5,64⟩,2994⟩]
+def row18 : List Part := [⟨⟨3,8,956⟩,976⟩, ⟨⟨4,5,64⟩,1040⟩]
+def row19 : List Part := [⟨⟨3,8,956⟩,956⟩, ⟨⟨4,5,64⟩,1020⟩]
+def row20 : List Part := [⟨⟨3,8,866⟩,935⟩, ⟨⟨4,5,64⟩,999⟩]
+def row21 : List Part := [⟨⟨3,8,866⟩,914⟩, ⟨⟨4,5,64⟩,978⟩]
+def row22 : List Part := [⟨⟨3,8,866⟩,894⟩, ⟨⟨4,5,64⟩,958⟩]
+def row23 : List Part := [⟨⟨2,8,696⟩,873⟩, ⟨⟨3,5,64⟩,937⟩]
+def row24 : List Part := [⟨⟨2,8,696⟩,853⟩, ⟨⟨3,5,64⟩,917⟩]
+def row25 : List Part := [⟨⟨2,8,696⟩,832⟩, ⟨⟨3,5,64⟩,896⟩]
+def row26 : List Part := [⟨⟨2,8,696⟩,811⟩, ⟨⟨3,5,64⟩,875⟩]
+def row27 : List Part := [⟨⟨2,8,696⟩,791⟩, ⟨⟨3,5,64⟩,855⟩]
+def row28 : List Part := [⟨⟨2,8,616⟩,770⟩, ⟨⟨3,5,64⟩,834⟩]
+def row29 : List Part := [⟨⟨2,8,616⟩,749⟩, ⟨⟨3,5,64⟩,813⟩]
+def row30 : List Part := [⟨⟨2,8,616⟩,729⟩, ⟨⟨3,5,64⟩,793⟩]
+def row31 : List Part := [⟨⟨2,8,616⟩,708⟩, ⟨⟨3,5,64⟩,772⟩]
+def row32 : List Part := [⟨⟨2,8,616⟩,688⟩, ⟨⟨3,5,64⟩,752⟩]
+def row33 : List Part := [⟨⟨2,8,536⟩,667⟩, ⟨⟨3,5,64⟩,731⟩]
+def row34 : List Part := [⟨⟨2,8,616⟩,646⟩, ⟨⟨3,5,64⟩,710⟩]
+def row35 : List Part := [⟨⟨2,8,536⟩,626⟩, ⟨⟨3,5,64⟩,690⟩]
+def row36 : List Part := [⟨⟨3,8,536⟩,605⟩, ⟨⟨4,5,64⟩,669⟩]
+def row37 : List Part := [⟨⟨3,8,536⟩,585⟩, ⟨⟨4,5,64⟩,649⟩]
+def row38 : List Part := [⟨⟨2,8,696⟩,811⟩, ⟨⟨3,5,64⟩,875⟩]
+def row39 : List Part := [⟨⟨2,8,696⟩,791⟩, ⟨⟨3,5,64⟩,855⟩]
+def row40 : List Part := [⟨⟨2,8,616⟩,770⟩, ⟨⟨3,5,64⟩,834⟩]
+def row41 : List Part := [⟨⟨2,8,616⟩,749⟩, ⟨⟨3,5,64⟩,813⟩]
+def row42 : List Part := [⟨⟨1,8,729⟩,729⟩, ⟨⟨2,5,64⟩,793⟩]
+def row43 : List Part := [⟨⟨1,8,708⟩,708⟩, ⟨⟨2,5,64⟩,772⟩]
+def row44 : List Part := [⟨⟨1,9,344⟩,383⟩, ⟨⟨2,9,172⟩,575⟩, ⟨⟨2,8,100⟩,688⟩, ⟨⟨3,5,64⟩,752⟩]
+def row45 : List Part := [⟨⟨1,9,171⟩,213⟩, ⟨⟨2,9,265⟩,541⟩, ⟨⟨2,8,100⟩,667⟩, ⟨⟨3,5,64⟩,731⟩]
+def row46 : List Part := [⟨⟨1,9,171⟩,206⟩, ⟨⟨2,9,265⟩,524⟩, ⟨⟨2,8,100⟩,646⟩, ⟨⟨3,5,64⟩,710⟩]
+def row47 : List Part := [⟨⟨1,9,300⟩,348⟩, ⟨⟨2,9,136⟩,508⟩, ⟨⟨2,8,100⟩,626⟩, ⟨⟨3,5,64⟩,690⟩]
+def row48 : List Part := [⟨⟨1,9,257⟩,289⟩, ⟨⟨2,9,179⟩,491⟩, ⟨⟨2,8,100⟩,605⟩, ⟨⟨3,5,64⟩,669⟩]
+def row49 : List Part := [⟨⟨1,8,688⟩,688⟩, ⟨⟨2,5,64⟩,752⟩]
+def row50 : List Part := [⟨⟨1,8,85⟩,101⟩, ⟨⟨2,8,451⟩,626⟩, ⟨⟨3,5,64⟩,690⟩]
+def row51 : List Part := [⟨⟨1,9,214⟩,241⟩, ⟨⟨2,9,222⟩,491⟩, ⟨⟨2,8,100⟩,605⟩, ⟨⟨3,5,64⟩,669⟩]
+def row52 : List Part := [⟨⟨1,8,605⟩,605⟩, ⟨⟨2,5,64⟩,669⟩]
+def row53 : List Part := [⟨⟨1,8,626⟩,626⟩, ⟨⟨2,5,64⟩,690⟩]
+def row54 : List Part := [⟨⟨1,8,646⟩,646⟩, ⟨⟨2,5,64⟩,710⟩]
+def row55 : List Part := [⟨⟨1,8,667⟩,667⟩, ⟨⟨2,5,64⟩,731⟩]
+def row56 : List Part := [⟨⟨2,8,781⟩,894⟩, ⟨⟨3,5,64⟩,958⟩]
+def row57 : List Part := [⟨⟨1,9,197⟩,240⟩, ⟨⟨2,9,319⟩,625⟩, ⟨⟨2,8,100⟩,749⟩, ⟨⟨3,5,64⟩,813⟩]
+def row58 : List Part := [⟨⟨1,9,222⟩,233⟩, ⟨⟨2,9,374⟩,624⟩, ⟨⟨2,8,100⟩,729⟩, ⟨⟨3,5,64⟩,793⟩]
+def row59 : List Part := [⟨⟨1,8,111⟩,113⟩, ⟨⟨2,8,585⟩,708⟩, ⟨⟨3,5,64⟩,772⟩]
+def row60 : List Part := [⟨⟨1,8,749⟩,749⟩, ⟨⟨2,5,64⟩,813⟩]
+def row61 : List Part := [⟨⟨2,8,781⟩,914⟩, ⟨⟨3,5,64⟩,978⟩]
+def row62 : List Part := [⟨⟨1,8,770⟩,770⟩, ⟨⟨2,5,64⟩,834⟩]
+def row63 : List Part := [⟨⟨3,8,866⟩,873⟩, ⟨⟨4,5,64⟩,937⟩]
+def row64 : List Part := [⟨⟨3,8,781⟩,853⟩, ⟨⟨4,5,64⟩,917⟩]
+def row65 : List Part := [⟨⟨3,8,781⟩,832⟩, ⟨⟨4,5,64⟩,896⟩]
+def row66 : List Part := [⟨⟨3,8,781⟩,811⟩, ⟨⟨4,5,64⟩,875⟩]
+def row67 : List Part := [⟨⟨2,8,616⟩,729⟩, ⟨⟨3,5,64⟩,793⟩]
+def row68 : List Part := [⟨⟨2,8,616⟩,708⟩, ⟨⟨3,5,64⟩,772⟩]
+def row69 : List Part := [⟨⟨2,8,616⟩,688⟩, ⟨⟨3,5,64⟩,752⟩]
+def row70 : List Part := [⟨⟨2,8,616⟩,646⟩, ⟨⟨3,5,64⟩,710⟩]
+def row71 : List Part := [⟨⟨2,8,536⟩,667⟩, ⟨⟨3,5,64⟩,731⟩]
+def row72 : List Part := [⟨⟨4,9,856⟩,874⟩, ⟨⟨4,8,100⟩,976⟩, ⟨⟨5,5,64⟩,1040⟩]
+def row73 : List Part := [⟨⟨4,9,856⟩,856⟩, ⟨⟨4,8,100⟩,956⟩, ⟨⟨5,5,64⟩,1020⟩]
+def row74 : List Part := [⟨⟨3,8,781⟩,791⟩, ⟨⟨4,5,64⟩,855⟩]
+def row75 : List Part := [⟨⟨3,8,696⟩,770⟩, ⟨⟨4,5,64⟩,834⟩]
+def row76 : List Part := [⟨⟨1,8,790⟩,791⟩, ⟨⟨2,5,64⟩,855⟩]
+def row77 : List Part := [⟨⟨1,8,811⟩,811⟩, ⟨⟨2,5,64⟩,875⟩]
+def row78 : List Part := [⟨⟨3,8,956⟩,997⟩, ⟨⟨4,5,64⟩,1061⟩]
+def row79 : List Part := [⟨⟨2,9,484⟩,589⟩, ⟨⟨3,9,197⟩,831⟩, ⟨⟨3,8,100⟩,956⟩, ⟨⟨4,5,64⟩,1020⟩]
+def row80 : List Part := [⟨⟨2,9,484⟩,576⟩, ⟨⟨3,9,197⟩,813⟩, ⟨⟨3,8,100⟩,935⟩, ⟨⟨4,5,64⟩,999⟩]
+def row81 : List Part := [⟨⟨1,8,832⟩,832⟩, ⟨⟨2,5,64⟩,896⟩]
+def row82 : List Part := [⟨⟨4,9,856⟩,892⟩, ⟨⟨4,8,100⟩,997⟩, ⟨⟨5,5,64⟩,1061⟩]
+def row83 : List Part := [⟨⟨3,10,1298⟩,1345⟩, ⟨⟨4,10,924⟩,2303⟩, ⟨⟨5,10,144⟩,2453⟩, ⟨⟨5,8,520⟩,2992⟩, ⟨⟨6,5,64⟩,3056⟩]
+def row84 : List Part := [⟨⟨3,10,1298⟩,1337⟩, ⟨⟨4,10,924⟩,2288⟩, ⟨⟨5,10,144⟩,2436⟩, ⟨⟨5,8,520⟩,2972⟩, ⟨⟨6,5,64⟩,3036⟩]
+def row85 : List Part := [⟨⟨2,9,484⟩,601⟩, ⟨⟨3,9,197⟩,848⟩, ⟨⟨3,8,100⟩,976⟩, ⟨⟨4,5,64⟩,1040⟩]
+def row86 : List Part := [⟨⟨3,8,956⟩,1017⟩, ⟨⟨4,5,64⟩,1081⟩]
+def row87 : List Part := [⟨⟨2,9,536⟩,615⟩, ⟨⟨3,9,230⟩,880⟩, ⟨⟨3,8,100⟩,997⟩, ⟨⟨4,5,64⟩,1061⟩]
+def row88 : List Part := [⟨⟨1,8,853⟩,853⟩, ⟨⟨2,5,64⟩,917⟩]
+def row89 : List Part := [⟨⟨1,8,873⟩,873⟩, ⟨⟨2,5,64⟩,937⟩]
+def row90 : List Part := [⟨⟨4,9,856⟩,910⟩, ⟨⟨4,8,100⟩,1017⟩, ⟨⟨5,5,64⟩,1081⟩]
+def row91 : List Part := [⟨⟨3,10,1298⟩,1327⟩, ⟨⟨4,10,924⟩,2272⟩, ⟨⟨5,10,144⟩,2419⟩, ⟨⟨5,8,520⟩,2951⟩, ⟨⟨6,5,64⟩,3015⟩]
+def row92 : List Part := [⟨⟨3,10,1298⟩,1363⟩, ⟨⟨4,10,924⟩,2334⟩, ⟨⟨5,10,144⟩,2486⟩, ⟨⟨5,8,520⟩,3033⟩, ⟨⟨6,5,64⟩,3097⟩]
+def row93 : List Part := [⟨⟨3,10,1298⟩,1355⟩, ⟨⟨4,10,924⟩,2319⟩, ⟨⟨5,10,144⟩,2470⟩, ⟨⟨5,8,520⟩,3013⟩, ⟨⟨6,5,64⟩,3077⟩]
+def row94 : List Part := [⟨⟨3,10,1471⟩,1515⟩, ⟨⟨4,10,751⟩,2288⟩, ⟨⟨5,10,144⟩,2436⟩, ⟨⟨5,8,520⟩,2972⟩, ⟨⟨6,5,64⟩,3036⟩]
+def row95 : List Part := [⟨⟨2,9,592⟩,629⟩, ⟨⟨3,9,264⟩,910⟩, ⟨⟨3,8,100⟩,1017⟩, ⟨⟨4,5,64⟩,1081⟩]
+def row96 : List Part := [⟨⟨1,8,894⟩,894⟩, ⟨⟨2,5,64⟩,958⟩]
+def row97 : List Part := [⟨⟨1,8,935⟩,935⟩, ⟨⟨2,5,64⟩,999⟩]
+def row98 : List Part := [⟨⟨1,8,914⟩,914⟩, ⟨⟨2,5,64⟩,978⟩]
+def row99 : List Part := [⟨⟨3,10,1471⟩,1535⟩, ⟨⟨4,10,751⟩,2319⟩, ⟨⟨5,10,144⟩,2470⟩, ⟨⟨5,8,520⟩,3013⟩, ⟨⟨6,5,64⟩,3077⟩]
+def row100 : List Part := [⟨⟨3,10,1471⟩,1525⟩, ⟨⟨4,10,751⟩,2303⟩, ⟨⟨5,10,144⟩,2453⟩, ⟨⟨5,8,520⟩,2992⟩, ⟨⟨6,5,64⟩,3056⟩]
+def row101 : List Part := [⟨⟨3,8,956⟩,1038⟩, ⟨⟨4,5,64⟩,1102⟩]
+def row102 : List Part := [⟨⟨4,9,856⟩,928⟩, ⟨⟨4,8,100⟩,1038⟩, ⟨⟨5,5,64⟩,1102⟩]
+def row103 : List Part := [⟨⟨3,10,1471⟩,1545⟩, ⟨⟨4,10,751⟩,2334⟩, ⟨⟨5,10,144⟩,2486⟩, ⟨⟨5,8,520⟩,3033⟩, ⟨⟨6,5,64⟩,3097⟩]
+def row104 : List Part := [⟨⟨2,9,739⟩,742⟩, ⟨⟨3,9,217⟩,959⟩, ⟨⟨3,8,100⟩,1059⟩, ⟨⟨4,5,64⟩,1123⟩]
+def row105 : List Part := [⟨⟨3,9,956⟩,959⟩, ⟨⟨3,8,100⟩,1059⟩, ⟨⟨4,5,64⟩,1123⟩]
+def row106 : List Part := [⟨⟨4,9,956⟩,959⟩, ⟨⟨4,8,100⟩,1059⟩, ⟨⟨5,5,64⟩,1123⟩]
+def row107 : List Part := [⟨⟨3,10,1471⟩,1577⟩, ⟨⟨4,10,751⟩,2382⟩, ⟨⟨5,10,144⟩,2537⟩, ⟨⟨5,8,520⟩,3095⟩, ⟨⟨6,5,64⟩,3159⟩]
+def row108 : List Part := [⟨⟨3,10,1471⟩,1567⟩, ⟨⟨4,10,751⟩,2367⟩, ⟨⟨5,10,144⟩,2521⟩, ⟨⟨5,8,520⟩,3075⟩, ⟨⟨6,5,64⟩,3139⟩]
+def row109 : List Part := [⟨⟨3,10,1471⟩,1556⟩, ⟨⟨4,10,751⟩,2351⟩, ⟨⟨5,10,144⟩,2504⟩, ⟨⟨5,8,520⟩,3054⟩, ⟨⟨6,5,64⟩,3118⟩]
+def row110 : List Part := [⟨⟨2,9,536⟩,664⟩, ⟨⟨3,9,230⟩,951⟩, ⟨⟨3,8,100⟩,1079⟩, ⟨⟨4,5,64⟩,1143⟩]
+def row111 : List Part := [⟨⟨2,10,894⟩,946⟩, ⟨⟨3,10,1357⟩,2381⟩, ⟨⟨4,10,115⟩,2503⟩, ⟨⟨4,8,520⟩,3054⟩, ⟨⟨5,5,64⟩,3118⟩]
+def row112 : List Part := [⟨⟨2,9,592⟩,679⟩, ⟨⟨3,9,264⟩,983⟩, ⟨⟨3,8,100⟩,1100⟩, ⟨⟨4,5,64⟩,1164⟩]
+def row113 : List Part := [⟨⟨2,10,1067⟩,1143⟩, ⟨⟨3,10,1184⟩,2412⟩, ⟨⟨4,10,115⟩,2536⟩, ⟨⟨4,9,420⟩,2987⟩, ⟨⟨4,8,100⟩,3095⟩, ⟨⟨5,5,64⟩,3159⟩]
+def row114 : List Part := [⟨⟨2,10,1067⟩,1137⟩, ⟨⟨3,10,1184⟩,2398⟩, ⟨⟨4,10,115⟩,2521⟩, ⟨⟨4,8,520⟩,3075⟩, ⟨⟨5,5,64⟩,3139⟩]
+def row115 : List Part := [⟨⟨2,9,592⟩,691⟩, ⟨⟨3,9,264⟩,1001⟩, ⟨⟨3,8,100⟩,1120⟩, ⟨⟨4,5,64⟩,1184⟩]
+def row116 : List Part := [⟨⟨2,9,327⟩,347⟩, ⟨⟨3,9,412⟩,783⟩, ⟨⟨4,9,217⟩,1013⟩, ⟨⟨4,8,100⟩,1120⟩, ⟨⟨5,5,64⟩,1184⟩]
+def row117 : List Part := [⟨⟨2,10,894⟩,965⟩, ⟨⟨3,10,1357⟩,2429⟩, ⟨⟨4,10,115⟩,2554⟩, ⟨⟨4,8,520⟩,3116⟩, ⟨⟨5,5,64⟩,3180⟩]
+def row118 : List Part := [⟨⟨2,9,592⟩,703⟩, ⟨⟨3,9,264⟩,1019⟩, ⟨⟨3,8,100⟩,1141⟩, ⟨⟨4,5,64⟩,1205⟩]
+def row119 : List Part := [⟨⟨2,9,327⟩,353⟩, ⟨⟨3,9,412⟩,797⟩, ⟨⟨4,9,217⟩,1032⟩, ⟨⟨4,8,100⟩,1141⟩, ⟨⟨5,5,64⟩,1205⟩]
+def row120 : List Part := [⟨⟨2,10,894⟩,978⟩, ⟨⟨3,10,1357⟩,2461⟩, ⟨⟨4,10,115⟩,2588⟩, ⟨⟨4,8,520⟩,3157⟩, ⟨⟨5,5,64⟩,3221⟩]
+def row121 : List Part := [⟨⟨2,10,894⟩,971⟩, ⟨⟨3,10,1357⟩,2444⟩, ⟨⟨4,10,115⟩,2570⟩, ⟨⟨4,8,520⟩,3136⟩, ⟨⟨5,5,64⟩,3200⟩]
+def row122 : List Part := [⟨⟨2,9,592⟩,716⟩, ⟨⟨3,9,264⟩,1038⟩, ⟨⟨3,8,100⟩,1162⟩, ⟨⟨4,5,64⟩,1226⟩]
+def row123 : List Part := [⟨⟨2,9,327⟩,359⟩, ⟨⟨3,9,412⟩,812⟩, ⟨⟨4,9,217⟩,1051⟩, ⟨⟨4,8,100⟩,1162⟩, ⟨⟨5,5,64⟩,1226⟩]
+def row124 : List Part := [⟨⟨2,10,1067⟩,1151⟩, ⟨⟨3,10,1184⟩,2428⟩, ⟨⟨4,10,115⟩,2553⟩, ⟨⟨4,9,420⟩,3007⟩, ⟨⟨4,8,100⟩,3116⟩, ⟨⟨5,5,64⟩,3180⟩]
+def row125 : List Part := [⟨⟨2,10,894⟩,984⟩, ⟨⟨3,10,1357⟩,2477⟩, ⟨⟨4,10,115⟩,2605⟩, ⟨⟨4,8,520⟩,3178⟩, ⟨⟨5,5,64⟩,3242⟩]
+def row126 : List Part := [⟨⟨2,9,592⟩,728⟩, ⟨⟨3,9,264⟩,1055⟩, ⟨⟨3,8,100⟩,1182⟩, ⟨⟨4,5,64⟩,1246⟩]
+def row127 : List Part := [⟨⟨2,9,327⟩,366⟩, ⟨⟨3,9,412⟩,826⟩, ⟨⟨4,9,217⟩,1069⟩, ⟨⟨4,8,100⟩,1182⟩, ⟨⟨5,5,64⟩,1246⟩]
+def row128 : List Part := [⟨⟨3,10,2279⟩,2474⟩, ⟨⟨4,10,87⟩,2570⟩, ⟨⟨4,8,520⟩,3136⟩, ⟨⟨5,5,64⟩,3200⟩]
+def row129 : List Part := [⟨⟨2,10,987⟩,991⟩, ⟨⟨3,10,1498⟩,2495⟩, ⟨⟨4,10,181⟩,2676⟩, ⟨⟨4,8,520⟩,3198⟩, ⟨⟨5,5,64⟩,3262⟩]
+def row130 : List Part := [⟨⟨2,10,1067⟩,1173⟩, ⟨⟨3,10,1184⟩,2475⟩, ⟨⟨4,10,115⟩,2603⟩, ⟨⟨4,9,420⟩,3066⟩, ⟨⟨4,8,100⟩,3178⟩, ⟨⟨5,5,64⟩,3242⟩]
+def row131 : List Part := [⟨⟨2,10,987⟩,1004⟩, ⟨⟨3,10,1498⟩,2527⟩, ⟨⟨4,10,181⟩,2711⟩, ⟨⟨4,8,520⟩,3240⟩, ⟨⟨5,5,64⟩,3304⟩]
+def row132 : List Part := [⟨⟨2,10,987⟩,997⟩, ⟨⟨3,10,1498⟩,2511⟩, ⟨⟨4,10,181⟩,2694⟩, ⟨⟨4,8,520⟩,3219⟩, ⟨⟨5,5,64⟩,3283⟩]
+def row133 : List Part := [⟨⟨2,10,1067⟩,1181⟩, ⟨⟨3,10,1184⟩,2491⟩, ⟨⟨4,10,115⟩,2620⟩, ⟨⟨4,9,420⟩,3086⟩, ⟨⟨4,8,100⟩,3198⟩, ⟨⟨5,5,64⟩,3262⟩]
+
+def parts (i : Nat) : List Part :=
+  (if i < 67 then (if i < 34 then (if i < 17 then (if i < 9 then (if i < 5 then (if i < 3 then (if i < 2 then row1 else row2) else (if i < 4 then row3 else row4)) else (if i < 7 then (if i < 6 then row5 else row6) else (if i < 8 then row7 else row8))) else (if i < 13 then (if i < 11 then (if i < 10 then row9 else row10) else (if i < 12 then row11 else row12)) else (if i < 15 then (if i < 14 then row13 else row14) else (if i < 16 then row15 else row16)))) else (if i < 25 then (if i < 21 then (if i < 19 then (if i < 18 then row17 else row18) else (if i < 20 then row19 else row20)) else (if i < 23 then (if i < 22 then row21 else row22) else (if i < 24 then row23 else row24))) else (if i < 29 then (if i < 27 then (if i < 26 then row25 else row26) else (if i < 28 then row27 else row28)) else (if i < 31 then (if i < 30 then row29 else row30) else (if i < 32 then row31 else (if i < 33 then row32 else row33)))))) else (if i < 50 then (if i < 42 then (if i < 38 then (if i < 36 then (if i < 35 then row34 else row35) else (if i < 37 then row36 else row37)) else (if i < 40 then (if i < 39 then row38 else row39) else (if i < 41 then row40 else row41))) else (if i < 46 then (if i < 44 then (if i < 43 then row42 else row43) else (if i < 45 then row44 else row45)) else (if i < 48 then (if i < 47 then row46 else row47) else (if i < 49 then row48 else row49)))) else (if i < 58 then (if i < 54 then (if i < 52 then (if i < 51 then row50 else row51) else (if i < 53 then row52 else row53)) else (if i < 56 then (if i < 55 then row54 else row55) else (if i < 57 then row56 else row57))) else (if i < 62 then (if i < 60 then (if i < 59 then row58 else row59) else (if i < 61 then row60 else row61)) else (if i < 64 then (if i < 63 then row62 else row63) else (if i < 65 then row64 else (if i < 66 then row65 else row66))))))) else (if i < 100 then (if i < 83 then (if i < 75 then (if i < 71 then (if i < 69 then (if i < 68 then row67 else row68) else (if i < 70 then row69 else row70)) else (if i < 73 then (if i < 72 then row71 else row72) else (if i < 74 then row73 else row74))) else (if i < 79 then (if i < 77 then (if i < 76 then row75 else row76) else (if i < 78 then row77 else row78)) else (if i < 81 then (if i < 80 then row79 else row80) else (if i < 82 then row81 else row82)))) else (if i < 91 then (if i < 87 then (if i < 85 then (if i < 84 then row83 else row84) else (if i < 86 then row85 else row86)) else (if i < 89 then (if i < 88 then row87 else row88) else (if i < 90 then row89 else row90))) else (if i < 95 then (if i < 93 then (if i < 92 then row91 else row92) else (if i < 94 then row93 else row94)) else (if i < 97 then (if i < 96 then row95 else row96) else (if i < 98 then row97 else (if i < 99 then row98 else row99)))))) else (if i < 117 then (if i < 108 then (if i < 104 then (if i < 102 then (if i < 101 then row100 else row101) else (if i < 103 then row102 else row103)) else (if i < 106 then (if i < 105 then row104 else row105) else (if i < 107 then row106 else row107))) else (if i < 112 then (if i < 110 then (if i < 109 then row108 else row109) else (if i < 111 then row110 else row111)) else (if i < 114 then (if i < 113 then row112 else row113) else (if i < 115 then row114 else (if i < 116 then row115 else row116))))) else (if i < 125 then (if i < 121 then (if i < 119 then (if i < 118 then row117 else row118) else (if i < 120 then row119 else row120)) else (if i < 123 then (if i < 122 then row121 else row122) else (if i < 124 then row123 else row124))) else (if i < 129 then (if i < 127 then (if i < 126 then row125 else row126) else (if i < 128 then row127 else row128)) else (if i < 131 then (if i < 130 then row129 else row130) else (if i < 132 then row131 else (if i < 133 then row132 else row133))))))))
+
+def entryBlock0 : Nat := 0x2cef361fd42e40b10237098fd0814d02d40ac023f0b1029c13902a4066847d0a0ff6a12f4263f420534094fca20980243f23826a08cfc7a09cc223f19827d084fc5212441f3eaf8585074f9ac09601c3e660433068f8920fa4183de7050c060f79c1430163d4c83ab04cf33a0938123cc98247038f09c175c0e3c2705d7034f03616040d3c0d8581040f2dc25cc103cb7097303cf13a18f80e3c2705d703cf13a18f80e3c2705d7038f09c175c0e3c2705d7038f09c175c0e3c2705d7034f03616040d3c0d8581034f03616040d3c0d8581034f03616040b3bcd87f502cef361fd40b3bcd87f5028edf01e840a3b7c07a1020eb3e21a0083acf8868020eb3e21a0083acf8868020eb3e21a0083acf886801ccff21f580733fc87d601ccff21f5805268007c30149a001f0c05268007c30149a001f0c05268007c30149a001f0c05268007c30149a001f0c0000000000
+def entryBlock1 : Nat := 0x14e081623383f508e86b612983ac17184e731d059d14e081623383f508e86b612983ac17184a60eb05c614e081623383f508e86b612983ac171853820588ce0fd423a1ad8507746059d139cc7416743f508e86b612983ac17183b4eca870a0149a001f0c05268007c30149a001f0c46560b09c61154c8e1d3444519886080149a001f0c32493f8a28028edf01e8405268007c30149a001f0c42509d820a1054262081040509382100fd423a1ad805268007c301ccff21f580733fc87d601ccff21f5832493f8a280f53b5208583c4ecf821c0ed3b2a1c280a3b7c07a10e133c81d900733fc87d601ccff21f5832493f8a280e533dc088c384cf207640e133c81d900a3b7c07a10d526c808a43449ad02310cd26a022582f40fe083e0c924fe28a032493f8a2803cf13a18f80e3c2705d7038f09c175c0e3c2705d7038f09c175c2f40fe083e0bd03f820f82f40fe083e
+def entryBlock2 : Nat := 0x139cc741674588ea305821623a8c16084e731d059d1623a8c16085586ad0620
+
+def entryAt (i : Nat) : Nat :=
+  (if i < 1 then entryBlock0 else (if i < 2 then entryBlock1 else entryBlock2))
+
+def entry (i : Nat) := (entryAt (i/64) >>> (42*(i%64))) % 4398046511104
+
+
+def target (i : Nat) := entry i % 32768
+def root (i : Nat) := (entry i >>> 15) % 131072
+def suffix (i : Nat) := (entry i >>> 32) % 1024
+
+#print axioms parts
+#print axioms target
+end CollatzLocal.Narrow.DensityRoute.Port.Bellman.Strategy
+end
