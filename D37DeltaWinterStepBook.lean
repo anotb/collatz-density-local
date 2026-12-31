@@ -1,0 +1,93 @@
+module
+public import D37DeltaWinterStep10P000
+public import D37DeltaWinterStep10P001
+public import D37DeltaWinterStep10P002
+public import D37DeltaWinterStep10P003
+public import D37DeltaWinterStep10P004
+public import D37DeltaWinterStep10P005
+public import D37DeltaWinterStep10P006
+public import D37DeltaWinterStep10P007
+public import D37DeltaWinterStep10P008
+public import D37DeltaWinterStep10P009
+public import D37DeltaWinterStep10P010
+public import D37DeltaWinterStep10P011
+public import D37DeltaWinterStep10P012
+public import D37DeltaWinterStep10P013
+public import D37DeltaWinterStep10P014
+public import D37DeltaWinterStep10P015
+public import D37DeltaWinterStep10P016
+public import D37DeltaWinterStep10P017
+public import D37DeltaWinterStep10P018
+public import D37DeltaWinterStep10P019
+public import D37DeltaWinterStep10P020
+public import D37DeltaWinterStep10P021
+public import D37DeltaWinterStep10P022
+public import D37DeltaWinterStep10P023
+public import D37DeltaWinterStep10P024
+public import D37DeltaWinterStep10P025
+public import D37DeltaWinterStep10P026
+public import D37DeltaWinterStep10P027
+public import D37DeltaWinterStep10P028
+public import D37DeltaWinterStep10P029
+public import D37DeltaWinterStep10P030
+public import D37DeltaWinterStep10P031
+public import D37DeltaWinterStep10P032
+public import D37DeltaWinterStep10P033
+public import D37DeltaWinterStep10P034
+public import D37DeltaWinterStep10P035
+public import D37DeltaWinterStep10P036
+public import D37DeltaWinterStep10P037
+public import D37DeltaWinterStep10P038
+public import D37DeltaWinterStep10P039
+public import D37DeltaWinterStep10P040
+public import D37DeltaWinterStep10P041
+public import D37DeltaWinterStep10P042
+public import D37DeltaWinterStep10P043
+public import D37DeltaWinterStep10P044
+public import D37DeltaWinterStep10P045
+public import D37DeltaWinterStep10P046
+public import D37DeltaWinterStep10P047
+public import D37DeltaWinterStep10P048
+public import D37DeltaWinterStep10P049
+public import D37DeltaWinterStep10P050
+public import D37DeltaWinterStep10P051
+public import D37DeltaWinterStep10P052
+public import D37DeltaWinterStep10P053
+public import D37DeltaWinterStep10P054
+public import D37DeltaWinterStep10P055
+public import D37DeltaWinterStep10P056
+public import D37DeltaWinterStep10P057
+public import D37DeltaWinterStep10P058
+public import D37DeltaWinterStep10P059
+public import D37DeltaWinterStep10P060
+public import D37DeltaWinterStep10P061
+public import D37DeltaWinterStep10P062
+public import D37DeltaWinterStep10P063
+public import D37DeltaWinterStep10P064
+public import D37DeltaWinterStep10P065
+public import D37DeltaWinterStep10P066
+public import D37DeltaWinterStep10P067
+public import D37DeltaWinterStep10P068
+public import D37DeltaWinterStep10P069
+public import D37DeltaWinterStep10P070
+public import D37DeltaWinterStep10P071
+public import D37DeltaWinterStep10P072
+public import D37DeltaWinterStep10P073
+public import D37DeltaWinterStep10P074
+public import D37DeltaWinterStep10P075
+public import D37DeltaWinterStep10P076
+public import D37DeltaWinterStep10P077
+public import D37DeltaWinterStep10P078
+public import D37DeltaWinterStep10P079
+public import D37DeltaWinterStep10P080
+
+@[expose] public section
+namespace CollatzLocal.Fold.Header.Receiver.WinterStep
+set_option maxRecDepth 4096
+
+theorem write10 : Covered 184 7 10 13 0 1594323 :=
+  (Covered.join (Covered.join (Covered.join (Covered.join (Covered.join (Covered.join doneD37DeltaWinterStep10P000 doneD37DeltaWinterStep10P001) (Covered.join doneD37DeltaWinterStep10P002 (Covered.join doneD37DeltaWinterStep10P003 doneD37DeltaWinterStep10P004))) (Covered.join (Covered.join doneD37DeltaWinterStep10P005 doneD37DeltaWinterStep10P006) (Covered.join doneD37DeltaWinterStep10P007 (Covered.join doneD37DeltaWinterStep10P008 doneD37DeltaWinterStep10P009)))) (Covered.join (Covered.join (Covered.join doneD37DeltaWinterStep10P010 doneD37DeltaWinterStep10P011) (Covered.join doneD37DeltaWinterStep10P012 (Covered.join doneD37DeltaWinterStep10P013 doneD37DeltaWinterStep10P014))) (Covered.join (Covered.join doneD37DeltaWinterStep10P015 doneD37DeltaWinterStep10P016) (Covered.join doneD37DeltaWinterStep10P017 (Covered.join doneD37DeltaWinterStep10P018 doneD37DeltaWinterStep10P019))))) (Covered.join (Covered.join (Covered.join (Covered.join doneD37DeltaWinterStep10P020 doneD37DeltaWinterStep10P021) (Covered.join doneD37DeltaWinterStep10P022 (Covered.join doneD37DeltaWinterStep10P023 doneD37DeltaWinterStep10P024))) (Covered.join (Covered.join doneD37DeltaWinterStep10P025 doneD37DeltaWinterStep10P026) (Covered.join doneD37DeltaWinterStep10P027 (Covered.join doneD37DeltaWinterStep10P028 doneD37DeltaWinterStep10P029)))) (Covered.join (Covered.join (Covered.join doneD37DeltaWinterStep10P030 doneD37DeltaWinterStep10P031) (Covered.join doneD37DeltaWinterStep10P032 (Covered.join doneD37DeltaWinterStep10P033 doneD37DeltaWinterStep10P034))) (Covered.join (Covered.join doneD37DeltaWinterStep10P035 doneD37DeltaWinterStep10P036) (Covered.join doneD37DeltaWinterStep10P037 (Covered.join doneD37DeltaWinterStep10P038 doneD37DeltaWinterStep10P039)))))) (Covered.join (Covered.join (Covered.join (Covered.join (Covered.join doneD37DeltaWinterStep10P040 doneD37DeltaWinterStep10P041) (Covered.join doneD37DeltaWinterStep10P042 (Covered.join doneD37DeltaWinterStep10P043 doneD37DeltaWinterStep10P044))) (Covered.join (Covered.join doneD37DeltaWinterStep10P045 doneD37DeltaWinterStep10P046) (Covered.join doneD37DeltaWinterStep10P047 (Covered.join doneD37DeltaWinterStep10P048 doneD37DeltaWinterStep10P049)))) (Covered.join (Covered.join (Covered.join doneD37DeltaWinterStep10P050 doneD37DeltaWinterStep10P051) (Covered.join doneD37DeltaWinterStep10P052 (Covered.join doneD37DeltaWinterStep10P053 doneD37DeltaWinterStep10P054))) (Covered.join (Covered.join doneD37DeltaWinterStep10P055 doneD37DeltaWinterStep10P056) (Covered.join doneD37DeltaWinterStep10P057 (Covered.join doneD37DeltaWinterStep10P058 doneD37DeltaWinterStep10P059))))) (Covered.join (Covered.join (Covered.join (Covered.join doneD37DeltaWinterStep10P060 doneD37DeltaWinterStep10P061) (Covered.join doneD37DeltaWinterStep10P062 (Covered.join doneD37DeltaWinterStep10P063 doneD37DeltaWinterStep10P064))) (Covered.join (Covered.join doneD37DeltaWinterStep10P065 doneD37DeltaWinterStep10P066) (Covered.join doneD37DeltaWinterStep10P067 (Covered.join doneD37DeltaWinterStep10P068 doneD37DeltaWinterStep10P069)))) (Covered.join (Covered.join (Covered.join doneD37DeltaWinterStep10P070 doneD37DeltaWinterStep10P071) (Covered.join doneD37DeltaWinterStep10P072 (Covered.join doneD37DeltaWinterStep10P073 doneD37DeltaWinterStep10P074))) (Covered.join (Covered.join doneD37DeltaWinterStep10P075 (Covered.join doneD37DeltaWinterStep10P076 doneD37DeltaWinterStep10P077)) (Covered.join doneD37DeltaWinterStep10P078 (Covered.join doneD37DeltaWinterStep10P079 doneD37DeltaWinterStep10P080)))))))
+#print axioms write10
+
+end CollatzLocal.Fold.Header.Receiver.WinterStep
+end

@@ -29,8 +29,8 @@ noncomputable def D (N : ℕ) : ℕ :=
 The unrounded inequality holds from N = 4 onward. Natural division
 gives the stated floors at every N. -/
 theorem fast_count (N : ℕ) :
-    (4 ≤ N → N ≤ 2^54604 * D N) ∧
-    N / 2^54604 ≤ D N ∧ N / 2^65536 ≤ D N :=
+    (4 ≤ N → N ≤ 2^38053 * D N) ∧
+    N / 2^38053 ≤ D N ∧ N / 2^65536 ≤ D N :=
   sorry
 
 /-- The cutoff 4 is sharp for the unrounded bound, since the

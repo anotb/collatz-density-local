@@ -10,49 +10,43 @@ departures from odd integers. The final $1$ does not count as a departure.
 **Theorem.** For every integer $N\ge 4$,
 
 $$
-D(N)\ \ge\ \frac{N}{2^{54604}}.
+D(N)\ \ge\ \frac{N}{2^{38053}}.
 $$
 
 For every natural number $N$, including zero, the integer count
-is at least $\lfloor N/2^{54604}\rfloor$, hence at least
+is at least $\lfloor N/2^{38053}\rfloor$, hence at least
 $\lfloor N/2^{65536}\rfloor$. The cutoff for the unrounded statement
 is sharp because $D(3)=0$.
 
-The denominator has **16,438 digits**. The [previous bound](https://github.com/anotb/collatz-density-local/tree/11411b546e6fe269463730e0ff381ae435297b89)
-had 124,870 digits in the same interval with both time limits unchanged.
-The coefficient of $N$ increases by a factor of $2^{360202}$.
-In the notation of the [earlier papers](https://github.com/anotb/collatz-density#results),
-this takes $K$ from 5 to 4. The Collatz conjecture remains open.
+[Lean theorem](IntervalSolution.lean) · [Statement](IntervalChallenge.lean) · [Build instructions](#building-the-project)
 
-## Proof
+The exponent falls from [54,604](https://github.com/anotb/collatz-density-local/tree/78408337962d97892a766d654872536fb8c7c976) to **38,053** with the same
+interval and time limits. The denominator has 11,456 decimal digits.
+Both bounds have $K=4$. The [paper](paper/interval.pdf) describes the
+earlier result.
 
-[Paper](paper/interval.pdf) · [TeX](paper/interval.tex) ·
-[Statement](IntervalChallenge.lean) · [Proof](IntervalSolution.lean)
+## Where the improvement comes from
 
-The odd values on the path from 19 are 19, 29, 11, 17, 13, 5, 1.
-The path first drops below 16 at 11, then crosses back. Its last odd
-value above 16 is 17.
+For large $N$, group trajectories by their last odd value at least
+$2^{14{,}233}$. Working backwards from there, a shorter sequence of
+inverse steps reaches a residue class where the visit estimate applies.
+That change accounts for 16,274 of the 16,551 bits saved.
 
-For large $N$ we use the same idea at height $2^{14233}$. We work
-backwards from integers that can serve as this last high value and
-assign each a weight that decreases with its size. Some residue classes may
-fail the inverse construction. To control the loss, the proof bounds
-both the number of failing classes and the weight a single class
-can carry. This prevents the entire supply from lying in those classes.
+| Contribution to the exponent | Earlier proof | This proof |
+|---|---:|---:|
+| [Last high values](D37DeltaIceMeltTransfer.lean) | 771 | 771 |
+| [Paired inverse paths](D37DeltaIceMeltFive.lean) | 19,797 | 19,534 |
+| [Reaching a suitable residue class](D37DeltaIceHarvestDensity.lean) | 33,902 | 17,628 |
+| [Visits within the deadlines](D37DeltaIceAir.lean) | 120 | 120 |
+| [Repeated counts](D37DeltaPathUnit.lean) | 14 | 0 |
+| **Total** | **54,604** | **38,053** |
 
-At each remaining value a family of inverse words leads to
-trajectories that meet the deadlines. The same last high value
-limits the number of times a single start can have been counted.
-
-| Lean file | Role |
-|---|---|
-| [D37Statement](D37Statement.lean) | First hitting time and number of odd departures |
-| [D37Both](D37Both.lean) | Equivalence with accelerated iteration on odd integers |
-| [D37Meaning](D37Meaning.lean) | Count and sharp lower cutoff |
-| [D37CuspCompare](D37CuspCompare.lean) | All five comparisons for the exception set |
-| [D37RidgeComplete](D37RidgeComplete.lean) | Combining the counts and the time bounds |
-| [D37RidgeBridge](D37RidgeBridge.lean) | The unrounded theorem and both floor bounds |
-| [IntervalSolution](IntervalSolution.lean) | `CollatzInterval.fast_count` and `CollatzInterval.sharp_cutoff` |
+The [five-bit comparison](D37DeltaIcePentaCompare.lean) treats all 32
+binary endings together. The [final count](D37DeltaIceMeltJoin.lean)
+uses the [finite-range estimate](D37DeltaIceOne.lean) for smaller cutoffs
+and the inverse paths for larger ones. [IntervalSolution.lean](IntervalSolution.lean)
+exposes both bounds as `CollatzInterval.fast_count` and the sharp cutoff
+as `CollatzInterval.sharp_cutoff`.
 
 ## Building the project
 
@@ -71,11 +65,11 @@ lake build IntervalSolution
 ```
 
 The Mathlib revision is [065356127](https://github.com/leanprover-community/mathlib4/tree/065356127b1dc0016f66b7283ce0ce2c4055aa55).
-The first build generates 168 power files and 216 survival files
-under the relevant `.lake/build/tables` directories. Budget 14 GB
-for these files alone. The five source checkouts total about 11.3 GB,
-excluding Git history. Allow additional space for compiled Lean objects,
-Mathlib and temporary files. The largest generator uses about 4 GB of working memory on its own.
+The five source checkouts take about 12 GB before Git history. The first
+build generates another 34.3 GB of tables, including 120 files for the
+[18-trit estimate](witness/produce.py). Allow additional space for
+Mathlib, compiled Lean objects and temporary files. The 18-trit generator
+alone needs about 10 GB of RAM.
 
 The generators compute candidate tables. The build checks their digests,
 and Lean verifies the inequalities on their entries.

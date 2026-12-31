@@ -2,9 +2,9 @@
 version: v0.4
 project:
   name: Counting fast Collatz trajectories in an open interval
-  description: For each integer N ≥ 4, at least N / 2^54604 odd integers x in (N/3, N) reach 1 within
+  description: For each integer N ≥ 4, at least N / 2^38053 odd integers x in (N/3, N) reach 1 within
     both ⌊10.42818 ln x⌋ ordinary Collatz steps and ⌊3.47606 ln x⌋ odd departures. Both counts stop
-    at the first visit to 1. The bound ⌊N / 2^54604⌋ holds for every natural N.
+    at the first visit to 1. The bound ⌊N / 2^38053⌋ holds for every natural N.
   authors:
   - Rahil Banthia
   license: Apache-2.0
@@ -18,6 +18,14 @@ classification:
   - 11B30
   - 11K31
 sources:
+- title: Counting fast Collatz trajectories in an open interval
+  authors:
+  - Rahil Banthia
+  id: https://github.com/anotb/collatz-density-local/tree/78408337962d97892a766d654872536fb8c7c976
+  type: other
+  license: Apache-2.0
+  relationship: adapts
+  note: The first K = 4 proof gives exponent 54,604 with the same interval and time limits.
 - title: An explicit lower bound for Collatz convergence
   authors:
   - Rahil Banthia
@@ -80,6 +88,9 @@ sources:
   note: The Foundation package contains 1,039 unmodified upstream Lean files from the AxiomProver
     formalization.
 related_formalizations:
+- id: https://github.com/anotb/collatz-density-local/tree/78408337962d97892a766d654872536fb8c7c976
+  relationship: builds-on
+  note: The earlier Lean proof and its four pinned libraries.
 - id: https://github.com/anotb/collatz-density-local/tree/11411b546e6fe269463730e0ff381ae435297b89
   relationship: builds-on
   note: Earlier localized counting argument.
@@ -101,33 +112,31 @@ automation:
     models:
     - gpt-6.3-astra
     framework: Codex
-    tool_setup: Developed the mathematics, implemented the Lean formalization, checked the proofs
-      and helped write the paper.
+    tool_setup: Developed the mathematics and wrote and checked the Lean proofs.
   - method: agent
     models:
     - gemini-4-neon
     framework: Antigravity
-    tool_setup: Reviewed the manuscript for mathematical accuracy, accessibility and notation.
+    tool_setup: Reviewed the paper for the earlier 54,604 bound.
   notes: Rahil Banthia directed the research and maintains the project.
 fidelity:
-  divergences: The coefficient increases from 2^(-414806) to 2^(-54604). The explicit first visit
-    is equivalent to the two reachability tests used in the earlier formulation.
+  divergences: The exponent in the denominator decreases from 54,604 to 38,053. The interval, first
+    visit and two time limits are unchanged.
 review:
   status: agent-reviewed
   reviewers:
   - OpenAI GPT-6.3 Astra
-  - Google Gemini 4 Neon
-  notes: Codex audited the proof dependencies, clock inequalities and constants. Gemini reviewed
-    the manuscript, including the three-lift indexing and the crossing argument.
+  notes: The Lean kernel replayed the proof using local compiled imports. The two public theorem
+    types and the definitions of the step and count match the separate statement file.
 alignment:
   namespace: CollatzInterval
   statements:
-  - source: Theorem 1 and its K = 4 consequence in Section 1
+  - source: README, theorem and its rounded form
     lean: CollatzInterval.fast_count
     module: IntervalSolution
     status: proved
     note: Unrounded from N = 4 and rounded for every N.
-  - source: Sharp lower cutoff after Theorem 1
+  - source: README, cutoff at 4
     lean: CollatzInterval.sharp_cutoff
     module: IntervalSolution
     status: proved
