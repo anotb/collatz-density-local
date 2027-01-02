@@ -1,0 +1,23 @@
+module
+public meta import FanTwinPackRead
+
+namespace CollatzLocal.TritCube.Path.Fan.Twin.Pack
+set_option maxHeartbeats 320000000
+set_option maxRecDepth 20000
+set_option exponentiation.threshold 1600000
+
+set_option profiler true in
+public noncomputable def v00t43 : Nat → Nat := twinRow% "p0s0t43.bin"
+
+set_option profiler true in
+public noncomputable def v01t43 : Nat → Nat := twinRow% "p0s1t43.bin"
+
+set_option profiler true in
+public noncomputable def v00t44 : Nat → Nat := twinRow% "p0s0t44.bin"
+
+set_option profiler true in
+public noncomputable def v01t44 : Nat → Nat := twinRow% "p0s1t44.bin"
+
+private theorem first : v01t44 0 = v01t44 0 := rfl
+#print axioms first
+end CollatzLocal.TritCube.Path.Fan.Twin.Pack

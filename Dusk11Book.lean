@@ -1,0 +1,94 @@
+module
+public import Dusk11P000
+public import Dusk11P001
+public import Dusk11P002
+public import Dusk11P003
+public import Dusk11P004
+public import Dusk11P005
+public import Dusk11P006
+public import Dusk11P007
+public import Dusk11P008
+public import Dusk11P009
+public import Dusk11P010
+public import Dusk11P011
+public import Dusk11P012
+public import Dusk11P013
+public import Dusk11P014
+public import Dusk11P015
+public import Dusk11P016
+public import Dusk11P017
+public import Dusk11P018
+public import Dusk11P019
+public import Dusk11P020
+public import Dusk11P021
+public import Dusk11P022
+public import Dusk11P023
+public import Dusk11P024
+public import Dusk11P025
+public import Dusk11P026
+public import Dusk11P027
+public import Dusk11P028
+public import Dusk11P029
+public import Dusk11P030
+public import Dusk11P031
+public import Dusk11P032
+public import Dusk11P033
+public import Dusk11P034
+public import Dusk11P035
+public import Dusk11P036
+public import Dusk11P037
+public import Dusk11P038
+public import Dusk11P039
+public import Dusk11P040
+public import Dusk11P041
+public import Dusk11P042
+public import Dusk11P043
+public import Dusk11P044
+public import Dusk11P045
+public import Dusk11P046
+public import Dusk11P047
+public import Dusk11P048
+public import Dusk11P049
+public import Dusk11P050
+public import Dusk11P051
+public import Dusk11P052
+public import Dusk11P053
+public import Dusk11P054
+public import Dusk11P055
+public import Dusk11P056
+public import Dusk11P057
+public import Dusk11P058
+public import Dusk11P059
+public import Dusk11P060
+public import Dusk11P061
+public import Dusk11P062
+public import Dusk11P063
+public import Dusk11P064
+public import Dusk11P065
+public import Dusk11P066
+public import Dusk11P067
+public import Dusk11P068
+public import Dusk11P069
+public import Dusk11P070
+public import Dusk11P071
+public import Dusk11P072
+public import Dusk11P073
+public import Dusk11P074
+public import Dusk11P075
+public import Dusk11P076
+public import Dusk11P077
+public import Dusk11P078
+public import Dusk11P079
+public import Dusk11P080
+
+@[expose] public section
+namespace CollatzLocal.Fold.Header.Dusk.Pages
+set_option maxRecDepth 12000
+set_option maxHeartbeats 16000000
+set_option exponentiation.threshold 100000
+
+theorem record11 : Covered 241 7 11 13 (2^240) 0 1594323 0x20000000000000000000000000001000000000000000000000000000400000000000000000000000000110000000000000000000000000032000000000000000000000000005600000000000000000000000000bd000000000000000000000000013700000000000000000000000002250000000000000000000000000383000000000000000000000000054000000000000000000000000008300000000000000000000000000c15000000000000000000000000115b00000000000000000000000018bc00000000000000000000000020e40000000000000000000000002cc40000000000000000000000003b9e0000000000000000000000004ecf000000000000000000000000652600000000000000000000000080f7000000000000000000000000a101000000000000000000000000c4c3000000000000000000000000ed2800000000000000000000000118060000000000000000000000014573000000000000000000000001730d0000000000000000000000019932000000000000000000000001bb82000000000000000000000001ce17000000000000000000000001d6e8000000000000000000000001cc4b000000000000000000000001acfb0000000000000000000000017dc0000000000000000000000001438c000000000000000000000000ff1e000000000000000000000000be50000000000000000000000000854500000000000000000000000053d2000000000000000000000000301000000000000000000000000018c80000000000000000000000000bb800000000000000000000000004bd0000000000000000000000000197000000000000000000000000007a00000000000000000000000000270000000000000000000000000006000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 :=
+  (Covered.join (Covered.join (Covered.join (Covered.join (Covered.join (Covered.join okDusk11P000 okDusk11P001) (Covered.join okDusk11P002 (Covered.join okDusk11P003 okDusk11P004))) (Covered.join (Covered.join okDusk11P005 okDusk11P006) (Covered.join okDusk11P007 (Covered.join okDusk11P008 okDusk11P009)))) (Covered.join (Covered.join (Covered.join okDusk11P010 okDusk11P011) (Covered.join okDusk11P012 (Covered.join okDusk11P013 okDusk11P014))) (Covered.join (Covered.join okDusk11P015 okDusk11P016) (Covered.join okDusk11P017 (Covered.join okDusk11P018 okDusk11P019))))) (Covered.join (Covered.join (Covered.join (Covered.join okDusk11P020 okDusk11P021) (Covered.join okDusk11P022 (Covered.join okDusk11P023 okDusk11P024))) (Covered.join (Covered.join okDusk11P025 okDusk11P026) (Covered.join okDusk11P027 (Covered.join okDusk11P028 okDusk11P029)))) (Covered.join (Covered.join (Covered.join okDusk11P030 okDusk11P031) (Covered.join okDusk11P032 (Covered.join okDusk11P033 okDusk11P034))) (Covered.join (Covered.join okDusk11P035 okDusk11P036) (Covered.join okDusk11P037 (Covered.join okDusk11P038 okDusk11P039)))))) (Covered.join (Covered.join (Covered.join (Covered.join (Covered.join okDusk11P040 okDusk11P041) (Covered.join okDusk11P042 (Covered.join okDusk11P043 okDusk11P044))) (Covered.join (Covered.join okDusk11P045 okDusk11P046) (Covered.join okDusk11P047 (Covered.join okDusk11P048 okDusk11P049)))) (Covered.join (Covered.join (Covered.join okDusk11P050 okDusk11P051) (Covered.join okDusk11P052 (Covered.join okDusk11P053 okDusk11P054))) (Covered.join (Covered.join okDusk11P055 okDusk11P056) (Covered.join okDusk11P057 (Covered.join okDusk11P058 okDusk11P059))))) (Covered.join (Covered.join (Covered.join (Covered.join okDusk11P060 okDusk11P061) (Covered.join okDusk11P062 (Covered.join okDusk11P063 okDusk11P064))) (Covered.join (Covered.join okDusk11P065 okDusk11P066) (Covered.join okDusk11P067 (Covered.join okDusk11P068 okDusk11P069)))) (Covered.join (Covered.join (Covered.join okDusk11P070 okDusk11P071) (Covered.join okDusk11P072 (Covered.join okDusk11P073 okDusk11P074))) (Covered.join (Covered.join okDusk11P075 (Covered.join okDusk11P076 okDusk11P077)) (Covered.join okDusk11P078 (Covered.join okDusk11P079 okDusk11P080)))))))
+#print axioms record11
+end CollatzLocal.Fold.Header.Dusk.Pages
+end

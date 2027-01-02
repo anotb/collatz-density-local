@@ -1,0 +1,18 @@
+module
+public import SpanHarvestShapes
+
+@[expose] public section
+namespace CollatzLocal.Narrow.DensityRoute.Port.SpanHarvest
+open Orchard
+set_option maxHeartbeats 64000000
+set_option maxRecDepth 16384
+set_option exponentiation.threshold 500000
+
+theorem pack33At33 : Lite.pack wires 33 1 = true := by decide +kernel
+
+theorem pack33 : Lite.pack wires 33 1 = true :=
+  pack33At33
+
+#print axioms pack33
+end CollatzLocal.Narrow.DensityRoute.Port.SpanHarvest
+end

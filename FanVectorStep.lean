@@ -1,0 +1,172 @@
+module
+public import FanVectorGather
+
+/-! One packed 11-trit update. -/
+@[expose] public section
+namespace CollatzLocal.TritCube.Path.Fan.Vector
+open Batch
+set_option maxHeartbeats 200000000
+set_option maxRecDepth 12000
+set_option exponentiation.threshold 150000
+
+def memo (get : ℕ → ℕ) : ℕ → ℕ
+  | 0 => get 0
+  | r+1 => get (r+1)
+
+def grab (get : ℕ → ℕ) (t z q : ℕ) : ℕ :=
+  let u := stride t * q
+  let v := get (z+81*(u%3))
+  rotate 243 (offset t (u/3)%243) (fold3 v)
+
+def project (get : ℕ → ℕ) (t z : ℕ) : ℕ :=
+  braid (grab get t z 0) (grab get t z 1) (grab get t z 2)
+
+def mixedWith (get marked : ℕ → ℕ) (t r p : ℕ) : ℕ :=
+  let k := offset t (2*r/243)
+  let x := rotate 729 k (get (2*r%243))
+  if r%9 = 2 ∨ r%9 = 8 then
+    let y := rotate 729 k (project marked t ((2*r-1)/3%81))
+    blend 729 p x y
+  else x
+
+def mixed (get : ℕ → ℕ) := mixedWith get get
+def packed (t : ℕ) (f : ℕ → ℕ) (r : ℕ) := layout t (fun j => f (r+243*j))
+def lifts (f : ℕ → ℕ) (i : ℕ) := max (f i) (max (f (59049+i)) (f (118098+i)))
+
+theorem memo_eq (get : ℕ → ℕ) : memo get = get := by
+  funext j
+  cases j <;> rfl
+
+theorem unit_stride (t : ℕ) : stride t % 3 ≠ 0 := by
+  have h := stride_offset t 1
+  have h' := h.of_dvd (by decide : 3 ∣ 729)
+  unfold Nat.ModEq at h'
+  intro he
+  rw [Nat.mul_mod,he,zero_mul] at h'
+  exact (by decide : 0%3 ≠ 1%3) h'
+
+theorem permute_lifts (g : ℕ → ℕ) (t i : ℕ) :
+    folded (fun j => g (stride t*j%729)) i = folded g (stride t*i%243) := by
+  have he := unit_stride t
+  dsimp only [folded]
+  rw [mul_add,mul_add (stride t) 486,mul_comm _ 243,mul_comm _ 486]
+  generalize stride t * i = a
+  generalize stride t = e at *
+  rcases (show e%3=1 ∨ e%3=2 by omega) with he|he <;>
+    rcases (show a%729=a%243 ∨ a%729=243+a%243 ∨ a%729=486+a%243 by omega) with hu|hu|hu
+  all_goals
+    first
+      | have h1 : (243*e+a)%729=a%243 := by omega
+      | have h1 : (243*e+a)%729=243+a%243 := by omega
+      | have h1 : (243*e+a)%729=486+a%243 := by omega
+    first
+      | have h2 : (486*e+a)%729=a%243 := by omega
+      | have h2 : (486*e+a)%729=243+a%243 := by omega
+      | have h2 : (486*e+a)%729=486+a%243 := by omega
+    rw [hu,h1,h2] <;> omega
+
+def channel (t : ℕ) (f : ℕ → ℕ) (z q i : ℕ) :=
+  lifts f (z+81*((stride t * (3*i+q))%729))
+
+theorem grab_eq {f : ℕ → ℕ} {z : ℕ} (hf : ∀ i<177147, f i < high) (hz : z < 81) (t q : ℕ) :
+    grab (packed t f) t z q = vec 243 (channel t f z q) := by
+  let u := stride t * q
+  let c := u/3
+  let r := z+81*(u%3)
+  let k := offset t c%243
+  let g := fun j => f (r+243*j)
+  let w := fun j => g (stride t*j%729)
+  have hg (i : ℕ) (hi : i < 729) : g i < high := by
+    apply hf
+    dsimp [r]
+    omega
+  have hw (i : ℕ) (_ : i<729) : w i < high := hg _ (Nat.mod_lt _ (by decide))
+  have ft : Fits 243 (folded w) := by
+    intro j hj
+    exact (max_lt (hw j (by omega)) (max_lt (hw (243+j) (by omega))
+      (hw (486+j) (by omega)))).trans (by decide)
+  have hk : k ≤ 243 := Nat.le_of_lt (Nat.mod_lt _ (by decide))
+  change rotate 243 k (fold3 (vec 729 w)) = _
+  rw [fold3_eq hw,rotate_eq ft hk]
+  refine vec_congr fun i _ => ?_
+  change folded (fun j => g (stride t*j%729)) _ = _
+  rw [permute_lifts]
+  have h₁ : stride t * k ≡ c [MOD 243] :=
+    ((Nat.mod_modEq _ _).mul_left _).trans ((stride_offset t c).of_dvd (by decide))
+  have h₂ : stride t * ((i+k)%243)%243 = (stride t*i+c)%243 := by
+    rw [Nat.mul_mod_mod,mul_add]
+    exact h₁.add_left _
+  have h₃ : r+243*((stride t*i+c)%243) = z+81*((stride t*(3*i+q))%729) := by
+    rw [mul_add,mul_left_comm (stride t) 3]
+    change r+243*((stride t*i+c)%243) = z+81*((3*(stride t*i)+u)%729)
+    dsimp only [r,c]
+    omega
+  rw [h₂]
+  unfold folded channel lifts
+  dsimp only [g]
+  rw [h₃,show ∀ a : ℕ, r+243*(243+a)=59049+(r+243*a) by intro; omega,
+    show ∀ a : ℕ, r+243*(486+a)=118098+(r+243*a) by intro; omega,h₃]
+
+theorem lift_bound {f : ℕ → ℕ} {v : ℕ} (hf : ∀ i<177147, f i<v)
+    (j : ℕ) (hj : j<59049) : lifts f j < v :=
+  max_lt (hf j (by omega)) (max_lt (hf (59049+j) (by omega)) (hf (118098+j) (by omega)))
+
+theorem project_eq {f : ℕ → ℕ} {z : ℕ} (hf : ∀ i<177147, f i < high) (hz : z < 81) (t : ℕ) :
+    project (packed t f) t z = layout t (fun j => lifts f (z+81*j)) := by
+  have hm (q : ℕ) : Fits 243 (channel t f z q) := by
+    intro i _
+    exact (lift_bound hf (z+81*((stride t*(3*i+q))%729)) (by omega)).trans (by decide)
+  rw [project,grab_eq hf hz,grab_eq hf hz,grab_eq hf hz,braid_eq (hm _) (hm _) (hm _),layout]
+  refine vec_congr fun i _ => ?_
+  dsimp only [braided,channel]
+  split
+  · rw [show 3*(i/3)+0=i by omega]
+  split
+  · rw [show 3*(i/3)+1=i by omega]
+  · rw [show 3*(i/3)+2=i by omega]
+
+def scalar (f g : ℕ → ℕ) (p x : ℕ) :=
+  let a := f (2*x%177147)
+  if x%9=2 ∨ x%9=8 then numerator p a (lifts g ((2*x-1)/3%59049)) / 1073741824
+  else a
+
+theorem mixedWith_eq {f g : ℕ → ℕ} {p r : ℕ} (t : ℕ)
+    (hf : ∀ i<177147, f i<8589934592) (hg : ∀ i<177147, g i<8589934592)
+    (hp : p≤1073741824) :
+    mixedWith (packed t f) (packed t g) t r p = packed (t+1) (scalar f g p) r := by
+  have hf' : Fits 729 (fun i => f (2*r%243+243*i)) :=
+    fun i hi => (hf _ (by omega)).trans (by decide)
+  have hg' : Fits 729 (fun i => lifts g ((2*r-1)/3%81+81*i)) :=
+    fun i hi => (lift_bound hg _ (by omega)).trans (by decide)
+  have hh : ∀ i<177147, g i < high := fun i hi => (hg i hi).trans (by decide)
+  have hx (j : ℕ) : 2*r%243+243*((2*(stride (t+1)*j%729)+2*r/243)%729)
+      = 2*(r+243*(stride (t+1)*j%729))%177147 := by omega
+  have he (j : ℕ) : (r+243*(stride (t+1)*j%729))%9=r%9 := by omega
+  unfold mixedWith
+  dsimp only [packed]
+  rw [double_step t (2*r/243) hf']
+  by_cases h : r%9=2 ∨ r%9=8
+  · have hr : 2*r%243≠0 := by omega
+    have hcarry : (2*r-1)/3/81=2*r/243 := by
+      rw [Nat.div_div_eq_div_mul]
+      omega
+    have hy (j : ℕ) : (2*r-1)/3%81+81*((2*(stride (t+1)*j%729)+2*r/243)%729)
+        = (2*(r+243*(stride (t+1)*j%729))-1)/3%59049 := by omega
+    have hx' : ∀ j<729, f (2*r%243+243*((2*(stride (t+1)*j%729)+2*r/243)%729)) < 8589934592 :=
+      fun _ _ => hf _ (by omega)
+    have hy' : ∀ j<729, lifts g ((2*r-1)/3%81+81*((2*(stride (t+1)*j%729)+2*r/243)%729)) < 8589934592 :=
+      fun _ _ => lift_bound hg _ (by omega)
+    rw [ite_eq_left h,project_eq hh (Nat.mod_lt _ (by decide)),
+      double_step t (2*r/243) hg',layout,layout,blend_eq hp hx' hy',layout]
+    refine vec_congr fun j _ => ?_
+    dsimp only [scalar]
+    rw [hx,hy,he,ite_eq_left h]
+  · rw [ite_eq_right h,layout,layout]
+    refine vec_congr fun j _ => ?_
+    dsimp only [scalar]
+    rw [hx,he,ite_eq_right h]
+
+#print axioms mixedWith_eq
+#print axioms grab_eq
+end CollatzLocal.TritCube.Path.Fan.Vector
+end

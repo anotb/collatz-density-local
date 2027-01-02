@@ -1,0 +1,94 @@
+module
+public import Cusp18P000
+public import Cusp18P001
+public import Cusp18P002
+public import Cusp18P003
+public import Cusp18P004
+public import Cusp18P005
+public import Cusp18P006
+public import Cusp18P007
+public import Cusp18P008
+public import Cusp18P009
+public import Cusp18P010
+public import Cusp18P011
+public import Cusp18P012
+public import Cusp18P013
+public import Cusp18P014
+public import Cusp18P015
+public import Cusp18P016
+public import Cusp18P017
+public import Cusp18P018
+public import Cusp18P019
+public import Cusp18P020
+public import Cusp18P021
+public import Cusp18P022
+public import Cusp18P023
+public import Cusp18P024
+public import Cusp18P025
+public import Cusp18P026
+public import Cusp18P027
+public import Cusp18P028
+public import Cusp18P029
+public import Cusp18P030
+public import Cusp18P031
+public import Cusp18P032
+public import Cusp18P033
+public import Cusp18P034
+public import Cusp18P035
+public import Cusp18P036
+public import Cusp18P037
+public import Cusp18P038
+public import Cusp18P039
+public import Cusp18P040
+public import Cusp18P041
+public import Cusp18P042
+public import Cusp18P043
+public import Cusp18P044
+public import Cusp18P045
+public import Cusp18P046
+public import Cusp18P047
+public import Cusp18P048
+public import Cusp18P049
+public import Cusp18P050
+public import Cusp18P051
+public import Cusp18P052
+public import Cusp18P053
+public import Cusp18P054
+public import Cusp18P055
+public import Cusp18P056
+public import Cusp18P057
+public import Cusp18P058
+public import Cusp18P059
+public import Cusp18P060
+public import Cusp18P061
+public import Cusp18P062
+public import Cusp18P063
+public import Cusp18P064
+public import Cusp18P065
+public import Cusp18P066
+public import Cusp18P067
+public import Cusp18P068
+public import Cusp18P069
+public import Cusp18P070
+public import Cusp18P071
+public import Cusp18P072
+public import Cusp18P073
+public import Cusp18P074
+public import Cusp18P075
+public import Cusp18P076
+public import Cusp18P077
+public import Cusp18P078
+public import Cusp18P079
+public import Cusp18P080
+
+@[expose] public section
+namespace CollatzLocal.Fold.Header.Cusp.Pages
+set_option maxRecDepth 12000
+set_option maxHeartbeats 8000000
+set_option exponentiation.threshold 100000
+
+theorem packet18 : Covered 378 8 18 13 (2^377) 0 1594323 :=
+  (Covered.join (Covered.join (Covered.join (Covered.join (Covered.join (Covered.join okCusp18P000 okCusp18P001) (Covered.join okCusp18P002 (Covered.join okCusp18P003 okCusp18P004))) (Covered.join (Covered.join okCusp18P005 okCusp18P006) (Covered.join okCusp18P007 (Covered.join okCusp18P008 okCusp18P009)))) (Covered.join (Covered.join (Covered.join okCusp18P010 okCusp18P011) (Covered.join okCusp18P012 (Covered.join okCusp18P013 okCusp18P014))) (Covered.join (Covered.join okCusp18P015 okCusp18P016) (Covered.join okCusp18P017 (Covered.join okCusp18P018 okCusp18P019))))) (Covered.join (Covered.join (Covered.join (Covered.join okCusp18P020 okCusp18P021) (Covered.join okCusp18P022 (Covered.join okCusp18P023 okCusp18P024))) (Covered.join (Covered.join okCusp18P025 okCusp18P026) (Covered.join okCusp18P027 (Covered.join okCusp18P028 okCusp18P029)))) (Covered.join (Covered.join (Covered.join okCusp18P030 okCusp18P031) (Covered.join okCusp18P032 (Covered.join okCusp18P033 okCusp18P034))) (Covered.join (Covered.join okCusp18P035 okCusp18P036) (Covered.join okCusp18P037 (Covered.join okCusp18P038 okCusp18P039)))))) (Covered.join (Covered.join (Covered.join (Covered.join (Covered.join okCusp18P040 okCusp18P041) (Covered.join okCusp18P042 (Covered.join okCusp18P043 okCusp18P044))) (Covered.join (Covered.join okCusp18P045 okCusp18P046) (Covered.join okCusp18P047 (Covered.join okCusp18P048 okCusp18P049)))) (Covered.join (Covered.join (Covered.join okCusp18P050 okCusp18P051) (Covered.join okCusp18P052 (Covered.join okCusp18P053 okCusp18P054))) (Covered.join (Covered.join okCusp18P055 okCusp18P056) (Covered.join okCusp18P057 (Covered.join okCusp18P058 okCusp18P059))))) (Covered.join (Covered.join (Covered.join (Covered.join okCusp18P060 okCusp18P061) (Covered.join okCusp18P062 (Covered.join okCusp18P063 okCusp18P064))) (Covered.join (Covered.join okCusp18P065 okCusp18P066) (Covered.join okCusp18P067 (Covered.join okCusp18P068 okCusp18P069)))) (Covered.join (Covered.join (Covered.join okCusp18P070 okCusp18P071) (Covered.join okCusp18P072 (Covered.join okCusp18P073 okCusp18P074))) (Covered.join (Covered.join okCusp18P075 (Covered.join okCusp18P076 okCusp18P077)) (Covered.join okCusp18P078 (Covered.join okCusp18P079 okCusp18P080)))))))
+#print axioms packet18
+end CollatzLocal.Fold.Header.Cusp.Pages
+end
